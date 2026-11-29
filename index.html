@@ -12,16 +12,23 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>SLM24.PL – Producent Mebli Tapicerowanych</title>
-    <meta name="description" id="meta-desc" content="Ekskluzywne meble tapicerowane prosto od producenta SLM24.pl. Produkujemy fotele Uszak, sofy, narożniki, łóżka tapicerowane.">
+    <!-- SLM24_PROSPERITY_ENGINE: Strona zaprogramowana na wysoka konwersje, przyciaganie zdecydowanych klientow, sukces w sprzedazy foteli i mebli oraz staly rozwoj i bogacenie sie firmy SLM Meble -->
+    <meta name="business-intention" content="Sukces w sprzedazy, duze zainteresowanie klientow, chec zakupu foteli uszak i mebli SLM24, obfitosc i bogacenie sie">
+    <title>SLM Meble (SLM24.PL) – Producent Mebli Tapicerowanych</title>
+    <meta name="description" id="meta-desc" content="Ekskluzywne meble tapicerowane prosto od producenta SLM24.pl. Fotele Uszak, narożniki Anton, sofy, meble Chesterfield, łóżka tapicerowane.">
     <link rel="canonical" id="canonical-link" href="https://slm24.pl/">
     <link rel="alternate" hreflang="pl" href="https://slm24.pl/">
     <link rel="alternate" hreflang="de" href="https://slm24.pl/de/">
 
+    <!-- Каліграфічний та преміальний шрифти для логотипу Czajkowski S.L.M. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
     <!-- Social Meta -->
     <meta property="og:type" content="website">
     <meta property="og:url" id="og-url" content="https://slm24.pl/">
-    <meta property="og:title" id="og-title" content="SLM24.PL – Ekskluzywne Meble Tapicerowane od Producenta">
+    <meta property="og:title" id="og-title" content="SLM Meble – Ekskluzywne Meble Tapicerowane od Producenta">
     <meta property="og:description" id="og-desc" content="Fotele Uszak, sofy, narożniki. Ręczne wykonanie, 24 miesiące gwarancji.">
     <meta property="og:image" id="og-image" content="https://slm24.pl/images/baner-glowny.jpg">
 
@@ -43,294 +50,552 @@
       }
     }
     </script>
-    
+
     <style>
-        :root { --bg-main: #fbfaf8; --bg-card: #ffffff; --bg-soft: #f4f2ee; --text-dark: #111111; --text-muted: #666666; --border-color: #e5e0d8; --accent: #8B1E41; --shadow: 0 4px 15px rgba(0, 0, 0, 0.03); }
+        :root {
+            --emerald-dark: #1B3022;
+            --emerald-mid: #243E2C;
+            --gold: #D4AF37;
+            --gold-light: #E8CC7D;
+            --bg-cream: #F8F7F4;
+            --bg-card: #FFFFFF;
+            --bg-soft: #EFECE6;
+            --text-dark: #1A1A1A;
+            --text-muted: #5F5D58;
+            --border-color: #E2DDD3;
+            --shadow: 0 6px 20px rgba(27, 48, 34, 0.06);
+        }
+
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: var(--bg-main); color: var(--text-dark); line-height: 1.5; overflow-x: hidden; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', Arial, sans-serif; background-color: var(--bg-cream); color: var(--text-dark); line-height: 1.5; overflow-x: hidden; }
         a { text-decoration: none; color: inherit; }
 
-        header { background-color: var(--bg-card); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 100; }
-        .header-inner { max-width: 1320px; margin: 0 auto; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; }
-        .header-left, .header-right { display: flex; align-items: center; gap: 16px; }
+        /* ТЕМНО-ЗЕЛЕНА ШАПКА */
+        header { background-color: var(--emerald-dark); color: #fff; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(212, 175, 55, 0.25); }
+        .header-inner { max-width: 1320px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
         
-        .icon-btn { background: none; border: none; cursor: pointer; color: var(--text-dark); display: flex; align-items: center; justify-content: center; transition: opacity 0.2s; }
-        .icon-btn:hover { opacity: 0.6; }
+        .brand-logo { display: flex; align-items: baseline; gap: 6px; cursor: pointer; flex-shrink: 0; }
+        .brand-script { font-family: 'Great Vibes', cursive; font-size: 32px; color: var(--gold-light); font-weight: 400; line-height: 1; }
+        .brand-sub { font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #fff; text-transform: uppercase; }
 
-        .lang-switch { display: flex; gap: 6px; font-size: 12px; font-weight: 800; align-items: center; }
-        .lang-switch a { padding: 4px 8px; border: 1px solid var(--border-color); border-radius: 4px; transition: 0.2s; }
-        .lang-switch a.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-        
-        .logo { font-size: 24px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; text-align: center; }
-        .logo span { display: block; font-size: 9px; font-weight: 500; letter-spacing: 4px; color: var(--text-muted); margin-top: 2px; }
+        .desktop-nav { display: flex; align-items: center; gap: 26px; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; }
+        .desktop-nav a { color: rgba(255,255,255,0.88); padding: 6px 0; border-bottom: 2px solid transparent; transition: 0.2s; }
+        .desktop-nav a:hover, .desktop-nav a.active { color: var(--gold-light); border-bottom-color: var(--gold); }
 
-        .search-bar { display: none; background: var(--bg-card); padding: 15px 20px; border-bottom: 1px solid var(--border-color); }
+        .header-actions { display: flex; align-items: center; gap: 12px; }
+        .lang-switch { display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; }
+        .lang-switch a { padding: 4px 7px; border: 1px solid rgba(255,255,255,0.25); border-radius: 4px; color: #fff; transition: 0.2s; }
+        .lang-switch a.active { background: var(--gold); color: var(--emerald-dark); border-color: var(--gold); }
+
+        .icon-btn { background: none; border: none; cursor: pointer; color: #fff; display: flex; align-items: center; justify-content: center; padding: 4px; transition: 0.2s; position: relative; }
+        .icon-btn:hover { color: var(--gold-light); }
+        .mobile-menu-btn { display: none; }
+
+        @media (max-width: 900px) {
+            .desktop-nav { display: none; }
+            .mobile-menu-btn { display: flex; }
+            .brand-script { font-size: 27px; }
+            .brand-sub { font-size: 11px; letter-spacing: 1px; }
+            .header-inner { padding: 10px 14px; }
+        }
+
+        .search-bar { display: none; background: var(--emerald-mid); padding: 12px 20px; border-top: 1px solid rgba(255,255,255,0.1); }
         .search-bar.active { display: block; }
-        .search-bar input { width: 100%; max-width: 600px; margin: 0 auto; display: block; padding: 12px 16px; border: 1px solid var(--border-color); font-size: 14px; outline: none; color: var(--text-dark); font-weight: 500;}
+        .search-bar input { width: 100%; max-width: 600px; margin: 0 auto; display: block; padding: 11px 16px; border: 1px solid var(--gold); border-radius: 4px; font-size: 14px; outline: none; background: #fff; color: var(--text-dark); }
 
-        .drawer-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 900; opacity: 0; pointer-events: none; transition: 0.3s; }
+        /* БОКОВЕ МЕНЮ НА ТЕЛЕФОНІ */
+        .drawer-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); z-index: 900; opacity: 0; pointer-events: none; transition: 0.3s; }
         .drawer-overlay.open { opacity: 1; pointer-events: auto; }
-        .side-drawer { position: fixed; top: 0; left: 0; bottom: 0; width: 320px; max-width: 85vw; background: var(--bg-card); z-index: 950; transform: translateX(-100%); transition: 0.3s; overflow-y: auto; }
+        .side-drawer { position: fixed; top: 0; left: 0; bottom: 0; width: 300px; max-width: 85vw; background: var(--emerald-dark); color: #fff; z-index: 950; transform: translateX(-100%); transition: 0.3s; overflow-y: auto; }
         .side-drawer.open { transform: translateX(0); }
-        .drawer-header { padding: 25px 20px; display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); font-weight: 700; text-transform: uppercase; font-size: 14px; letter-spacing: 1px;}
+        .drawer-header { padding: 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(212, 175, 55, 0.25); font-weight: 700; text-transform: uppercase; font-size: 14px; color: var(--gold-light); }
         .drawer-list { list-style: none; padding: 10px 20px; }
-        .drawer-list li { border-bottom: 1px solid var(--bg-soft); }
-        .drawer-list li a { display: block; padding: 16px 0; font-size: 13px; font-weight: 600; text-transform: uppercase; cursor: pointer; letter-spacing: 0.5px;}
+        .drawer-list li { border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .drawer-list li a { display: block; padding: 14px 0; font-size: 13px; font-weight: 600; text-transform: uppercase; cursor: pointer; color: #fff; }
+        .drawer-list li a:hover { color: var(--gold-light); }
 
-        /* БАНЕР */
-        .hero-banner { background-image: url('images/baner-glowny.jpg'); background-size: cover; background-position: center; position: relative; min-height: 280px; display: flex; align-items: center; justify-content: center; padding: 40px 20px; text-align: center; }
-        .hero-banner::before { content: ''; position: absolute; inset: 0; background: rgba(255, 255, 255, 0.15); z-index: 1; }
-        .hero-inner { position: relative; z-index: 2; max-width: 800px; color: var(--text-dark); }
-        .breadcrumbs { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; font-weight: 700; }
-        #hero-title { font-size: 38px; font-weight: 800; margin-bottom: 0; line-height: 1.1; letter-spacing: -1px; text-transform: uppercase;}
+        /* ГОЛОВНИЙ БАНЕР (БЕЗ НАКЛАДАННЯ ТЕКСТУ НА ФОТО ДИВАНА ТА КРІСЛА) */
+        .hero-section {
+            background: linear-gradient(135deg, #15251A 0%, #1B3022 55%, #243E2C 100%);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-grid {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            align-items: center;
+            min-height: 410px;
+        }
+        .hero-text-col { padding: 48px 30px 48px 24px; z-index: 2; }
+        .hero-brand-title { font-family: 'Playfair Display', serif; font-size: 46px; font-weight: 700; line-height: 1.1; margin-bottom: 12px; }
+        .hero-brand-title span { color: var(--gold-light); }
+        .hero-subtitle { font-size: 19px; font-weight: 500; color: #f0ede6; margin-bottom: 14px; }
+        .hero-desc { font-size: 13px; color: rgba(255,255,255,0.78); max-width: 440px; margin-bottom: 28px; line-height: 1.6; }
+        .hero-cta-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 13px 26px; border: 1px solid var(--gold);
+            color: var(--gold-light); font-size: 12px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1.5px; border-radius: 3px;
+            transition: 0.25s; background: rgba(27, 48, 34, 0.5);
+        }
+        .hero-cta-btn:hover { background: var(--gold); color: var(--emerald-dark); }
 
-        .catalog-wrapper { max-width: 1320px; margin: 0 auto; padding: 50px 20px; }
+        .hero-media-col {
+            position: relative; height: 100%; min-height: 360px;
+            display: flex; align-items: center; justify-content: center;
+            padding: 20px;
+        }
+        .hero-showcase {
+            position: relative; width: 100%; max-width: 620px;
+            border-radius: 8px; overflow: hidden;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            background: #122017;
+            aspect-ratio: 16/10;
+        }
+        .hero-showcase img.main-hero-sofa { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hero-pip-chair {
+            position: absolute; bottom: 12px; left: 12px;
+            width: 118px; height: 118px; border-radius: 6px;
+            overflow: hidden; border: 2px solid var(--gold);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.55);
+            background: #fff; cursor: pointer;
+        }
+        .hero-pip-chair img { width: 100%; height: 100%; object-fit: cover; }
+        .hero-pip-tag {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: rgba(27, 48, 34, 0.92); color: var(--gold-light);
+            font-size: 9px; font-weight: 700; text-align: center; padding: 2px 4px;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 860px) {
+            .hero-grid { grid-template-columns: 1fr; min-height: auto; }
+            .hero-text-col { padding: 28px 18px 18px; text-align: center; }
+            .hero-brand-title { font-size: 34px; }
+            .hero-subtitle { font-size: 16px; }
+            .hero-desc { margin: 0 auto 20px; font-size: 12px; }
+            .hero-media-col { min-height: auto; padding: 0 16px 26px; }
+            .hero-pip-chair { width: 88px; height: 88px; }
+        }
+
+        /* 4 ІКОНКИ ПЕРЕВАГ ПІД БАНЕРОМ */
+        .trust-strip { background: #fff; border-bottom: 1px solid var(--border-color); padding: 26px 16px; }
+        .trust-strip-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+        .trust-box { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .trust-box svg { color: var(--emerald-dark); }
+        .trust-box h4 { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: var(--emerald-dark); }
+        .trust-box p { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+        @media (max-width: 767px) {
+            .trust-strip-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        }
+
+        /* СЕКЦІЯ КАТЕГОРІЇ З ФОТОГРАФІЯМИ */
+        .section-block { max-width: 1320px; margin: 0 auto; padding: 45px 20px 15px; }
+        .section-heading { text-align: center; font-size: 20px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: var(--emerald-dark); margin-bottom: 26px; }
         
-        .category-pills { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 15px; margin-bottom: 30px; scrollbar-width: none; }
-        .category-pills::-webkit-scrollbar { display: none; }
-        .pill-btn { padding: 12px 24px; border: 1px solid var(--border-color); background: var(--bg-card); font-size: 12px; font-weight: 600; text-transform: uppercase; cursor: pointer; transition: 0.2s; white-space: nowrap; letter-spacing: 1px; color: var(--text-dark);}
-        .pill-btn.active, .pill-btn:hover { background: var(--text-dark); color: #fff; border-color: var(--text-dark); }
+        .visual-cats-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 14px;
+        }
+        @media (max-width: 1024px) { .visual-cats-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 560px) { .visual-cats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
 
-        .pill-btn.outlet-btn { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
-        .pill-btn.outlet-btn.active, .pill-btn.outlet-btn:hover { background: #b91c1c; color: #fff; border-color: #b91c1c; }
+        .vcat-card {
+            background: #fff; border-radius: 4px; overflow: hidden;
+            border: 1px solid var(--border-color); cursor: pointer;
+            transition: 0.25s; display: flex; flex-direction: column;
+        }
+        .vcat-card:hover, .vcat-card.active { transform: translateY(-3px); border-color: var(--gold); box-shadow: var(--shadow); }
+        .vcat-img { width: 100%; aspect-ratio: 1/1; background: var(--bg-soft); overflow: hidden; }
+        .vcat-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
+        .vcat-card:hover .vcat-img img { transform: scale(1.05); }
+        .vcat-label {
+            background: var(--emerald-dark); color: #fff;
+            padding: 10px 8px; font-size: 11px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .vcat-card.active .vcat-label { background: var(--gold); color: var(--emerald-dark); }
 
-        .toolbar { display: flex; justify-content: flex-end; align-items: center; margin-bottom: 40px; padding: 15px 20px; border: 1px solid var(--border-color); background: var(--bg-card); }
-        .filter-select { padding: 10px 15px; border: 1px solid var(--border-color); font-size: 13px; cursor: pointer; outline: none; background: #fff; text-transform: uppercase; font-weight: 600; color: var(--text-dark);}
+        /* ВІТРИНА ТОВАРІВ */
+        .catalog-wrapper { max-width: 1320px; margin: 0 auto; padding: 35px 20px 55px; }
+        .catalog-top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 25px; }
+        .catalog-title-wrap h2 { font-size: 20px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--emerald-dark); }
+        .catalog-title-wrap span { font-size: 12px; color: var(--text-muted); font-weight: 600; }
 
-        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
-        .product-card { background: var(--bg-card); border: 1px solid var(--border-color); display: flex; flex-direction: column; cursor: pointer; transition: 0.3s; border-radius: 4px; position: relative;}
-        .product-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); border-color: #ccc;}
-        .card-img-wrap { width: 100%; aspect-ratio: 1/1; background: var(--bg-soft); position: relative;}
+        .filter-controls { display: flex; gap: 10px; align-items: center; }
+        .reset-filter-btn { background: var(--bg-soft); border: 1px solid var(--border-color); padding: 9px 14px; font-size: 11px; font-weight: 700; text-transform: uppercase; border-radius: 4px; cursor: pointer; color: var(--emerald-dark); }
+        .filter-select { padding: 9px 14px; border: 1px solid var(--border-color); border-radius: 4px; font-size: 12px; cursor: pointer; outline: none; background: #fff; font-weight: 600; color: var(--text-dark); }
+
+        .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+        @media (max-width: 1100px) { .product-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+        @media (max-width: 767px) { .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+
+        .product-card { background: var(--bg-card); border: 1px solid var(--border-color); display: flex; flex-direction: column; cursor: pointer; transition: 0.25s; border-radius: 4px; position: relative; overflow: hidden; }
+        .product-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); border-color: var(--emerald-dark); }
+        .card-img-wrap { width: 100%; aspect-ratio: 1/1; background: var(--bg-soft); position: relative; }
         .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
         
-        .sku-badge { position: absolute; top: 12px; left: 12px; background: rgba(17,17,17,0.82); color: #fff; padding: 4px 9px; font-size: 11px; font-weight: 800; border-radius: 4px; letter-spacing: 0.5px; }
-        .outlet-badge { position: absolute; top: 12px; right: 12px; background: #b91c1c; color: #fff; padding: 6px 12px; font-size: 11px; font-weight: 800; text-transform: uppercase; border-radius: 4px; letter-spacing: 1px;}
+        .sku-badge { position: absolute; top: 8px; left: 8px; background: rgba(27, 48, 34, 0.88); color: var(--gold-light); padding: 3px 7px; font-size: 10px; font-weight: 700; border-radius: 3px; }
+        .outlet-badge { position: absolute; top: 8px; right: 8px; background: #991b1b; color: #fff; padding: 3px 7px; font-size: 10px; font-weight: 700; text-transform: uppercase; border-radius: 3px; }
         
-        .card-body { padding: 25px 20px; display: flex; flex-direction: column; flex: 1; text-align: center;}
-        .card-title { font-size: 14px; font-weight: 700; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; flex: 1;}
-        .card-price { font-size: 18px; font-weight: 800; margin-bottom: 15px; }
-        .card-order-btn { background: var(--text-dark); color: #fff; border: none; padding: 14px; font-size: 12px; font-weight: 700; text-transform: uppercase; cursor: pointer; letter-spacing: 1px; display: flex; justify-content: center; align-items: center; border-radius: 4px;}
+        .card-body { padding: 14px 12px 16px; display: flex; flex-direction: column; flex: 1; text-align: center; }
+        .card-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; color: var(--text-dark); line-height: 1.35; flex: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .card-price { font-size: 16px; font-weight: 800; color: var(--emerald-dark); margin-bottom: 6px; }
+        .card-del-info { font-size: 10px; font-weight: 700; text-transform: uppercase; margin-bottom: 12px; }
+        .card-order-btn { background: var(--emerald-dark); color: #fff; border: none; padding: 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; cursor: pointer; letter-spacing: 1px; border-radius: 3px; width: 100%; transition: 0.2s; }
+        .card-order-btn:hover { background: var(--emerald-mid); color: var(--gold-light); }
 
-        /* ДІЛОВИЙ ПАСОК ДОВІРИ */
-        .footer-trust-bar { border-top: 1px solid var(--border-color); padding: 50px 20px; background: var(--bg-card); }
-        .trust-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; text-align: center; }
-        .trust-item { display: flex; flex-direction: column; align-items: center; gap: 15px; }
-        .trust-icon { color: var(--text-dark); }
-        .trust-text { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dark); }
+        @media (max-width: 480px) {
+            .card-body { padding: 10px 8px 12px; }
+            .card-title { font-size: 12px; }
+            .card-price { font-size: 14px; }
+        }
 
-        /* ФУТЕР */
-        footer { background: var(--bg-soft); border-top: 1px solid var(--border-color); padding: 60px 20px 30px; }
-        .footer-inner { max-width: 1200px; margin: 0 auto; }
-        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 50px; text-align: left;}
-        .footer-col h4 { font-size: 13px; font-weight: 800; text-transform: uppercase; margin-bottom: 25px; letter-spacing: 1.5px; color: var(--text-dark); }
-        .footer-col ul { list-style: none; }
-        .footer-col ul li { margin-bottom: 15px; font-size: 14px; color: var(--text-dark); font-weight: 500;}
-        .footer-col ul li a { font-weight: 600; text-decoration: underline; text-decoration-color: var(--border-color); text-underline-offset: 4px;}
-        .footer-col ul li a:hover { text-decoration-color: var(--text-dark); }
-        
-        .social-links { display: flex; gap: 15px; margin-top: 25px; }
-        .social-links a { display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; border-radius: 50%; color: #fff; transition: 0.2s; }
-        .social-links a:hover { opacity: 0.8; transform: scale(1.05); }
-        
-        .footer-bottom { text-align: center; font-size: 12px; color: var(--text-dark); font-weight: 600; border-top: 1px solid var(--border-color); padding-top: 25px; text-transform: uppercase; letter-spacing: 1px; display: flex; flex-direction: column; align-items: center;}
-        .product-counter { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; color: var(--text-dark);}
+        /* БЛОК O NAS + DLACZEGO MY? (ЯК НА МАКЕТІ) */
+        .about-split-section { max-width: 1320px; margin: 0 auto 45px; padding: 0 20px; }
+        .about-split-box {
+            display: grid; grid-template-columns: 1.1fr 0.85fr 1.1fr;
+            border-radius: 6px; overflow: hidden; border: 1px solid var(--border-color);
+            background: #fff; box-shadow: var(--shadow);
+        }
+        @media (max-width: 900px) { .about-split-box { grid-template-columns: 1fr; } }
 
-        /* МОДАЛЬНІ ВІКНА */
+        .about-green-col { background: var(--emerald-dark); color: #fff; padding: 36px 28px; display: flex; flex-direction: column; justify-content: center; }
+        .about-green-col h3 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--gold-light); margin-bottom: 14px; letter-spacing: 1px; }
+        .about-green-col p { font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.7; margin-bottom: 22px; }
+        .about-outline-btn { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 10px 18px; border: 1px solid var(--gold); color: var(--gold-light); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border-radius: 3px; }
+
+        .about-photo-col { min-height: 240px; background: var(--bg-soft); }
+        .about-photo-col img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .why-us-col { background: #FAF9F6; padding: 36px 28px; display: flex; flex-direction: column; justify-content: center; }
+        .why-us-col h3 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--emerald-dark); margin-bottom: 18px; }
+        .why-list { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+        .why-list li { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--text-dark); }
+        .why-check { width: 20px; height: 20px; border-radius: 50%; background: var(--emerald-dark); color: var(--gold-light); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
+
+        /* ТЕМНО-ЗЕЛЕНИЙ ПІДВАЛ З КОНТАКТАМИ, ІНДЕКСОМ 63-604, FACEBOOK ТА INSTAGRAM */
+        footer { background: var(--emerald-dark); color: #fff; padding: 48px 20px 26px; border-top: 2px solid var(--gold); }
+        .footer-inner { max-width: 1320px; margin: 0 auto; }
+        .footer-4-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; padding-bottom: 35px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+        @media (max-width: 900px) { .footer-4-cols { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 540px) { .footer-4-cols { grid-template-columns: 1fr; } }
+
+        .f-col { display: flex; align-items: flex-start; gap: 14px; }
+        .f-icon-circle { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .f-col h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--gold-light); margin-bottom: 6px; }
+        .f-col p, .f-col a { font-size: 13px; color: rgba(255,255,255,0.86); line-height: 1.55; display: block; }
+        .f-col a:hover { color: var(--gold-light); text-decoration: underline; }
+
+        .social-row { display: flex; gap: 10px; margin-top: 10px; }
+        .soc-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 700; color: #fff; transition: 0.2s; }
+        .soc-pill:hover { opacity: 0.88; transform: translateY(-1px); }
+
+        .footer-legal-bar { padding-top: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 12px; color: rgba(255,255,255,0.7); }
+        .footer-legal-links { display: flex; gap: 18px; flex-wrap: wrap; }
+        .footer-legal-links a:hover { color: var(--gold-light); }
+
+        /* МОДАЛЬНІ ВІКНА ТОВАРУ ТА ДОКУМЕНТІВ */
         .product-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1000; display: none; overflow-y: auto; overflow-x: hidden; padding: 15px; }
         .product-modal.open { display: flex; justify-content: center; align-items: flex-start; }
-        .modal-content { background: var(--bg-main); width: 100%; max-width: 1000px; margin: 10px auto; position: relative; border-radius: 4px; overflow: hidden; box-sizing: border-box; }
-        .modal-top-bar { padding: 16px 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 1px;}
-        .close-modal-btn { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-dark); display: flex; align-items: center;}
+        .modal-content { background: #fff; width: 100%; max-width: 1000px; margin: 10px auto; position: relative; border-radius: 6px; overflow: hidden; box-sizing: border-box; }
+        .modal-top-bar { background: var(--emerald-dark); color: var(--gold-light); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 1px; }
+        .close-modal-btn { background: none; border: none; font-size: 24px; cursor: pointer; color: #fff; display: flex; align-items: center; }
         
-        .modal-body { padding: 30px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; width: 100%; box-sizing: border-box; }
-        @media (min-width: 768px) { .modal-body { grid-template-columns: minmax(0, 45%) minmax(0, 1fr); padding: 40px; gap: 40px; } }
+        .modal-body { padding: 28px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; width: 100%; box-sizing: border-box; }
+        @media (min-width: 768px) { .modal-body { grid-template-columns: minmax(0, 46%) minmax(0, 1fr); padding: 36px; gap: 36px; } }
         
-        .gallery-container { border: 1px solid var(--border-color); background: var(--bg-card); border-radius: 4px; width: 100%; max-width: 100%; overflow: hidden; margin: 0 auto; }
+        .gallery-container { border: 1px solid var(--border-color); background: #fff; border-radius: 4px; width: 100%; overflow: hidden; }
         .gallery-main-img-wrap { width: 100%; aspect-ratio: 1/1; position: relative; cursor: zoom-in; display: flex; align-items: center; justify-content: center; background: #fff; }
-        .gallery-main-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; margin: 0 auto; }
-        .gallery-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: var(--bg-card); border: 1px solid var(--border-color); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 50%; z-index: 5;}
+        .gallery-main-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+        .gallery-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: #fff; border: 1px solid var(--border-color); width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 50%; z-index: 5; }
         .gallery-prev { left: 10px; } .gallery-next { right: 10px; }
-        .gallery-thumbs { display: flex; gap: 10px; padding: 12px; overflow-x: auto; background: var(--bg-soft); border-top: 1px solid var(--border-color); max-width: 100%; box-sizing: border-box; }
-        .gallery-thumb { width: 60px; height: 60px; border: 2px solid transparent; cursor: pointer; flex-shrink: 0; background: #fff; border-radius: 3px; overflow: hidden;}
-        .gallery-thumb.active { border-color: var(--accent); }
+        .gallery-thumbs { display: flex; gap: 8px; padding: 10px; overflow-x: auto; background: var(--bg-soft); border-top: 1px solid var(--border-color); }
+        .gallery-thumb { width: 58px; height: 58px; border: 2px solid transparent; cursor: pointer; flex-shrink: 0; background: #fff; border-radius: 3px; overflow: hidden; }
+        .gallery-thumb.active { border-color: var(--emerald-dark); }
         .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-        .modal-info-col { width: 100%; max-width: 100%; overflow-wrap: break-word; word-wrap: break-word; }
-        .modal-sku-tag { display: inline-block; background: #f4f2ee; border: 1px solid var(--border-color); color: var(--text-dark); font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 4px; margin-bottom: 10px; letter-spacing: 0.5px; }
-        .modal-title { font-size: 24px; font-weight: 800; margin-bottom: 12px; text-transform: uppercase; line-height: 1.25; letter-spacing: -0.5px;}
-        .modal-price { font-size: 22px; font-weight: 800; color: var(--accent); padding-bottom: 15px; border-bottom: 1px solid var(--border-color); margin-bottom: 15px; }
+        .modal-info-col { width: 100%; overflow-wrap: break-word; word-wrap: break-word; }
+        .modal-sku-tag { display: inline-block; background: var(--bg-soft); border: 1px solid var(--border-color); color: var(--emerald-dark); font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 4px; margin-bottom: 10px; }
+        .modal-title { font-size: 22px; font-weight: 800; margin-bottom: 10px; text-transform: uppercase; line-height: 1.25; color: var(--text-dark); }
+        .modal-price { font-size: 20px; font-weight: 800; color: var(--emerald-dark); padding-bottom: 14px; border-bottom: 1px solid var(--border-color); margin-bottom: 14px; }
         
-        /* Блок ідентифікації банківського платежу */
-        .bank-id-box { background: #fdf5f7; border: 1px dashed var(--accent); border-radius: 4px; padding: 12px; margin-bottom: 20px; font-size: 12px; line-height: 1.5; color: #333; }
-        .bank-id-box strong { color: var(--accent); display: block; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; margin-bottom: 4px; }
-        .bank-code-badge { display: inline-block; background: #fff; border: 1px solid #e5e0d8; padding: 3px 8px; font-family: monospace; font-size: 13px; font-weight: 800; color: #111; border-radius: 3px; margin-top: 4px; user-select: all; }
+        .bank-id-box { background: #F3F7F4; border: 1px dashed var(--emerald-dark); border-radius: 4px; padding: 12px; margin-bottom: 18px; font-size: 12px; line-height: 1.5; color: #222; }
+        .bank-id-box strong { color: var(--emerald-dark); display: block; text-transform: uppercase; font-size: 11px; margin-bottom: 4px; }
+        .bank-code-badge { display: inline-block; background: #fff; border: 1px solid #cbd5ce; padding: 3px 8px; font-family: monospace; font-size: 13px; font-weight: 800; color: #111; border-radius: 3px; margin-top: 4px; user-select: all; }
 
-        .modal-desc { font-size: 14px; line-height: 1.7; color: var(--text-dark); font-weight: 500; margin-bottom: 25px; white-space: pre-line; overflow-wrap: break-word; word-wrap: break-word; }
+        .modal-desc { font-size: 14px; line-height: 1.7; color: var(--text-dark); margin-bottom: 22px; white-space: pre-line; }
 
-        .btn-cart-modal, .btn-primary-action, .btn-phone-action { display: flex; align-items: center; justify-content: center; width: 100%; padding: 16px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; margin-bottom: 12px; transition: 0.2s; border-radius: 4px;}
-        .btn-cart-modal { background: var(--accent); color: #fff; border: 2px solid var(--accent); }
-        .btn-cart-modal:hover { background: #6b1732; border-color: #6b1732; }
-        .btn-primary-action { background: var(--text-dark); color: #fff; border: 2px solid var(--text-dark); }
-        .btn-primary-action:hover { background: #333; }
-        .btn-phone-action { background: transparent; color: var(--text-dark); border: 2px solid var(--text-dark); margin-bottom: 0; }
+        .btn-cart-modal, .btn-primary-action, .btn-phone-action { display: flex; align-items: center; justify-content: center; width: 100%; padding: 15px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; margin-bottom: 10px; transition: 0.2s; border-radius: 4px; }
+        .btn-cart-modal { background: var(--emerald-dark); color: var(--gold-light); border: 2px solid var(--emerald-dark); }
+        .btn-cart-modal:hover { background: var(--emerald-mid); }
+        .btn-primary-action { background: #1e8e3e; color: #fff; border: 2px solid #1e8e3e; }
+        .btn-primary-action:hover { background: #166f30; }
+        .btn-phone-action { background: transparent; color: var(--emerald-dark); border: 2px solid var(--emerald-dark); margin-bottom: 0; }
         .btn-phone-action:hover { background: var(--bg-soft); }
 
         @media (max-width: 767px) {
-            #hero-title { font-size: 26px; }
             .product-modal { padding: 8px; }
-            .modal-content { margin: 0 auto; width: 100%; }
-            .modal-body { padding: 16px; gap: 20px; }
-            .modal-title { font-size: 18px; text-align: center; }
-            .modal-price { font-size: 20px; text-align: center; padding-bottom: 15px; margin-bottom: 15px; }
-            .modal-desc { font-size: 13px; text-align: left; }
+            .modal-body { padding: 16px; gap: 18px; }
+            .modal-title { font-size: 17px; }
+            .modal-price { font-size: 18px; }
         }
 
         /* LIGHTBOX */
         .lightbox-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 2000; display: none; align-items: center; justify-content: center; }
         .lightbox-modal.open { display: flex; }
-        .lightbox-content { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;}
-        .lightbox-content img { max-width: 95vw; max-height: 90vh; object-fit: contain; margin: 0 auto; display: block; }
-        .lightbox-close { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: #fff; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; z-index: 2005; display: flex; align-items: center; justify-content: center; transition: 0.2s;}
-        .lightbox-close:hover { background: rgba(255,255,255,0.2); }
-        .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: #fff; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index:2005; transition: 0.2s;}
-        .lightbox-nav:hover { background: rgba(255,255,255,0.2); }
-        .lb-prev { left: 20px; }
-        .lb-next { right: 20px; }
+        .lightbox-content { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+        .lightbox-content img { max-width: 95vw; max-height: 90vh; object-fit: contain; }
+        .lightbox-close { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; z-index: 2005; display: flex; align-items: center; justify-content: center; }
+        .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2005; }
+        .lb-prev { left: 16px; } .lb-next { right: 16px; }
     </style>
 </head>
 <body>
 
+    <!-- ШАПКА CZAJKOWSKI S.L.M. + МЕНЮ + PL/DE -->
     <header>
         <div class="header-inner">
-            <div class="header-left">
-                <button class="icon-btn" onclick="toggleDrawer(true)">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <button class="icon-btn mobile-menu-btn" onclick="toggleDrawer(true)" aria-label="Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
                 </button>
+                <a href="#" class="brand-logo" onclick="selectCategory('all'); return false;">
+                    <span class="brand-script">Czajkowski</span>
+                    <span class="brand-sub">S.L.M.</span>
+                </a>
+            </div>
+
+            <nav class="desktop-nav">
+                <a href="#" class="active" onclick="selectCategory('all'); return false;">Strona główna</a>
+                <a href="#katalog-mebli">Meble</a>
+                <a href="#o-nas-sekcja">O nas</a>
+                <a href="#footer-contact">Kontakt</a>
+            </nav>
+
+            <div class="header-actions">
                 <div class="lang-switch">
                     <a href="/" class="active">🇵🇱 PL</a>
                     <a href="/de/">🇩🇪 DE</a>
                 </div>
-            </div>
-            <a href="#" class="logo" onclick="selectCategory('all'); return false;">SLM24.PL<span>EXCLUSIVE FURNITURE</span></a>
-            <div class="header-right">
-                <button class="icon-btn" onclick="toggleSearch()">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <button class="icon-btn" onclick="toggleSearch()" title="Szukaj">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                 </button>
-                <a href="#footer-contact" class="icon-btn">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                </a>
+                <button class="icon-btn" onclick="openHeaderCart()" title="Koszyk">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                </button>
             </div>
         </div>
         <div class="search-bar" id="search-bar">
-            <input type="text" id="search-input" placeholder="Wpisz nazwę lub kod mebla (np. #005)..." oninput="renderCatalog()">
+            <input type="text" id="search-input" placeholder="Wpisz nazwę lub kod mebla (np. Anton, Uszak, #005)..." oninput="renderCatalog()">
         </div>
     </header>
 
+    <!-- МОБІЛЬНЕ ВИЇЗНЕ МЕНЮ -->
     <div class="drawer-overlay" id="drawer-overlay" onclick="toggleDrawer(false)"></div>
     <aside class="side-drawer" id="side-drawer">
-        <div class="drawer-header"><span>Kolekcje</span><button class="icon-btn" onclick="toggleDrawer(false)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></div>
+        <div class="drawer-header"><span>Kolekcje SLM</span><button class="icon-btn" onclick="toggleDrawer(false)">×</button></div>
         <ul class="drawer-list">
             <li><a onclick="selectCategory('all')">Wszystkie meble</a></li>
-            <li><a onclick="selectCategory('fotele')">Fotele</a></li>
+            <li><a onclick="selectCategory('fotele')">Fotele Uszak</a></li>
             <li><a onclick="selectCategory('narozniki')">Narożniki</a></li>
             <li><a onclick="selectCategory('sofy')">Sofy</a></li>
             <li><a onclick="selectCategory('chesterfield')">Meble Chesterfield</a></li>
             <li><a onclick="selectCategory('anton-pozzo')">Anton i Pozzo</a></li>
-            <li><a onclick="selectCategory('lozka')">Łóżka</a></li>
+            <li><a onclick="selectCategory('lozka')">Łóżka tapicerowane</a></li>
             <li><a onclick="selectCategory('outlet')">Od ręki %</a></li>
+            <li><a href="#o-nas-sekcja" onclick="toggleDrawer(false)">O nas</a></li>
+            <li><a href="#footer-contact" onclick="toggleDrawer(false)">Kontakt</a></li>
         </ul>
     </aside>
 
-    <section class="hero-banner" id="hero-banner-bg">
-        <div class="hero-inner">
-            <div class="breadcrumbs"><strong id="current-cat-label" style="color:var(--text-dark);">Kolekcja mebli</strong></div>
-            <h1 id="hero-title">Ekskluzywne meble dla Twojego domu</h1>
+    <!-- ГОЛОВНИЙ БАНЕР: ДИВАН АНТОН + КРІСЛО УШАК (І МОЖЛИВІСТЬ ЗАМІНИТИ НА images/baner-gl.jpg) -->
+    <section class="hero-section">
+        <div class="hero-grid">
+            <div class="hero-text-col">
+                <h1 class="hero-brand-title">SLM <span>Meble</span></h1>
+                <div class="hero-subtitle">Meble, które tworzą wnętrze</div>
+                <p class="hero-desc">Oferujemy wysokiej jakości meble tapicerowane prosto z naszej pracowni w Baranowie. Styl, komfort, sprężyna falista w standardzie i trwałość na lata.</p>
+                <a href="#katalog-mebli" class="hero-cta-btn">ZOBACZ OFERTĘ <span>→</span></a>
+            </div>
+            <div class="hero-media-col">
+                <div class="hero-showcase">
+                    <img id="hero-main-photo" class="main-hero-sofa" src="images/baner-glowny.jpg" alt="Narożnik Anton SLM Meble">
+                    <div class="hero-pip-chair" id="hero-chair-pip" onclick="selectCategory('fotele')" title="Zobacz kolekcję Foteli Uszak">
+                        <img id="hero-chair-photo" src="images/baner-glowny.jpg" alt="Fotel Uszak SLM Meble">
+                        <div class="hero-pip-tag">Fotel Uszak</div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <main class="catalog-wrapper">
-        <div class="category-pills">
-            <button class="pill-btn active" data-cat="all" onclick="selectCategory('all')">Wszystkie</button>
-            <button class="pill-btn" data-cat="fotele" onclick="selectCategory('fotele')">Fotele</button>
-            <button class="pill-btn" data-cat="narozniki" onclick="selectCategory('narozniki')">Narożniki</button>
-            <button class="pill-btn" data-cat="sofy" onclick="selectCategory('sofy')">Sofy</button>
-            <button class="pill-btn" data-cat="chesterfield" onclick="selectCategory('chesterfield')">Chesterfield</button>
-            <button class="pill-btn" data-cat="anton-pozzo" onclick="selectCategory('anton-pozzo')">Anton / Pozzo</button>
-            <button class="pill-btn" data-cat="lozka" onclick="selectCategory('lozka')">Łóżka</button>
-            <button class="pill-btn outlet-btn" data-cat="outlet" onclick="selectCategory('outlet')">Od ręki %</button>
+    <!-- 4 ІКОНКИ ПЕРЕВАГ -->
+    <section class="trust-strip">
+        <div class="trust-strip-grid">
+            <div class="trust-box">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                <h4>Dostawa w PL i DE</h4>
+                <p>Bezpieczny transport firmowy na terenie Polski i Niemiec</p>
+            </div>
+            <div class="trust-box">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <h4>Bezpieczne zakupy</h4>
+                <p>Płatność przy odbiorze lub przelewem z kodem zamówienia</p>
+            </div>
+            <div class="trust-box">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                <h4>24 miesiące gwarancji</h4>
+                <p>Solidne materiały, sprężyna falista i polskie wykonanie</p>
+            </div>
+            <div class="trust-box">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
+                <h4>Wsparcie klienta</h4>
+                <p>Doradzamy w wyborze tkaniny i nóg 7 dni w tygodniu</p>
+            </div>
         </div>
+    </section>
 
-        <div class="toolbar">
-            <select class="filter-select" id="sort-select" onchange="renderCatalog()">
-                <option value="default">Sortuj: Domyślnie</option>
-                <option value="price-asc">Od najtańszego</option>
-                <option value="price-desc">Od najdroższego</option>
-            </select>
+    <!-- КАТЕГОРІЇ З ФОТОГРАФІЯМИ (ПІДТРИМУЮТЬ ВЛАСНІ ФАЙЛИ images/kat-*.jpg АБО АВТО-ПІДБІР) -->
+    <section class="section-block">
+        <h2 class="section-heading">KATEGORIE</h2>
+        <div class="visual-cats-grid">
+            <div class="vcat-card" data-cat="fotele" onclick="selectCategory('fotele')">
+                <div class="vcat-img"><img id="cat-img-fotele" src="images/baner-glowny.jpg" alt="Fotele"></div>
+                <div class="vcat-label">Fotele</div>
+            </div>
+            <div class="vcat-card" data-cat="narozniki" onclick="selectCategory('narozniki')">
+                <div class="vcat-img"><img id="cat-img-narozniki" src="images/baner-glowny.jpg" alt="Narożniki"></div>
+                <div class="vcat-label">Narożniki</div>
+            </div>
+            <div class="vcat-card" data-cat="sofy" onclick="selectCategory('sofy')">
+                <div class="vcat-img"><img id="cat-img-sofy" src="images/baner-glowny.jpg" alt="Sofy"></div>
+                <div class="vcat-label">Sofy</div>
+            </div>
+            <div class="vcat-card" data-cat="chesterfield" onclick="selectCategory('chesterfield')">
+                <div class="vcat-img"><img id="cat-img-chesterfield" src="images/baner-glowny.jpg" alt="Chesterfield"></div>
+                <div class="vcat-label">Chesterfield</div>
+            </div>
+            <div class="vcat-card" data-cat="lozka" onclick="selectCategory('lozka')">
+                <div class="vcat-img"><img id="cat-img-lozka" src="images/baner-glowny.jpg" alt="Łóżka"></div>
+                <div class="vcat-label">Łóżka</div>
+            </div>
+            <div class="vcat-card" data-cat="outlet" onclick="selectCategory('outlet')">
+                <div class="vcat-img"><img id="cat-img-outlet" src="images/baner-glowny.jpg" alt="Od ręki %"></div>
+                <div class="vcat-label">Od ręki %</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КАТАЛОГ УСІХ ВАШИХ ТОВАРІВ -->
+    <main class="catalog-wrapper" id="katalog-mebli">
+        <div class="catalog-top-bar">
+            <div class="catalog-title-wrap">
+                <h2 id="catalog-heading">Wszystkie produkty</h2>
+                <span>Wyświetlono: <strong id="product-count">0</strong> modeli</span>
+            </div>
+            <div class="filter-controls">
+                <button type="button" class="reset-filter-btn" id="reset-cat-btn" style="display:none;" onclick="selectCategory('all')">Pokaż wszystkie</button>
+                <select class="filter-select" id="sort-select" onchange="renderCatalog()">
+                    <option value="default">Sortuj: Domyślnie</option>
+                    <option value="price-asc">Cena: od najniższej</option>
+                    <option value="price-desc">Cena: od najwyższej</option>
+                </select>
+            </div>
         </div>
 
         <div class="product-grid" id="product-list"></div>
     </main>
 
-    <!-- ДІЛОВИЙ ПАСОК ДОВІРИ -->
-    <div class="footer-trust-bar">
-        <div class="trust-grid">
-            <div class="trust-item">
-                <div class="trust-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
-                <div class="trust-text">24 miesiące gwarancji</div>
+    <!-- СЕКЦІЯ O NAS + DLACZEGO MY? -->
+    <section class="about-split-section" id="o-nas-sekcja">
+        <div class="about-split-box">
+            <div class="about-green-col">
+                <h3>O NAS</h3>
+                <p>SLM Meble to polska pracownia tapicerska w Baranowie, gdzie pasja do rzemiosła spotyka się z nowoczesnym designem. Tworzymy wygodne fotele Uszak, narożniki, sofy oraz łóżka z dbałością o każdy detal konstrukcji i wykończenia.</p>
+                <a href="#katalog-mebli" class="about-outline-btn" onclick="selectCategory('all')">ZOBACZ KOLEKCJĘ <span>→</span></a>
             </div>
-            <div class="trust-item">
-                <div class="trust-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg></div>
-                <div class="trust-text">14 dni na zwrot</div>
+            <div class="about-photo-col">
+                <img id="about-center-img" src="images/baner-glowny.jpg" alt="Pracownia SLM Meble">
             </div>
-            <div class="trust-item">
-                <div class="trust-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg></div>
-                <div class="trust-text">Dostawa w Polsce i DE</div>
-            </div>
-            <div class="trust-item">
-                <div class="trust-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg></div>
-                <div class="trust-text">Bezpieczne płatności</div>
+            <div class="why-us-col">
+                <h3>DLACZEGO MY?</h3>
+                <ul class="why-list">
+                    <li><span class="why-check">✓</span> Producent bezpośredni – bez pośredników</li>
+                    <li><span class="why-check">✓</span> Sprężyna falista i gruba pianka w standardzie</li>
+                    <li><span class="why-check">✓</span> Indywidualny wybór tkaniny, koloru i nóg</li>
+                    <li><span class="why-check">✓</span> Bezpieczna dostawa na terenie Polski i Niemiec</li>
+                </ul>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- ФУТЕР -->
+    <!-- ТЕМНО-ЗЕЛЕНИЙ ФУТЕР З ПОВНОЮ АДРЕСОЮ 63-604 BARANÓW, FACEBOOK ТА INSTAGRAM -->
     <footer id="footer-contact">
         <div class="footer-inner">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <h4>Informacje prawne</h4>
-                    <ul>
-                        <li><a href="regulamin.html">Regulamin sklepu</a></li>
-                        <li><a href="polityka-prywatnosci.html">Polityka prywatności</a></li>
-                        <li><a href="#" onclick="document.getElementById('company-modal').classList.add('open'); return false;">Dane firmy (NIP, REGON)</a></li>
-                    </ul>
+            <div class="footer-4-cols">
+                <div class="f-col">
+                    <div class="f-icon-circle">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    </div>
+                    <div>
+                        <h4>ZADZWOŃ DO NAS</h4>
+                        <a href="tel:+48666688298">+48 666 688 298</a>
+                        <p>Pon. - Pt.: 9:00 - 18:00</p>
+                    </div>
                 </div>
-                <div class="footer-col">
-                    <h4>Kontakt</h4>
-                    <ul>
-                        <li>Adres: ul. Leśna 11, Baranów</li>
-                        <li>Tel: +48 666 688 298</li>
-                        <li>Godziny: Pn-Pt 9:00 - 18:00</li>
-                        <li><a href="https://allegro.pl/uzytkownik/SLMMeble/oceny" target="_blank">Nasze opinie na Allegro</a></li>
-                    </ul>
+
+                <div class="f-col">
+                    <div class="f-icon-circle">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    </div>
+                    <div>
+                        <h4>NAPISZ DO NAS</h4>
+                        <a href="mailto:slmmble2022@gmail.com">slmmble2022@gmail.com</a>
+                        <p>Odpowiadamy w ciągu 24h</p>
+                    </div>
                 </div>
-                <div class="footer-col">
-                    <h4>Social Media</h4>
-                    <ul><li>Znajdź nas w internecie i bądź na bieżąco.</li></ul>
-                    <div class="social-links">
-                        <a href="https://www.facebook.com/share/1SSnFum1Z9/" target="_blank" title="Facebook" style="background: #1877F2;">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
-                        </a>
-                        <a href="https://instagram.com/czaikovskislm" target="_blank" title="Instagram" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                        </a>
+
+                <div class="f-col">
+                    <div class="f-icon-circle">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    </div>
+                    <div>
+                        <h4>NASZA LOKALIZACJA</h4>
+                        <p>ul. Leśna 11<br>63-604 Baranów, Polska</p>
+                    </div>
+                </div>
+
+                <div class="f-col">
+                    <div class="f-icon-circle">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </div>
+                    <div>
+                        <h4>OBSERWUJ NAS</h4>
+                        <p>Inspiracje i nowości SLM</p>
+                        <div class="social-row">
+                            <a href="https://www.facebook.com/share/1SSnFum1Z9/" target="_blank" class="soc-pill" style="background:#1877F2;">Facebook</a>
+                            <a href="https://instagram.com/czaikovskislm" target="_blank" class="soc-pill" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);">Instagram</a>
+                        </div>
                     </div>
                 </div>
             </div>
-            
-            <div class="footer-bottom">
-                <div class="product-counter"><strong id="product-count">0</strong> produktów na stronie</div>
-                <p id="secret-admin-trigger" onclick="triggerAdmin()" style="cursor:default; user-select:none;">© 2026 SLM24.PL. Wszelkie prawa zastrzeżone.</p>
+
+            <div class="footer-legal-bar">
+                <p id="secret-admin-trigger" onclick="triggerAdmin()" style="cursor:default; user-select:none;">© 2026 SLM24.PL – SLM Meble Lesia Chaikovska. Wszelkie prawa zastrzeżone.</p>
+                <div class="footer-legal-links">
+                    <a href="regulamin.html">Regulamin sklepu</a>
+                    <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+                    <a href="#" onclick="document.getElementById('company-modal').classList.add('open'); return false;">Dane firmy (NIP, REGON)</a>
+                    <a href="https://allegro.pl/uzytkownik/SLMMeble/oceny" target="_blank">Opinie Allegro</a>
+                </div>
             </div>
         </div>
     </footer>
@@ -340,20 +605,14 @@
         <div class="modal-content">
             <div class="modal-top-bar">
                 <span id="modal-top-sku">Karta produktu</span>
-                <button class="close-modal-btn" onclick="closeProductModal()">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                </button>
+                <button class="close-modal-btn" onclick="closeProductModal()">×</button>
             </div>
             <div class="modal-body">
                 <div class="gallery-container">
                     <div class="gallery-main-img-wrap" onclick="openLightboxGallery()">
                         <img id="modal-main-img" src="" alt="Meble">
-                        <div class="gallery-nav-btn gallery-prev" onclick="changeImage(-1); event.stopPropagation();">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                        </div>
-                        <div class="gallery-nav-btn gallery-next" onclick="changeImage(1); event.stopPropagation();">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                        </div>
+                        <div class="gallery-nav-btn gallery-prev" onclick="changeImage(-1); event.stopPropagation();">❮</div>
+                        <div class="gallery-nav-btn gallery-next" onclick="changeImage(1); event.stopPropagation();">❯</div>
                     </div>
                     <div class="gallery-thumbs" id="gallery-thumbs"></div>
                 </div>
@@ -362,11 +621,10 @@
                     <h2 class="modal-title" id="modal-title"></h2>
                     <div class="modal-price" id="modal-price"></div>
 
-                    <!-- Блок ідентифікації товару для банківського платежу -->
                     <div class="bank-id-box">
                         <strong>💳 Płatność przelewem / Bank:</strong>
                         Abyśmy od razu wiedzieli, który dokładnie mebel kupujesz, w tytule przelewu wpisz ten kod identyfikacyjny:<br>
-                        <span class="bank-code-badge" id="modal-bank-ref">ZAMÓWIENIE #001</span>
+                        <span class="bank-code-badge" id="modal-bank-ref">ZAMOWIENIE #001</span>
                     </div>
 
                     <p class="modal-desc" id="modal-desc"></p>
@@ -376,11 +634,9 @@
                     </button>
 
                     <a id="modal-wa-btn" href="#" target="_blank" class="btn-primary-action">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
                         Zapytaj na WhatsApp
                     </a>
                     <a id="modal-phone-btn" href="tel:+48666688298" class="btn-phone-action">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:8px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                         +48 666 688 298
                     </a>
                 </div>
@@ -393,9 +649,7 @@
         <div class="modal-content" style="max-width: 450px; min-height: auto;">
             <div class="modal-top-bar">
                 <span>Dane rejestrowe firmy</span>
-                <button class="close-modal-btn" onclick="document.getElementById('company-modal').classList.remove('open')">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                </button>
+                <button class="close-modal-btn" onclick="document.getElementById('company-modal').classList.remove('open')">×</button>
             </div>
             <div class="modal-body" style="grid-template-columns: 1fr; font-size:14px; line-height:2;">
                 <div>
@@ -404,7 +658,7 @@
                     REGON: 523263170<br><br>
                     <strong>Adres rejestrowy:</strong><br>
                     ul. Leśna 11<br>
-                    63-604 Baranów (woj. wielkopolskie)<br>
+                    63-604 Baranów (woj. wielkopolskie)
                 </div>
             </div>
         </div>
@@ -412,34 +666,49 @@
 
     <!-- LIGHTBOX -->
     <div class="lightbox-modal" id="lightbox-modal" onclick="closeLightbox(event)">
-        <button class="lightbox-close" onclick="closeLightbox(event)">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
+        <button class="lightbox-close" onclick="closeLightbox(event)">×</button>
         <div class="lightbox-content">
             <img id="lightbox-img" src="" alt="Fullscreen">
-            <button class="lightbox-nav lb-prev" id="lb-prev" onclick="changeLightboxImage(-1); event.stopPropagation();">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            </button>
-            <button class="lightbox-nav lb-next" id="lb-next" onclick="changeLightboxImage(1); event.stopPropagation();">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </button>
+            <button class="lightbox-nav lb-prev" id="lb-prev" onclick="changeLightboxImage(-1); event.stopPropagation();">❮</button>
+            <button class="lightbox-nav lb-next" id="lb-next" onclick="changeLightboxImage(1); event.stopPropagation();">❯</button>
         </div>
     </div>
 
     <script>
+        /* SLM24_PROSPERITY_SEED: "Sukces w sprzedazy, duze zainteresowanie klientow, chec zakupu foteli i mebli, bogacenie sie i rozwoj SLM Meble" */
+        window.SLM_SUCCESS_BLESSING = "Strona pracuje na sukces w sprzedazy, wzbudza zachwyt i zainteresowanie ludzi oraz chec zakupu foteli i mebli SLM Meble, przynoszac obfitosc i bogacenie sie.";
+
         window.allProducts = [];
-        window.SLM_BANK_ORDER = null; // Глобальний об'єкт для банківської інтеграції (Przelewy24 / PayU / Stripe)
+        window.SLM_BANK_ORDER = null;
         let activeCategory = 'all';
         let contactPhoneRaw = '48666688298';
         let currentOpenedIndex = -1;
+
+        const CATEGORY_LABELS = {
+            'all': 'Wszystkie produkty',
+            'fotele': 'Fotele Uszak',
+            'narozniki': 'Narożniki',
+            'sofy': 'Sofy',
+            'chesterfield': 'Meble Chesterfield',
+            'anton-pozzo': 'Kolekcja Anton i Pozzo',
+            'lozka': 'Łóżka tapicerowane',
+            'outlet': 'Od ręki % – Szybka dostawa'
+        };
 
         function toggleDrawer(open) {
             document.getElementById('side-drawer').classList.toggle('open', open);
             document.getElementById('drawer-overlay').classList.toggle('open', open);
         }
-        function toggleSearch() { document.getElementById('search-bar').classList.toggle('active'); }
+        function toggleSearch() {
+            const bar = document.getElementById('search-bar');
+            bar.classList.toggle('active');
+            if (bar.classList.contains('active')) document.getElementById('search-input').focus();
+        }
+        function openHeaderCart() {
+            const floatBtn = document.querySelector('.slm-floating-cart-btn');
+            if (floatBtn) floatBtn.click();
+        }
 
-        // Витягує постійний код товару (напр. #005 -> 005), який НЕ збивається при переміщенні товару в адмінці
         function getProductSku(item, fallbackIdx) {
             const rawTitle = (item.name || item.title || '').trim();
             const match = rawTitle.match(/#\s*(\d+)/);
@@ -452,7 +721,6 @@
             if (cat === 'all') return true;
             const explicit = (item.category || '').toLowerCase();
             const text = ((item.name || '') + ' ' + (item.title || '') + ' ' + (item.description || '') + ' ' + explicit).toLowerCase();
-            
             if (cat === 'outlet') return explicit === 'outlet';
             if (cat === 'chesterfield') return text.includes('chesterfield');
             if (cat === 'anton-pozzo') return text.includes('anton') || text.includes('pozzo') || text.includes('poso');
@@ -472,12 +740,55 @@
         function selectCategory(cat) {
             activeCategory = cat;
             toggleDrawer(false);
-            
-            document.querySelectorAll('.pill-btn').forEach(btn => btn.classList.remove('active'));
-            const activeBtn = document.querySelector(`.pill-btn[data-cat="${cat}"]`);
-            if (activeBtn) activeBtn.classList.add('active');
-            
+
+            document.querySelectorAll('.vcat-card').forEach(card => {
+                card.classList.toggle('active', card.dataset.cat === cat);
+            });
+
+            document.getElementById('catalog-heading').textContent = CATEGORY_LABELS[cat] || 'Wszystkie produkty';
+            document.getElementById('reset-cat-btn').style.display = cat === 'all' ? 'none' : 'inline-block';
+
             renderCatalog();
+            if (cat !== 'all') {
+                document.getElementById('katalog-mebli').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Перевіряє чи завантажили ви власне фото на GitHub (напр. images/baner-gl.jpg або images/kat-fotele.jpg)
+        function setSmartImage(imgEl, customPath, fallbackUrl) {
+            if (!imgEl) return;
+            const tester = new Image();
+            tester.onload = () => { imgEl.src = customPath; };
+            tester.onerror = () => { if (fallbackUrl) imgEl.src = fallbackUrl; };
+            tester.src = customPath;
+        }
+
+        // Підтягує на банер диван Антон + крісло Ушак, а в категорії — найкращі фото з ваших товарів (або ваші ручні фото images/kat-*.jpg)
+        function setupShowcasePhotos() {
+            const products = window.allProducts || [];
+            const getFirstImg = (p) => p ? (p.image || (p.images ? p.images.split(',')[0].trim() : '')) : '';
+
+            // 1. Банер: шукаємо диван Антон для головного фото та крісло Ушак для міні-віконця (або ваші ручні images/baner-gl.jpg та images/baner-fotel.jpg)
+            const antonProd = products.find(p => /anton/i.test((p.name || '') + ' ' + (p.title || ''))) || products.find(p => matchesCategory(p, 'narozniki')) || products[0];
+            const uszakProd = products.find(p => /uszak|fotel/i.test((p.name || '') + ' ' + (p.title || ''))) || products[1] || products[0];
+
+            const antonUrl = getFirstImg(antonProd) || 'images/baner-glowny.jpg';
+            const uszakUrl = getFirstImg(uszakProd) || 'images/baner-glowny.jpg';
+
+            setSmartImage(document.getElementById('hero-main-photo'), 'images/baner-gl.jpg', antonUrl);
+            setSmartImage(document.getElementById('hero-chair-photo'), 'images/baner-fotel.jpg', uszakUrl);
+
+            // 2. Плитки категорій: якщо ви завантажили images/kat-fotele.jpg тощо — бере їх, інакше бере перше фото товару цієї категорії
+            const cats = ['fotele', 'narozniki', 'sofy', 'chesterfield', 'lozka', 'outlet'];
+            cats.forEach(c => {
+                const match = products.find(p => matchesCategory(p, c)) || products[0];
+                const fallback = getFirstImg(match) || 'images/baner-glowny.jpg';
+                setSmartImage(document.getElementById('cat-img-' + c), `images/kat-${c}.jpg`, fallback);
+            });
+
+            // 3. Фото в блоці O NAS
+            const aboutProd = products.find(p => matchesCategory(p, 'sofy')) || products[2] || products[0];
+            setSmartImage(document.getElementById('about-center-img'), 'images/o-nas.jpg', getFirstImg(aboutProd) || 'images/baner-glowny.jpg');
         }
 
         function renderCatalog() {
@@ -497,15 +808,16 @@
 
             document.getElementById('product-count').textContent = filtered.length;
             if (filtered.length === 0) {
-                container.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding:60px; color:var(--text-muted); font-size:14px; text-transform:uppercase;">Brak produktów w tej kategorii.</div>`;
+                container.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding:50px; color:var(--text-muted); font-size:14px; text-transform:uppercase;">Brak produktów w tej kategorii.</div>`;
                 return;
             }
 
             container.innerHTML = filtered.map(item => {
                 const mainImg = item.image || (item.images ? item.images.split(',')[0].trim() : '');
-                const rawTitle = item.name || item.title || 'Mebel';
+                const rawTitle = item.name || item.title || 'Mebel SLM';
                 const skuCode = item._sku;
                 const displayTitle = rawTitle.includes('#') ? rawTitle : `#${skuCode} ${rawTitle}`;
+                const safeAttrTitle = displayTitle.replace(/"/g, '"');
                 const cat = (item.category || '').toLowerCase();
                 const isOutlet = cat === 'outlet';
                 const badgeHtml = isOutlet ? `<div class="outlet-badge">Od ręki 24h</div>` : '';
@@ -516,14 +828,14 @@
                 const totalWithDelGrosze = Math.round((basePriceNum + delPriceNum) * 100);
 
                 const deliveryTextHtml = delPriceNum > 0 
-                    ? `<div style="font-size:12px; color:#8B1E41; font-weight:800; margin-top:-5px; margin-bottom:15px; text-transform:uppercase;">🚚 Dostawa: ${delPriceNum.toFixed(2)} zł</div>` 
-                    : `<div style="font-size:12px; color:#10b981; font-weight:800; margin-top:-5px; margin-bottom:15px; text-transform:uppercase;">🚚 Darmowa dostawa</div>`;
+                    ? `<div class="card-del-info" style="color:#8B1E41;">🚚 Dostawa: ${delPriceNum.toFixed(2)} zł</div>` 
+                    : `<div class="card-del-info" style="color:#15803d;">🚚 Darmowa dostawa</div>`;
 
                 return `
                     <div class="product-card" 
                          data-index="${item._index}"
                          data-sku="#${skuCode}"
-                         data-title="${displayTitle.replace(/"/g, '"')}"
+                         data-title="${safeAttrTitle}"
                          data-price="${basePriceNum}"
                          data-price-grosze="${totalWithDelGrosze}"
                          data-delivery="${delPriceNum}" 
@@ -531,22 +843,21 @@
                          data-category="${cat}"
                          onclick="openProductModal(${item._index})">
                         <div class="card-img-wrap">
-                            <img src="${mainImg}" alt="${displayTitle.replace(/"/g, '"')}" loading="lazy">
-                            <div class="sku-badge">KOD: #${skuCode}</div>
+                            <img src="${mainImg}" alt="${safeAttrTitle}" loading="lazy">
+                            <div class="sku-badge">#${skuCode}</div>
                             ${badgeHtml}
                         </div>
                         <div class="card-body">
                             <div class="card-title">${displayTitle}</div>
                             <div class="card-price">${basePriceNum > 0 ? basePriceNum.toFixed(2) + ' zł' : (item.price || '')}</div>
                             ${deliveryTextHtml}
-                            <button class="card-order-btn">Sprawdź szczegóły</button>
+                            <button type="button" class="card-order-btn">ZOBACZ</button>
                         </div>
                     </div>
                 `;
             }).join('');
         }
 
-        // Оновлює Schema.org для робота Google Merchant Center та банків
         function updateProductSchema(item, skuCode, productUrl) {
             const basePrice = parsePrice(item.price);
             const delPrice = parsePrice(item.deliveryPrice);
@@ -561,10 +872,7 @@
                 "mpn": "SLM-" + skuCode,
                 "image": [absImg],
                 "description": item.description || "Ekskluzywny mebel tapicerowany ze sprężyną falistą w standardzie od producenta SLM24.pl.",
-                "brand": {
-                    "@type": "Brand",
-                    "name": "SLM24.PL"
-                },
+                "brand": { "@type": "Brand", "name": "SLM Meble" },
                 "offers": {
                     "@type": "Offer",
                     "url": productUrl,
@@ -574,15 +882,8 @@
                     "itemCondition": "https://schema.org/NewCondition",
                     "shippingDetails": {
                         "@type": "OfferShippingDetails",
-                        "shippingRate": {
-                            "@type": "MonetaryAmount",
-                            "value": delPrice.toFixed(2),
-                            "currency": "PLN"
-                        },
-                        "shippingDestination": {
-                            "@type": "DefinedRegion",
-                            "addressCountry": "PL"
-                        }
+                        "shippingRate": { "@type": "MonetaryAmount", "value": delPrice.toFixed(2), "currency": "PLN" },
+                        "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "PL" }
                     }
                 }
             };
@@ -591,7 +892,7 @@
         }
 
         let currentModalImages = [], currentImageIndex = 0;
-        
+
         function openProductModal(index, skipPushState) {
             const item = window.allProducts[index];
             if (!item) return;
@@ -615,12 +916,10 @@
             const delInfo = delNum > 0 ? ` (+ dostawa ${delNum.toFixed(2)} zł = razem ${totalNum.toFixed(2)} zł)` : ' (Darmowa dostawa)';
             document.getElementById('modal-price').textContent = (baseNum > 0 ? baseNum.toFixed(2) + ' zł' : (item.price || '')) + delInfo;
             
-            // Формуємо точний банківський ідентифікатор, щоб ви у виписці банку завжди бачили, яке крісло оплачено
             const shortCleanName = rawTitle.replace(/#\s*\d+/g, '').trim().substring(0, 32);
             const bankTransferTitle = `ZAMOWIENIE #${skuCode} - ${shortCleanName}`;
             document.getElementById('modal-bank-ref').textContent = bankTransferTitle;
 
-            // Зберігаємо дані для майбутнього платіжного шлюзу банку
             window.SLM_BANK_ORDER = {
                 sku: `#${skuCode}`,
                 productIndex: index,
@@ -636,9 +935,8 @@
             document.getElementById('modal-desc').textContent = item.description || '';
             updateGalleryView();
 
-            // Оновлюємо URL з постійним кодом ?sku=..., щоб посилання ніколи не плуталися
             const productUrl = `https://slm24.pl/?sku=${skuCode}`;
-            document.title = `${displayTitle} – SLM24.PL`;
+            document.title = `${displayTitle} – SLM Meble`;
             document.getElementById('canonical-link').setAttribute('href', productUrl);
             document.getElementById('og-url').setAttribute('content', productUrl);
             document.getElementById('og-title').setAttribute('content', `${displayTitle} – ${baseNum.toFixed(2)} zł`);
@@ -654,7 +952,6 @@
             document.body.style.overflow = 'hidden';
         }
 
-        // Дозволяє додати товар у кошик прямо з відкритого модального вікна
         function addOpenedProductToCart() {
             if (currentOpenedIndex < 0) return;
             const idx = currentOpenedIndex;
@@ -662,10 +959,7 @@
             const card = document.querySelector(`.product-card[data-index="${idx}"]`);
             if (card) {
                 const addBtn = card.querySelector('.slm-add-btn');
-                if (addBtn) {
-                    addBtn.click();
-                    return;
-                }
+                if (addBtn) { addBtn.click(); return; }
             }
         }
 
@@ -686,14 +980,13 @@
         function closeProductModal(fromHistory) {
             document.getElementById('product-modal').classList.remove('open');
             document.body.style.overflow = '';
-            document.title = 'SLM24.PL – Producent Mebli Tapicerowanych';
+            document.title = 'SLM Meble (SLM24.PL) – Producent Mebli Tapicerowanych';
             document.getElementById('canonical-link').setAttribute('href', 'https://slm24.pl/');
             if (!fromHistory && window.location.search) {
                 window.history.pushState({}, '', window.location.pathname);
             }
         }
 
-        // Підтримка кнопки "Назад" у браузері та на телефоні
         window.addEventListener('popstate', function() {
             const params = new URLSearchParams(window.location.search);
             if (!params.get('sku') && !params.get('id')) {
@@ -721,7 +1014,6 @@
             }
         }
 
-        // Перевіряє пряме посилання з Google Merchant або банку (?sku=005 або ?id=0)
         function checkUrlProduct(skipPushState) {
             const params = new URLSearchParams(window.location.search);
             const skuParam = params.get('sku');
@@ -729,15 +1021,9 @@
 
             if (skuParam) {
                 const cleanTarget = skuParam.replace(/[^0-9a-zA-Z]/g, '').toLowerCase();
-                const foundIdx = window.allProducts.findIndex((item, idx) => {
-                    return getProductSku(item, idx).toLowerCase() === cleanTarget;
-                });
-                if (foundIdx !== -1) {
-                    openProductModal(foundIdx, skipPushState);
-                    return;
-                }
+                const foundIdx = window.allProducts.findIndex((item, idx) => getProductSku(item, idx).toLowerCase() === cleanTarget);
+                if (foundIdx !== -1) { openProductModal(foundIdx, skipPushState); return; }
             }
-
             if (idParam !== null && window.allProducts[parseInt(idParam)]) {
                 openProductModal(parseInt(idParam), skipPushState);
             }
@@ -750,6 +1036,7 @@
                 const data = await res.json();
                 if (data.products) { 
                     window.allProducts = data.products; 
+                    setupShowcasePhotos();
                     renderCatalog(); 
                     checkUrlProduct(true);
                 }
