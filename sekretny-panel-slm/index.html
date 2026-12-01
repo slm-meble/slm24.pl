@@ -127,6 +127,9 @@
             display: flex; justify-content: space-between; align-items: center;
             flex-wrap: wrap; gap: 8px; margin-bottom: 6px;
         }
+        .token-status {
+            font-size: 12px; font-weight: 700; margin-top: 8px;
+        }
     </style>
 </head>
 <body>
@@ -135,8 +138,11 @@
         <div class="pin-box">
             <h2>🔒 Panel SLM24</h2>
             <p style="color:var(--text-muted); font-size:14px; margin-bottom:15px;">Wprowadź hasło administratora</p>
-            <input type="password" id="pinInput" class="pin-input" maxlength="32" autocomplete="off">
-            <button class="btn btn-full" onclick="loginPin()">Wejdź do panelu</button>
+            <form onsubmit="event.preventDefault(); loginPin();">
+                <input type="text" name="username" value="admin" autocomplete="username" style="position:absolute; left:-9999px; opacity:0;" tabindex="-1" aria-hidden="true">
+                <input type="password" id="pinInput" name="password" class="pin-input" maxlength="32" autocomplete="current-password" placeholder="••••••••">
+                <button type="submit" class="btn btn-full">Wejdź do panelu</button>
+            </form>
             <p id="pinErr" style="color:#d01f58; margin-top:12px; font-size:14px; display:none; font-weight:bold;">Nieprawidłowe hasło!</p>
         </div>
     </div>
@@ -145,27 +151,29 @@
         <header>
             <h1>⚙️ Zarządzanie Sklepem SLM24 (🇵🇱 PL + 🇩🇪 DE)</h1>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button class="btn btn-gray" style="padding:8px 14px; font-size:13px;" onclick="toggleBox('tokenBox')">🔑 Klucz GitHub</button>
-                <button class="btn" style="background:var(--ai-purple); padding:8px 14px; font-size:13px;" onclick="toggleBox('geminiBox')">🤖 Klucz AI</button>
+                <button type="button" class="btn btn-gray" id="ghHeaderBtn" style="padding:8px 14px; font-size:13px;" onclick="toggleBox('tokenBox')">🔑 Klucz GitHub</button>
+                <button type="button" class="btn" style="background:var(--ai-purple); padding:8px 14px; font-size:13px;" onclick="toggleBox('geminiBox')">🤖 Klucz AI</button>
                 <a href="/" target="_blank" class="btn" style="padding:8px 14px; font-size:13px;">🇵🇱 Sklep PL</a>
                 <a href="/de/" target="_blank" class="btn" style="padding:8px 14px; font-size:13px; background:#1f1d1a;">🇩🇪 Sklep DE</a>
+                <button type="button" class="btn btn-gray" style="padding:8px 12px; font-size:13px;" onclick="logoutAdmin()" title="Wyloguj z panelu">🚪</button>
             </div>
         </header>
 
         <div class="card" id="tokenBox" style="display:none; background:#fff8e6; border-color:#ffd54f;">
-            <h3>🔑 Połączenie z serwerem GitHub (jednorazowo)</h3>
-            <p style="font-size:13px; color:#555; margin-bottom:10px;">Klucz Personal Access Token z GitHuba:</p>
-            <div style="display:flex; gap:10px;">
-                <input type="password" id="ghTokenInput" class="form-control" style="margin:0;">
-                <button class="btn btn-green" onclick="saveToken()">Zapisz</button>
+            <h3>🔑 Połączenie z serwerem GitHub (zapisuje się na stałe w przeglądarce)</h3>
+            <p style="font-size:13px; color:#555; margin-bottom:10px;">Wklej klucz Personal Access Token z GitHuba (zaczyna się od <b>ghp_...</b>):</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <input type="text" id="ghTokenInput" class="form-control" style="margin:0; flex:1; min-width:200px; font-family:monospace;" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
+                <button type="button" class="btn btn-green" onclick="saveToken()">Zapisz klucz</button>
             </div>
+            <div id="ghTokenStatus" class="token-status"></div>
         </div>
 
         <div class="card" id="geminiBox" style="display:none; background:#f3e8ff; border-color:#d8b4fe;">
-            <h3 style="color:var(--ai-purple);">🤖 Klucz sztucznej inteligencji AI (jednorazowo)</h3>
-            <div style="display:flex; gap:10px;">
-                <input type="password" id="geminiKeyInput" class="form-control" style="margin:0;">
-                <button class="btn" style="background:var(--ai-purple);" onclick="saveGeminiKey()">Zapisz klucz AI</button>
+            <h3 style="color:var(--ai-purple);">🤖 Klucz sztucznej inteligencji AI (zapisuje się na stałe)</h3>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <input type="text" id="geminiKeyInput" class="form-control" style="margin:0; flex:1; min-width:200px; font-family:monospace;" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="gsk_...">
+                <button type="button" class="btn" style="background:var(--ai-purple);" onclick="saveGeminiKey()">Zapisz klucz AI</button>
             </div>
         </div>
 
@@ -176,29 +184,29 @@
             <div class="form-row">
                 <div class="form-group">
                     <label>🇵🇱 Nazwa mebla po polsku (np. #005 Fotel Uszak...)</label>
-                    <input type="text" id="fName" class="form-control">
+                    <input type="text" id="fName" class="form-control" autocomplete="off">
                 </div>
                 <div class="form-group">
                     <label>Cena w Polsce (np. 1299.00 zł)</label>
-                    <input type="text" id="fPrice" class="form-control">
+                    <input type="text" id="fPrice" class="form-control" autocomplete="off">
                 </div>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
                     <label>🇩🇪 Nazwa po niemiecku (AI wypełni automatycznie)</label>
-                    <input type="text" id="fNameDE" class="form-control" placeholder="np. #005 Ohrensessel Velours...">
+                    <input type="text" id="fNameDE" class="form-control" autocomplete="off" placeholder="np. #005 Ohrensessel Velours...">
                 </div>
                 <div class="form-group">
                     <label>🚚 Koszt dostawy w PL (zł) - wpisz 0 jeśli darmowa</label>
-                    <input type="number" id="fDelivery" class="form-control" placeholder="np. 150">
+                    <input type="number" id="fDelivery" class="form-control" autocomplete="off" placeholder="np. 150">
                 </div>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
                     <label>💪 Usługa wniesienia w PL (zł) - opcjonalnie</label>
-                    <input type="number" id="fCarry" class="form-control" placeholder="np. 100">
+                    <input type="number" id="fCarry" class="form-control" autocomplete="off" placeholder="np. 100">
                 </div>
                 <div class="form-group">
                     <label>Kategoria</label>
@@ -240,13 +248,13 @@
             </div>
 
             <div class="form-group">
-                <label>🇩🇪 Opis po niemiecku (dla klientów z Niemiec на slm24.pl/de/)</label>
+                <label>🇩🇪 Opis po niemiecku (dla klientów z Niemiec na slm24.pl/de/)</label>
                 <textarea id="fDescDE" class="form-control" placeholder="Tutaj automatycznie pojawi się profesjonalny opis po niemiecku..."></textarea>
             </div>
 
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <button class="btn btn-green" id="submitFormBtn" style="flex:1;" onclick="saveProductToList()">💾 Zapisz ogłoszenie i wyślij na stronę</button>
-                <button class="btn btn-gray" id="cancelEditBtn" style="display:none;" onclick="clearForm()">Anuluj edycję</button>
+                <button type="button" class="btn btn-green" id="submitFormBtn" style="flex:1;" onclick="saveProductToList()">💾 Zapisz ogłoszenie i wyślij na stronę</button>
+                <button type="button" class="btn btn-gray" id="cancelEditBtn" style="display:none;" onclick="clearForm()">Anuluj edycję</button>
             </div>
         </div>
 
@@ -254,8 +262,8 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:15px;">
                 <h3 style="margin:0; border:none;">📦 Lista aktywnych ogłoszeń (<span id="countBadge">0</span>)</h3>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <button class="btn-ai" id="batchDeBtn" onclick="translateAllProductsToGerman()">🇩🇪 Przetłumacz wszystkie ogłoszenia na niemiecki (AI)</button>
-                    <button class="btn btn-green" style="padding:8px 14px; font-size:13px;" onclick="syncWithGitHub()">🔄 Odśwież listę</button>
+                    <button type="button" class="btn-ai" id="batchDeBtn" onclick="translateAllProductsToGerman()">🇩🇪 Przetłumacz wszystkie ogłoszenia na niemiecki (AI)</button>
+                    <button type="button" class="btn btn-green" style="padding:8px 14px; font-size:13px;" onclick="syncWithGitHub()">🔄 Odśwież listę</button>
                 </div>
             </div>
             <div id="productsContainer">Ładowanie ogłoszeń...</div>
@@ -275,33 +283,60 @@
         let localPhotoCache = {}; 
         let homeJsonSha = "";
 
+        function openAdminPanel() {
+            document.getElementById('pinScreen').classList.remove('active');
+            document.getElementById('mainScreen').classList.add('active');
+            initKeys();
+            syncWithGitHub();
+        }
+
         function loginPin() {
             const val = document.getElementById('pinInput').value.trim();
             if (val === ADMIN_PIN) {
-                document.getElementById('pinScreen').classList.remove('active');
-                document.getElementById('mainScreen').classList.add('active');
-                initKeys();
-                syncWithGitHub();
+                localStorage.setItem('slm_admin_logged', '1');
+                openAdminPanel();
             } else {
                 document.getElementById('pinErr').style.display = 'block';
             }
         }
-        
-        document.getElementById('pinInput').addEventListener('keydown', function(e) {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                loginPin();
+
+        function logoutAdmin() {
+            localStorage.removeItem('slm_admin_logged');
+            location.reload();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('slm_admin_logged') === '1') {
+                openAdminPanel();
             }
         });
 
-        function getToken() { return (localStorage.getItem('slm_gh_token') || '').trim(); }
+        function getToken() { return (localStorage.getItem('slm_gh_token') || '').replace(/\s+/g, ''); }
         function getGeminiKey() { return (localStorage.getItem('slm_gemini_key') || '').replace(/\s+/g, ''); }
+
+        function updateTokenBadge() {
+            const gh = getToken();
+            const hdrBtn = document.getElementById('ghHeaderBtn');
+            const statusEl = document.getElementById('ghTokenStatus');
+            if (gh) {
+                hdrBtn.style.background = '#2e7d32';
+                hdrBtn.textContent = '🔑 Klucz GitHub ✓';
+                statusEl.style.color = '#2e7d32';
+                statusEl.textContent = '✅ Klucz zapisany (' + gh.slice(0, 7) + '••••' + gh.slice(-4) + ')';
+            } else {
+                hdrBtn.style.background = '#d97706';
+                hdrBtn.textContent = '🔑 Wpisz Klucz GitHub!';
+                statusEl.style.color = '#b91c1c';
+                statusEl.textContent = '⚠️ Brak klucza GitHub — zapisywanie zmian nie zadziała.';
+            }
+        }
 
         function initKeys() {
             const gh = getToken();
             const gem = getGeminiKey();
             document.getElementById('ghTokenInput').value = gh;
             document.getElementById('geminiKeyInput').value = gem;
+            updateTokenBadge();
             if (!gh) document.getElementById('tokenBox').style.display = 'block';
         }
 
@@ -311,11 +346,12 @@
         }
 
         function saveToken() {
-            const val = document.getElementById('ghTokenInput').value.trim();
+            const val = document.getElementById('ghTokenInput').value.replace(/\s+/g, '');
             if (!val) return alert('Wpisz klucz GitHub!');
             localStorage.setItem('slm_gh_token', val);
+            updateTokenBadge();
             document.getElementById('tokenBox').style.display = 'none';
-            showStatus('✅ Klucz GitHub zapisany!', 3000);
+            showStatus('✅ Klucz GitHub zapisany na stałe!', 3000);
             syncWithGitHub();
         }
 
@@ -336,7 +372,6 @@
             }
         }
 
-        // Генерує одночасно польський та німецький опис + німецьку назву
         async function generateDescriptionWithAI() {
             const apiKey = getGeminiKey();
             if (!apiKey) {
@@ -411,7 +446,6 @@ Zwróć odpowiedź DOKŁADNIE w tym formacie (użyj separatorów ===NAME_DE=== o
             }
         }
 
-        // Перекладає ВСІ існуючі товари в каталозі на німецьку мову і зберігає їх у базу
         async function translateAllProductsToGerman() {
             const apiKey = getGeminiKey();
             if (!apiKey) {
@@ -420,7 +454,8 @@ Zwróć odpowiedź DOKŁADNIE w tym formacie (użyj separatorów ===NAME_DE=== o
                 return;
             }
             if (!getToken()) {
-                alert('Najpierw wpisz swój Klucz GitHub!');
+                alert('Najpierw kliknij "🔑 Wpisz Klucz GitHub!" i zapisz klucz!');
+                document.getElementById('tokenBox').style.display = 'block';
                 return;
             }
 
@@ -544,9 +579,9 @@ Zwróć odpowiedź DOKŁADNIE w tym formacie:
                         </div>
                     </div>
                     <div class="prod-actions">
-                        ${idx > 0 ? `<button class="btn-sm btn-pin" onclick="pinToTop(${idx})">📌 Na górę</button>` : ''}
-                        <button class="btn-sm btn-edit" onclick="startEditProduct(${idx})">✏️ Edytuj</button>
-                        <button class="btn-sm btn-del" onclick="removeProduct(${idx})">🗑️ Usuń</button>
+                        ${idx > 0 ? `<button type="button" class="btn-sm btn-pin" onclick="pinToTop(${idx})">📌 Na górę</button>` : ''}
+                        <button type="button" class="btn-sm btn-edit" onclick="startEditProduct(${idx})">✏️ Edytuj</button>
+                        <button type="button" class="btn-sm btn-del" onclick="removeProduct(${idx})">🗑️ Usuń</button>
                     </div>
                 </div>`;
             }).join('');
@@ -558,7 +593,8 @@ Zwróć odpowiedź DOKŁADNIE w tym formacie:
 
             const token = getToken();
             if (!token) {
-                alert('Najpierw wklej swój Klucz GitHub!');
+                alert('Najpierw kliknij "🔑 Wpisz Klucz GitHub!" u góry i zapisz swój klucz!');
+                document.getElementById('tokenBox').style.display = 'block';
                 return;
             }
 
@@ -589,6 +625,7 @@ Zwróć odpowiedź DOKŁADNIE w tym formacie:
                     renderPhotoPreviews();
                 } catch (err) {
                     console.error(err);
+                    alert('Nie udało się wysłać zdjęcia. Sprawdź czy Klucz GitHub jest poprawny.');
                 }
             }
             event.target.value = '';
@@ -657,6 +694,13 @@ Zwróć odpowiedź DOKŁADNIE w tym formacie:
         }
 
         async function saveProductToList() {
+            if (!getToken()) {
+                alert('Najpierw kliknij "🔑 Wpisz Klucz GitHub!" u góry i zapisz klucz!');
+                document.getElementById('tokenBox').style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+
             const name = document.getElementById('fName').value.trim();
             const nameDE = document.getElementById('fNameDE').value.trim();
             const price = document.getElementById('fPrice').value.trim();
@@ -760,6 +804,11 @@ Zwróć odpowiedź DOKŁADNIE w tym formacie:
 
         async function pushJsonToGitHub(commitMsg) {
             const token = getToken();
+            if (!token) {
+                alert('Brak klucza GitHub! Kliknij "🔑 Wpisz Klucz GitHub!" u góry.');
+                document.getElementById('tokenBox').style.display = 'block';
+                return false;
+            }
             showStatus('⏳ Zapisywanie na GitHub...');
             try {
                 const getRes = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${JSON_PATH}?t=${Date.now()}`, {
@@ -782,7 +831,7 @@ Zwróć odpowiedź DOKŁADNIE w tym formacie:
                     body: JSON.stringify({ message: commitMsg, content: base64Content, sha: homeJsonSha })
                 });
 
-                if (!putRes.ok) throw new Error('Błąd zapisu');
+                if (!putRes.ok) throw new Error('Błąd zapisu (sprawdź uprawnienia klucza GitHub)');
                 const putData = await putRes.json();
                 homeJsonSha = putData.content.sha;
 
@@ -790,7 +839,7 @@ Zwróć odpowiedź DOKŁADNIE w tym formacie:
                 return true;
             } catch (err) {
                 console.error(err);
-                showStatus('❌ Błąd zapisu', 3000);
+                showStatus('❌ Błąd zapisu: ' + err.message, 4500);
                 return false;
             }
         }
