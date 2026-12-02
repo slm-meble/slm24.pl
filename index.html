@@ -30,7 +30,7 @@
     <meta property="og:url" id="og-url" content="https://slm24.pl/">
     <meta property="og:title" id="og-title" content="SLM Meble – Ekskluzywne Meble Tapicerowane od Producenta">
     <meta property="og:description" id="og-desc" content="Fotele Uszak, sofy, narożniki, podnóżki. Ręczne wykonanie, 24 miesiące gwarancji.">
-    <meta property="og:image" id="og-image" content="https://slm24.pl/images/glowna-rodzina.jpg.jpg,jpg">
+    <meta property="og:image" id="og-image" content="https://slm24.pl/images/glowna-rodzina.jpg.jpg">
 
     <!-- Динамічна мікророзмітка для Google Merchant Center та банківських роботів -->
     <script type="application/ld+json" id="schema-product-json">
@@ -418,7 +418,7 @@
             </div>
             <div class="hero-media-col">
                 <div class="hero-showcase">
-                    <img id="hero-main-photo" class="main-hero-sofa" src="images/glowna-rodzina.jpg.jpg,jpg" onerror="this.src='images/baner-glowny.jpg'" alt="Narożnik Anton i Fotel Chesterfield SLM Meble">
+                    <img id="hero-main-photo" class="main-hero-sofa" src="images/glowna-rodzina.jpg.jpg" onerror="this.src='images/baner-glowny.jpg'" alt="Narożnik Anton i Fotel Chesterfield SLM Meble">
                 </div>
             </div>
         </div>
@@ -758,7 +758,7 @@
             const cats = ['fotele', 'narozniki', 'sofy', 'chesterfield', 'lozka', 'podnozki'];
             cats.forEach(c => {
                 const match = products.find(p => matchesCategory(p, c));
-                const fallback = match ? getFirstImg(match) : 'images/glowna-rodzina.jpg.jpg,jpg';
+                const fallback = match ? getFirstImg(match) : 'images/glowna-rodzina.jpg.jpg';
                 setSmartImage(document.getElementById('cat-img-' + c), `images/kat-${c}.jpg`, fallback || 'images/baner-glowny.jpg');
             });
 
