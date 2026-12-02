@@ -708,7 +708,7 @@
             if (cat === 'all') return true;
             const explicit = (item.category || '').toLowerCase();
             const text = ((item.name || '') + ' ' + (item.title || '') + ' ' + (item.description || '') + ' ' + explicit).toLowerCase();
-            if (cat === 'podnozki') return explicit === 'podnozki' || text.includes('podnóż') || text.includes('podnoz') || text.includes('pufa') || text.includes('puf');
+            if (cat === 'podnozki') return explicit === 'podnozki' || ((text.includes('podnóż') || text.includes('podnoz') || text.includes('pufa')) && !text.includes('fotel') && !text.includes('zestaw'));
             if (cat === 'chesterfield') return text.includes('chesterfield');
             if (cat === 'anton-pozzo') return text.includes('anton') || text.includes('pozzo') || text.includes('poso');
             if (cat === 'narozniki') return text.includes('naroż') || text.includes('naroz');
