@@ -23,7 +23,7 @@
             background-color: var(--bg-cream);
             color: var(--text-dark);
             line-height: 1.7;
-            padding: 30px 16px 60px;
+            padding: 30px 16px 40px;
         }
         .container {
             max-width: 900px;
@@ -96,6 +96,18 @@
             border-radius: 4px;
             font-size: 13.5px;
         }
+        .doc-footer {
+            max-width: 900px;
+            margin: 24px auto 0;
+            background: var(--emerald-dark);
+            color: #fff;
+            padding: 20px 24px;
+            border-radius: 6px;
+            border-top: 2px solid var(--gold);
+            font-size: 12px;
+        }
+        .doc-footer a { color: var(--gold-light); text-decoration: none; }
+        .doc-footer a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
@@ -125,29 +137,7 @@
                     <li><strong>Towar</strong> — mebel tapicerowany oferowany w sklepie, w szczególności fotele, narożniki, sofy, łóżka, podnóżki i meble Chesterfield;</li>
                     <li><strong>Dni robocze</strong> — dni od poniedziałku do piątku, z wyłączeniem dni ustawowo wolnych od pracy w Polsce.</li>
                 </ul>
-            </li><div class="footer-legal-bar" style="flex-direction: column; align-items: stretch; gap: 16px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
-                    <p id="secret-admin-trigger" onclick="triggerAdmin()" style="cursor:default; user-select:none;">
-                        © 2026 SLM24.PL – SLM Meble Lesia Chaikovska | <strong>NIP: 6192056820</strong> | ul. Leśna 11, 63-604 Baranów
-                    </p>
-                    <div class="footer-legal-links">
-                        <a href="regulamin.html">Regulamin sklepu</a>
-                        <a href="polityka-prywatnosci.html">Polityka prywatności</a>
-                        <a href="#" onclick="document.getElementById('company-modal').classList.add('open'); return false;">Dane firmy (NIP, REGON)</a>
-                        <a href="https://allegro.pl/uzytkownik/SLMMeble/oceny" target="_blank">Opinie Allegro</a>
-                    </div>
-                </div>
-                <div style="display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.1);">
-                    <span style="font-size:11px; color:rgba(255,255,255,0.65); text-transform:uppercase; letter-spacing:0.8px; margin-right:6px;">Bezpieczne płatności:</span>
-                    <span style="background:#fff; color:#d13239; font-weight:800; font-size:12px; padding:4px 10px; border-radius:4px; letter-spacing:0.3px;">Przelewy<span style="color:#1A1A1A;">24</span></span>
-                    <span style="background:#111; color:#fff; border:1px solid rgba(255,255,255,0.25); font-weight:800; font-size:12px; padding:4px 10px; border-radius:4px; letter-spacing:1px;">BLIK</span>
-                    <span style="background:#fff; color:#1A1F71; font-weight:900; font-style:italic; font-size:13px; padding:3px 10px; border-radius:4px; letter-spacing:0.5px;">VISA</span>
-                    <span style="background:#fff; color:#111; font-weight:700; font-size:11px; padding:4px 10px; border-radius:4px; display:inline-flex; align-items:center; gap:5px;">
-                        <svg width="20" height="12" viewBox="0 0 24 15"><circle cx="8.5" cy="7.5" r="7" fill="#EB001B"/><circle cx="15.5" cy="7.5" r="7" fill="#F79E1B" fill-opacity="0.88"/></svg>
-                        Mastercard
-                    </span>
-                </div>
-            </div>
+            </li>
         </ol>
 
         <h2>§2. Produkty i charakterystyka oferty</h2>
@@ -183,6 +173,7 @@
             </li>
             <li>Do każdego zakupu wystawiany jest dowód sprzedaży (paragon lub faktura VAT).</li>
             <li>W przypadku konieczności zwrotu środków za transakcję dokonaną przez Klienta kartą płatniczą lub przelewem online, Sprzedawca dokonuje zwrotu na rachunek bankowy przypisany do tej płatności (przy użyciu takiego samego sposobu zapłaty, jakiego użył Klient), niezwłocznie, nie później niż w terminie 14 dni.</li>
+            <li>Operatorem kart płatniczych jest <strong>PayPro SA Agent Rozliczeniowy</strong>, ul. Pastelowa 8, 60-198 Poznań, wpisany do Rejestru Przedsiębiorców Krajowego Rejestru Sądowego prowadzonego przez Sąd Rejonowy Poznań Nowe Miasto i Wilda w Poznaniu, VIII Wydział Gospodarczy Krajowego Rejestru Sądowego pod numerem KRS 0000347935, NIP 7792369887, REGON 301345068.</li>
         </ol>
 
         <h2>§6. Realizacja zamówienia, dostawa i odbiór towaru</h2>
@@ -258,5 +249,25 @@
             <em>(*) Niepotrzebne skreślić.</em>
         </div>
     </div>
+
+    <footer class="doc-footer">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+            <p style="margin:0;">© 2026 SLM24.PL – SLM Meble Lesia Chaikovska | <strong>NIP: 6192056820</strong> | ul. Leśna 11, 63-604 Baranów</p>
+            <div style="display:flex; gap:14px;">
+                <a href="index.html">Strona główna</a>
+                <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+            </div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.12);">
+            <span style="font-size:11px; color:rgba(255,255,255,0.65); text-transform:uppercase; letter-spacing:0.8px; margin-right:6px;">Bezpieczne płatności:</span>
+            <span style="background:#fff; color:#d13239; font-weight:800; font-size:12px; padding:4px 10px; border-radius:4px; letter-spacing:0.3px;">Przelewy<span style="color:#1A1A1A;">24</span></span>
+            <span style="background:#111; color:#fff; border:1px solid rgba(255,255,255,0.25); font-weight:800; font-size:12px; padding:4px 10px; border-radius:4px; letter-spacing:1px;">BLIK</span>
+            <span style="background:#fff; color:#1A1F71; font-weight:900; font-style:italic; font-size:13px; padding:3px 10px; border-radius:4px; letter-spacing:0.5px;">VISA</span>
+            <span style="background:#fff; color:#111; font-weight:700; font-size:11px; padding:4px 10px; border-radius:4px; display:inline-flex; align-items:center; gap:5px;">
+                <svg width="20" height="12" viewBox="0 0 24 15"><circle cx="8.5" cy="7.5" r="7" fill="#EB001B"/><circle cx="15.5" cy="7.5" r="7" fill="#F79E1B" fill-opacity="0.88"/></svg>
+                Mastercard
+            </span>
+        </div>
+    </footer>
 </body>
 </html>
