@@ -555,7 +555,7 @@
             const phone = document.getElementById("slm-ask-phone").value.trim();
             const q = document.getElementById("slm-ask-question").value.trim();
             if (!email || !q) { alert("Podaj swój adres e-mail oraz wpisz pytanie!"); return; }
-            window.open(`https://wa.me/48666688298?text=${encodeURIComponent(`ZAPYTANIE O PRODUKT - SLM24.PL\n${prod}\nE-mail klienta:${email}\nTelefon: ${phone \vert{}\vert{} "Brak"}\nPytanie: ${q}`)}`, "_blank");
+            window.open(`https://wa.me/48666688298?text=${encodeURIComponent(`ZAPYTANIE O PRODUKT - SLM24.PL\n${prod}\nE-mail klienta: ${email}\nTelefon: ${phone || "Brak"}\nPytanie: ${q}`)}`, "_blank");
             clearAskForm();
             document.getElementById("slm-ask-modal").style.display = "none";
         });
@@ -566,7 +566,7 @@
             const phone = document.getElementById("slm-ask-phone").value.trim();
             const q = document.getElementById("slm-ask-question").value.trim();
             if (!email || !q) { alert("Podaj swój adres e-mail oraz wpisz pytanie!"); return; }
-            window.location.href = `mailto:slmmeble2022@gmail.com?subject=${encodeURIComponent("Zapytanie o produkt - SLM24.pl")}&body=${encodeURIComponent(`${prod}\nOdpowiedz na e-mail klienta:${email}\nTelefon: ${phone \vert{}\vert{} "Brak"}\n\nPytanie:\n${q}`)}`;
+            window.location.href = `mailto:slmmeble2022@gmail.com?subject=${encodeURIComponent("Zapytanie o produkt - SLM24.pl")}&body=${encodeURIComponent(`${prod}\nOdpowiedz na e-mail klienta: ${email}\nTelefon: ${phone || "Brak"}\n\nPytanie:\n${q}`)}`;
             clearAskForm();
             document.getElementById("slm-ask-modal").style.display = "none";
         });
