@@ -6,6 +6,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://slm24.pl/de/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://slm24.pl/regulamin.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -15,4 +20,34 @@
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
+  <url><loc>https://slm24.pl/?sku=001</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=002</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=003</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=004</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=005</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=006</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=007</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=008</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=009</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=010</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=011</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=012</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=013</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=014</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=015</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=016</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=017</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=018</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=019</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=020</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=021</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=022</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=023</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=024</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=025</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=026</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=027</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=028</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=029</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://slm24.pl/?sku=030</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
