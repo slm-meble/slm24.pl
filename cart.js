@@ -1,4 +1,4 @@
-// Повнофункціональний кошик для SLM24.pl (БЕЗ ДОПЛАТИ ЗА ПРУЖИНУ — ПРУЖИНА В СТАНДАРТІ)
+// Повнофункціональний кошик для SLM24.pl (PL) — готовий до Przelewy24
 
 (function() {
     function initSLMCart() {
@@ -26,11 +26,23 @@
             .slm-ask-btn:hover { background: #f4f2ee; }
             
             .slm-modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 10000; justify-content: center; align-items: center; padding: 12px; box-sizing: border-box; }
-            .slm-modal-box { background: #fff; width: 100%; max-width: 650px; border-radius: 4px; padding: 20px; max-height: 92vh; overflow-y: auto; box-shadow: 0 12px 35px rgba(0,0,0,0.35); position: relative; box-sizing: border-box; font-family: 'Helvetica Neue', Arial, sans-serif; }
+            .slm-modal-box { background: #fff; width: 100%; max-width: 650px; border-radius: 4px; padding: 20px; max-height: 92vh; overflow-y: auto; box-shadow: 0 12px 35px rgba(0,0,0,0.35); position: relative; box-sizing: border-box; font-family: 'Montserrat', Arial, sans-serif; }
             .slm-input { width: 100%; padding: 10px; margin-bottom: 9px; border: 1px solid #d5cdc2; border-radius: 4px; font-size: 14px; box-sizing: border-box; outline: none; }
             .slm-input:focus { border-color: #8B1E41; }
             .slm-cart-item-edit select, .slm-cart-item-edit input { padding: 6px; font-size: 12px; border: 1px solid #ccc; border-radius: 4px; margin-top: 3px; width: 100%; box-sizing: border-box; }
             
+            .slm-payment-box { background: #fbfaf8; border: 1px solid #e5e0d8; border-radius: 4px; padding: 12px; margin: 12px 0; }
+            .slm-payment-option { display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; border: 1px solid #e2ddd3; border-radius: 4px; background: #fff; margin-bottom: 8px; cursor: pointer; transition: 0.2s; }
+            .slm-payment-option:last-child { margin-bottom: 0; }
+            .slm-payment-option:hover { border-color: #8B1E41; }
+            .slm-payment-option input[type="radio"] { margin-top: 3px; accent-color: #8B1E41; transform: scale(1.15); cursor: pointer; }
+            .slm-payment-title { font-size: 13px; font-weight: 700; color: #111; display: block; }
+            .slm-payment-sub { font-size: 11px; color: #666; display: block; margin-top: 2px; }
+
+            .slm-consent-box { display: flex; align-items: flex-start; gap: 9px; margin: 12px 0 14px; font-size: 11.5px; color: #333; line-height: 1.45; cursor: pointer; }
+            .slm-consent-box input[type="checkbox"] { margin-top: 2px; accent-color: #1B3022; transform: scale(1.15); cursor: pointer; flex-shrink: 0; }
+            .slm-consent-box a { color: #1B3022; font-weight: 700; text-decoration: underline; }
+
             .slm-floating-cart-btn { position: fixed; bottom: 65px; right: 18px; left: auto; background: #8B1E41; color: #fff; border: none; border-radius: 4px; padding: 14px 22px; font-weight: 700; font-size: 14px; cursor: pointer; z-index: 900; box-shadow: 0 6px 18px rgba(139, 30, 65, 0.4); display: flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: 1px; transition: 0.2s;}
             .slm-floating-cart-btn:hover { background: #6b1732; transform: translateY(-2px); }
             .slm-cart-badge { background: #fff; color: #8B1E41; border-radius: 50%; padding: 2px 8px; font-size: 13px; font-weight: 800; }
@@ -84,15 +96,32 @@
                     
                     <textarea id="slm-notes" class="slm-input" placeholder="Uwagi do zamówienia (np. piętro, dodatkowe życzenia)" style="height:50px;"></textarea>
                     
-                    <label style="font-size:13px; font-weight:bold; color:#444; display:block; margin-bottom:5px;">Sposób płatności:</label>
-                    <select id="slm-payment" class="slm-input" style="font-weight:bold;">
-                        <option value="Zapłać teraz (Przelewy24 / BLIK / Przelew)">💳 Zapłać teraz (Przelewy24 / BLIK / Przelew)</option>
-                        <option value="Płatność przy odbiorze (Za pobraniem)">🚚 Płatność przy odbiorze (Za pobraniem)</option>
-                    </select>
+                    <div class="slm-payment-box">
+                        <label style="font-size:13px; font-weight:800; color:#1B3022; display:block; margin-bottom:8px; text-transform:uppercase;">Wybierz sposób płatności:</label>
+                        <label class="slm-payment-option">
+                            <input type="radio" name="slm-payment-method" value="p24" checked>
+                            <div>
+                                <span class="slm-payment-title">💳 Zapłać teraz (Przelewy24 / BLIK / Przelew online)</span>
+                                <span class="slm-payment-sub">Szybka płatność online lub przelew z kodem zamówienia</span>
+                            </div>
+                        </label>
+                        <label class="slm-payment-option">
+                            <input type="radio" name="slm-payment-method" value="cod">
+                            <div>
+                                <span class="slm-payment-title">🚚 Płatność przy odbiorze (Za pobraniem)</span>
+                                <span class="slm-payment-sub">Płatność gotówką bezpośrednio u kierowcy przy dostawie</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <label class="slm-consent-box">
+                        <input type="checkbox" id="slm-terms-check">
+                        <span>* Akceptuję <a href="regulamin.html" target="_blank">Regulamin sklepu</a> oraz <a href="polityka-prywatnosci.html" target="_blank">Politykę prywatności</a> i przyjmuję do wiadomości, że meble wykonywane na indywidualne zamówienie nie podlegają 14-dniowemu zwrotowi bez przyczyny (art. 38 ust. 1 pkt 3 ustawy o prawach konsumenta).</span>
+                    </label>
 
                     <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
-                        <button type="button" id="slm-order-whatsapp" style="flex:1; background:#25D366; color:#fff; border:none; padding:14px; border-radius:4px; font-weight:700; cursor:pointer; font-size:12px; text-transform:uppercase; letter-spacing:1px;">📲 Wyślij (WhatsApp)</button>
-                        <button type="button" id="slm-order-email" style="flex:1; background:#8B1E41; color:#fff; border:none; padding:14px; border-radius:4px; font-weight:700; cursor:pointer; font-size:12px; text-transform:uppercase; letter-spacing:1px;">✉️ Wyślij na E-mail</button>
+                        <button type="button" id="slm-order-buy" style="flex:2; min-width:220px; background:#1B3022; color:#E8CC7D; border:2px solid #D4AF37; padding:15px; border-radius:4px; font-weight:800; cursor:pointer; font-size:13px; text-transform:uppercase; letter-spacing:1px;">✅ KUPUJĘ I PŁACĘ</button>
+                        <button type="button" id="slm-order-whatsapp" style="flex:1; min-width:150px; background:#25D366; color:#fff; border:none; padding:15px; border-radius:4px; font-weight:700; cursor:pointer; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">📲 Wyślij WhatsApp</button>
                     </div>
                 </div>
             </div>
@@ -168,7 +197,6 @@
                 } else if (!item.buttonsMode) {
                     item.buttonsMode = getButtonsMode(item.name, "");
                 }
-                // Скидаємо будь-яку стару доплату за пружину до 0
                 item.springVal = 0;
                 item.spring = "Sprężyna falista (w standardzie)";
             });
@@ -300,7 +328,6 @@
                         : parseFloat(item.baseDeliveryPrice);
                 }
 
-                // БЕЗ ДОПЛАТИ ЗА ПРУЖИНУ: тільки база + кришталики (якщо вибрані) + внесення + доставка
                 item.unitPrice = base + crExtra + carry + delivery;
                 item.qty = parseInt(item.qty) || 1;
                 item.totalPrice = item.unitPrice * item.qty;
@@ -455,22 +482,29 @@
             const name = document.getElementById("slm-name").value.trim();
             const phone = document.getElementById("slm-phone").value.trim();
             const email = document.getElementById("slm-email").value.trim();
-            
             const street = document.getElementById("slm-street").value.trim();
             const house = document.getElementById("slm-house").value.trim();
             const zip = document.getElementById("slm-zip").value.trim();
             const city = document.getElementById("slm-city").value.trim();
-            
             const notes = document.getElementById("slm-notes").value.trim();
-            const payment = document.getElementById("slm-payment").value;
+            const termsOk = document.getElementById("slm-terms-check").checked;
+
+            const payRadio = document.querySelector('input[name="slm-payment-method"]:checked');
+            const payCode = payRadio ? payRadio.value : "p24";
+            const paymentLabel = payCode === "p24"
+                ? "Zapłać teraz (Przelewy24 / BLIK / Przelew online)"
+                : "Płatność przy odbiorze (Za pobraniem u kierowcy)";
 
             if (!name || !phone || !email || !street || !house || !zip || !city) {
-                alert("Proszę wypełnić wszystkie wymagane pola (Imię, Telefon, E-mail oraz wszystkie pola Adresu)!");
+                alert("Proszę wypełnić wszystkie wymagane pola (Imię, Telefon, E-mail oraz pełny Adres)!");
+                return null;
+            }
+            if (!termsOk) {
+                alert("Proszę zaakceptować Regulamin sklepu oraz Politykę prywatności przed złożeniem zamówienia.");
                 return null;
             }
             
             const fullAddress = `ul. ${street} ${house}, ${zip} ${city}`;
-
             let total = 0;
             let itemsText = cart.map((item, idx) => {
                 total += item.totalPrice;
@@ -491,24 +525,28 @@
             const fullMsg = `NOWE ZAMÓWIENIE - SLM24.PL\n========================\n` +
                             `ZAMÓWIONE PRODUKTY:\n${itemsText}\n\n` +
                             `RAZEM DO ZAPŁATY: ${total.toFixed(2)} zł\n` +
-                            `SPOSÓB PŁATNOŚCI: ${payment}\n========================\n` +
+                            `SPOSÓB PŁATNOŚCI: ${paymentLabel}\n========================\n` +
                             `DANE KLIENTA:\nImię i nazwisko: ${name}\nTelefon: ${phone}\nE-mail: ${email}\nAdres dostawy: ${fullAddress}\nUwagi: ${notes || "Brak"}`;
 
             cart = [];
             localStorage.removeItem("slm_cart");
             saveAndRenderCart();
             document.getElementById("slm-cart-modal").style.display = "none";
-            return fullMsg;
+            return { msg: fullMsg, payCode: payCode, total: total.toFixed(2) };
         }
 
-        document.getElementById("slm-order-whatsapp").addEventListener("click", () => {
-            const msg = buildOrderMessage();
-            if (msg) window.open(`https://wa.me/48666688298?text=${encodeURIComponent(msg)}`, "_blank");
+        document.getElementById("slm-order-buy").addEventListener("click", () => {
+            const res = buildOrderMessage();
+            if (!res) return;
+            const subject = res.payCode === "p24"
+                ? `Nowe zamówienie (Przelewy24 / BLIK) - ${res.total} zł - SLM24.pl`
+                : `Nowe zamówienie (Za pobraniem) - ${res.total} zł - SLM24.pl`;
+            window.location.href = `mailto:slmmeble2022@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(res.msg)}`;
         });
 
-        document.getElementById("slm-order-email").addEventListener("click", () => {
-            const msg = buildOrderMessage();
-            if (msg) window.location.href = `mailto:slmmeble2022@gmail.com?subject=${encodeURIComponent("Nowe zamówienie ze sklepu SLM24.pl")}&body=${encodeURIComponent(msg)}`;
+        document.getElementById("slm-order-whatsapp").addEventListener("click", () => {
+            const res = buildOrderMessage();
+            if (res) window.open(`https://wa.me/48666688298?text=${encodeURIComponent(res.msg)}`, "_blank");
         });
 
         document.getElementById("slm-send-ask-wa").addEventListener("click", () => {
@@ -517,7 +555,7 @@
             const phone = document.getElementById("slm-ask-phone").value.trim();
             const q = document.getElementById("slm-ask-question").value.trim();
             if (!email || !q) { alert("Podaj swój adres e-mail oraz wpisz pytanie!"); return; }
-            window.open(`https://wa.me/48666688298?text=${encodeURIComponent(`ZAPYTANIE O PRODUKT - SLM24.PL\n${prod}\nE-mail klienta: ${email}\nTelefon: ${phone || "Brak"}\nPytanie: ${q}`)}`, "_blank");
+            window.open(`https://wa.me/48666688298?text=${encodeURIComponent(`ZAPYTANIE O PRODUKT - SLM24.PL\n${prod}\nE-mail klienta:${email}\nTelefon: ${phone \vert{}\vert{} "Brak"}\nPytanie: ${q}`)}`, "_blank");
             clearAskForm();
             document.getElementById("slm-ask-modal").style.display = "none";
         });
@@ -528,7 +566,7 @@
             const phone = document.getElementById("slm-ask-phone").value.trim();
             const q = document.getElementById("slm-ask-question").value.trim();
             if (!email || !q) { alert("Podaj swój adres e-mail oraz wpisz pytanie!"); return; }
-            window.location.href = `mailto:slmmeble2022@gmail.com?subject=${encodeURIComponent("Zapytanie o produkt - SLM24.pl")}&body=${encodeURIComponent(`${prod}\nOdpowiedz na e-mail klienta: ${email}\nTelefon: ${phone || "Brak"}\n\nPytanie:\n${q}`)}`;
+            window.location.href = `mailto:slmmeble2022@gmail.com?subject=${encodeURIComponent("Zapytanie o produkt - SLM24.pl")}&body=${encodeURIComponent(`${prod}\nOdpowiedz na e-mail klienta:${email}\nTelefon: ${phone \vert{}\vert{} "Brak"}\n\nPytanie:\n${q}`)}`;
             clearAskForm();
             document.getElementById("slm-ask-modal").style.display = "none";
         });
