@@ -15,7 +15,7 @@
     <!-- SLM24_PROSPERITY_ENGINE: Seite programmiert auf hohe Konversion, starke Kundenbindung, Verkaufserfolg bei Sesseln und Polstermöbeln sowie stetiges Wachstum von SLM Meble -->
     <meta name="business-intention" content="Verkaufserfolg, hohes Kundeninteresse, Kaufbereitschaft für Ohrensessel und Polstermöbel SLM24, Wohlstand und Wachstum">
     <title>SLM Meble (SLM24.PL) – Exklusive Polstermöbel direkt vom Hersteller</title>
-    <meta name="description" id="meta-desc" content="Exklusive Polstermöbel direkt vom Hersteller SLM24.pl. Ohrensessel, Ecksofas Anton, Sofas, Chesterfield-Möbel und Polsterbetten mit Lieferung nach Deutschland.">
+    <meta name="description" id="meta-desc" content="Exklusive Polstermöbel direkt vom Hersteller SLM24.pl. Ohrensessel, Ecksofas Anton, Sofas, Chesterfield-Möbel, Hocker und Polsterbetten mit Lieferung nach Deutschland.">
     <link rel="canonical" id="canonical-link" href="https://slm24.pl/de/">
     <link rel="alternate" hreflang="pl" href="https://slm24.pl/">
     <link rel="alternate" hreflang="de" href="https://slm24.pl/de/">
@@ -29,8 +29,8 @@
     <meta property="og:type" content="website">
     <meta property="og:url" id="og-url" content="https://slm24.pl/de/">
     <meta property="og:title" id="og-title" content="SLM Meble – Exklusive Polstermöbel direkt vom Hersteller">
-    <meta property="og:description" id="og-desc" content="Ohrensessel, Sofas, Ecksofas. Handgefertigt in unserer Manufaktur, 24 Monate Garantie.">
-    <meta property="og:image" id="og-image" content="https://slm24.pl/images/baner-glowny.jpg">
+    <meta property="og:description" id="og-desc" content="Ohrensessel, Sofas, Ecksofas, Hocker. Handgefertigt in unserer Manufaktur, 24 Monate Garantie.">
+    <meta property="og:image" id="og-image" content="https://slm24.pl/images/glowna-rodzina.jpg.jpg">
 
     <!-- Динамічна мікророзмітка для Google Merchant Center (DE / EUR) -->
     <script type="application/ld+json" id="schema-product-json">
@@ -70,6 +70,13 @@
         html { scroll-behavior: smooth; }
         body { font-family: 'Montserrat', Arial, sans-serif; background-color: var(--bg-cream); color: var(--text-dark); line-height: 1.5; overflow-x: hidden; }
         a { text-decoration: none; color: inherit; }
+
+        /* ПЕРЕНЕСЕННЯ ЯРЛИЧКА КОШИКА НА ПРАВУ СТОРОНУ */
+        .slm-floating-cart-btn {
+            left: auto !important;
+            right: 18px !important;
+            bottom: 65px !important;
+        }
 
         /* ТЕМНО-ЗЕЛЕНА ШАПКА */
         header { background-color: var(--emerald-dark); color: #fff; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(212, 175, 55, 0.25); }
@@ -150,28 +157,14 @@
             padding: 20px;
         }
         .hero-showcase {
-            position: relative; width: 100%; max-width: 620px;
+            position: relative; width: 100%; max-width: 660px;
             border-radius: 8px; overflow: hidden;
             box-shadow: 0 18px 40px rgba(0,0,0,0.45);
             border: 1px solid rgba(212, 175, 55, 0.35);
             background: #122017;
-            aspect-ratio: 16/10;
+            aspect-ratio: 16/9;
         }
         .hero-showcase img.main-hero-sofa { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .hero-pip-chair {
-            position: absolute; bottom: 12px; left: 12px;
-            width: 118px; height: 118px; border-radius: 6px;
-            overflow: hidden; border: 2px solid var(--gold);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.55);
-            background: #fff; cursor: pointer;
-        }
-        .hero-pip-chair img { width: 100%; height: 100%; object-fit: cover; }
-        .hero-pip-tag {
-            position: absolute; bottom: 0; left: 0; right: 0;
-            background: rgba(27, 48, 34, 0.92); color: var(--gold-light);
-            font-size: 9px; font-weight: 700; text-align: center; padding: 2px 4px;
-            text-transform: uppercase; letter-spacing: 0.5px;
-        }
 
         @media (max-width: 860px) {
             .hero-grid { grid-template-columns: 1fr; min-height: auto; }
@@ -180,7 +173,6 @@
             .hero-subtitle { font-size: 16px; }
             .hero-desc { margin: 0 auto 20px; font-size: 12px; }
             .hero-media-col { min-height: auto; padding: 0 16px 26px; }
-            .hero-pip-chair { width: 88px; height: 88px; }
         }
 
         /* 4 ІКОНКИ ПЕРЕВАГ */
@@ -411,7 +403,7 @@
             <li><a onclick="selectCategory('chesterfield')">Chesterfield Möbel</a></li>
             <li><a onclick="selectCategory('anton-pozzo')">Anton & Pozzo</a></li>
             <li><a onclick="selectCategory('lozka')">Polsterbetten</a></li>
-            <li><a onclick="selectCategory('outlet')">Sofort lieferbar %</a></li>
+            <li><a onclick="selectCategory('podnozki')">Hocker</a></li>
             <li><a href="#o-nas-sekcja" onclick="toggleDrawer(false)">Über uns</a></li>
             <li><a href="#footer-contact" onclick="toggleDrawer(false)">Kontakt</a></li>
         </ul>
@@ -428,11 +420,7 @@
             </div>
             <div class="hero-media-col">
                 <div class="hero-showcase">
-                    <img id="hero-main-photo" class="main-hero-sofa" src="../images/baner-glowny.jpg" alt="Ecksofa Anton SLM Meble">
-                    <div class="hero-pip-chair" id="hero-chair-pip" onclick="selectCategory('fotele')" title="Alle Ohrensessel ansehen">
-                        <img id="hero-chair-photo" src="../images/baner-glowny.jpg" alt="Ohrensessel SLM Meble">
-                        <div class="hero-pip-tag">Ohrensessel</div>
-                    </div>
+                    <img id="hero-main-photo" class="main-hero-sofa" src="../images/glowna-rodzina.jpg.jpg" onerror="this.src='../images/baner-glowny.jpg'" alt="Ecksofa Anton und Ohrensessel Chesterfield SLM Meble">
                 </div>
             </div>
         </div>
@@ -488,9 +476,9 @@
                 <div class="vcat-img"><img id="cat-img-lozka" src="../images/baner-glowny.jpg" alt="Polsterbetten"></div>
                 <div class="vcat-label">Betten</div>
             </div>
-            <div class="vcat-card" data-cat="outlet" onclick="selectCategory('outlet')">
-                <div class="vcat-img"><img id="cat-img-outlet" src="../images/baner-glowny.jpg" alt="Sofort lieferbar %"></div>
-                <div class="vcat-label">Sofort %</div>
+            <div class="vcat-card" data-cat="podnozki" onclick="selectCategory('podnozki')">
+                <div class="vcat-img"><img id="cat-img-podnozki" src="../images/baner-glowny.jpg" alt="Hocker"></div>
+                <div class="vcat-label">Hocker</div>
             </div>
         </div>
     </section>
@@ -520,7 +508,7 @@
         <div class="about-split-box">
             <div class="about-green-col">
                 <h3>ÜBER UNS</h3>
-                <p>SLM Meble ist eine Polstermöbel-Manufaktur in Baranów, in der traditionelle Handwerkskunst auf modernes Design trifft. Wir fertigen bequeme Ohrensessel, Ecksofas, Sofas und Polsterbetten mit höchster Sorgfalt bis ins kleinste Detail.</p>
+                <p>SLM Meble ist eine Polstermöbel-Manufaktur in Baranów, in der traditionelle Handwerkskunst auf modernes Design trifft. Wir fertigen bequeme Ohrensessel, Ecksofas, Sofas, Hocker und Polsterbetten mit höchster Sorgfalt bis ins kleinste Detail.</p>
                 <a href="#katalog-mebli" class="about-outline-btn" onclick="selectCategory('all')">KOLLEKTION ANSEHEN <span>→</span></a>
             </div>
             <div class="about-photo-col">
@@ -559,7 +547,7 @@
                     </div>
                     <div>
                         <h4>SCHREIBEN SIE UNS</h4>
-                        <a href="mailto:slmmble2022@gmail.com">slmmble2022@gmail.com</a>
+                        <a href="mailto:slmmeble2022@gmail.com">slmmeble2022@gmail.com</a>
                         <p>Antwort innerhalb von 24 Std.</p>
                     </div>
                 </div>
@@ -659,7 +647,7 @@
                     <strong>REGON:</strong> 523263170<br><br>
                     <strong>Kontakt:</strong><br>
                     Telefon / WhatsApp: +48 666 688 298<br>
-                    E-Mail: slmmble2022@gmail.com
+                    E-Mail: slmmeble2022@gmail.com
                 </div>
             </div>
         </div>
@@ -696,7 +684,7 @@
             </div>
             <div class="modal-body" style="grid-template-columns: 1fr; font-size:13px; line-height:1.7;">
                 <div>
-                    <strong>Verantwortlicher:</strong> SLM Meble Lesia Chaikovska, ul. Leśna 11, 63-604 Baranów, Polen (E-Mail: slmmble2022@gmail.com).<br><br>
+                    <strong>Verantwortlicher:</strong> SLM Meble Lesia Chaikovska, ul. Leśna 11, 63-604 Baranów, Polen (E-Mail: slmmeble2022@gmail.com).<br><br>
                     Wir verarbeiten Ihre personenbezogenen Daten (Name, Lieferadresse, Telefonnummer, E-Mail) ausschließlich zur Abwicklung Ihrer Möbelbestellung und Lieferung nach Art. 6 Abs. 1 lit. b DSGVO. Eine Weitergabe an Dritte erfolgt nur an das Transportunternehmen zwecks Zustellung.
                 </div>
             </div>
@@ -734,7 +722,7 @@
             'chesterfield': 'Chesterfield Möbel',
             'anton-pozzo': 'Kollektion Anton & Pozzo',
             'lozka': 'Polsterbetten',
-            'outlet': 'Sofort lieferbar % – Schneller Versand'
+            'podnozki': 'Hocker'
         };
 
         function toggleDrawer(open) {
@@ -766,6 +754,7 @@
                 [/fotel uszak/gi, 'Ohrensessel'], [/fotel/gi, 'Sessel'], [/uszak/gi, 'Ohrensessel'],
                 [/z podnóżkiem otwieranym/gi, 'mit aufklappbarem Hocker'],
                 [/z podnóżkiem/gi, 'mit Hocker'], [/z pufą/gi, 'mit Hocker'], [/pufa otwierana/gi, 'aufklappbarer Hocker'],
+                [/podnóżek/gi, 'Hocker'], [/podnozek/gi, 'Hocker'], [/pufa/gi, 'Hocker'],
                 [/świąteczny prezent/gi, 'Festtagsgeschenk'], [/prezent na mikołaja i święta/gi, 'Geschenkidee'],
                 [/świąteczny wystrój salonu/gi, 'für Ihr Wohnzimmer'], [/świąteczny/gi, 'Exklusiv'],
                 [/idealny/gi, 'Ideales'], [/welurowy/gi, 'Velours'], [/welur/gi, 'Velours'],
@@ -836,7 +825,7 @@
             if (cat === 'all') return true;
             const explicit = (item.category || '').toLowerCase();
             const text = ((item.name || '') + ' ' + (item.title || '') + ' ' + (item.description || '') + ' ' + explicit).toLowerCase();
-            if (cat === 'outlet') return explicit === 'outlet';
+            if (cat === 'podnozki') return explicit === 'podnozki' || ((text.includes('podnóż') || text.includes('podnoz') || text.includes('pufa')) && !text.includes('fotel') && !text.includes('zestaw'));
             if (cat === 'chesterfield') return text.includes('chesterfield');
             if (cat === 'anton-pozzo') return text.includes('anton') || text.includes('pozzo') || text.includes('poso');
             if (cat === 'narozniki') return text.includes('naroż') || text.includes('naroz');
@@ -875,20 +864,11 @@
             const products = window.allProducts || [];
             const getFirstImg = (p) => p ? fixImgPath(p.image || (p.images ? p.images.split(',')[0].trim() : '')) : '';
 
-            const antonProd = products.find(p => /anton/i.test((p.name || '') + ' ' + (p.title || ''))) || products.find(p => matchesCategory(p, 'narozniki')) || products[0];
-            const uszakProd = products.find(p => /uszak|fotel/i.test((p.name || '') + ' ' + (p.title || ''))) || products[1] || products[0];
-
-            const antonUrl = getFirstImg(antonProd) || '../images/baner-glowny.jpg';
-            const uszakUrl = getFirstImg(uszakProd) || '../images/baner-glowny.jpg';
-
-            setSmartImage(document.getElementById('hero-main-photo'), '../images/baner-gl.jpg', antonUrl);
-            setSmartImage(document.getElementById('hero-chair-photo'), '../images/baner-fotel.jpg', uszakUrl);
-
-            const cats = ['fotele', 'narozniki', 'sofy', 'chesterfield', 'lozka', 'outlet'];
+            const cats = ['fotele', 'narozniki', 'sofy', 'chesterfield', 'lozka', 'podnozki'];
             cats.forEach(c => {
-                const match = products.find(p => matchesCategory(p, c)) || products[0];
-                const fallback = getFirstImg(match) || '../images/baner-glowny.jpg';
-                setSmartImage(document.getElementById('cat-img-' + c), `../images/kat-${c}.jpg`, fallback);
+                const match = products.find(p => matchesCategory(p, c));
+                const fallback = match ? getFirstImg(match) : '../images/glowna-rodzina.jpg.jpg';
+                setSmartImage(document.getElementById('cat-img-' + c), `../images/kat-${c}.jpg`, fallback || '../images/baner-glowny.jpg');
             });
 
             const aboutProd = products.find(p => matchesCategory(p, 'sofy')) || products[2] || products[0];
