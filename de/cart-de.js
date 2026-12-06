@@ -1,4 +1,4 @@
-// Повнофункціональний німецький кошик для SLM24.pl/de/ (У ЄВРО: 60€ КРІСЛО / 120€ ДИВАН + ШВИДКЕ ПИТАННЯ БЕЗ АДРЕСИ)
+// Vollständiger Warenkorb für SLM24.pl (DE / EUR)
 
 (function() {
     function initSLMCartDE() {
@@ -11,19 +11,39 @@
 
         const style = document.createElement("style");
         style.innerHTML = `
+            #slm-top-cart { display: none !important; }
             .slm-prod-actions { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; width: 100%; }
             .slm-qty-box { display: flex; align-items: center; justify-content: space-between; margin: 4px 0; font-size: 13px; color: #333; }
-            .slm-qty-controls { display: inline-flex; align-items: center; border: 1px solid #d5cdc2; border-radius: 4px; overflow: hidden; background: #fff; flex-shrink: 0; }
+            .slm-qty-controls { display: flex; align-items: center; border: 1px solid #d5cdc2; border-radius: 4px; overflow: hidden; background: #fff; }
             .slm-qty-btn { background: #f4f2ee; border: none; width: 28px; height: 28px; font-size: 15px; font-weight: bold; cursor: pointer; color: #111; }
+            .slm-qty-btn:hover { background: #e5e0d8; }
             .slm-qty-input { width: 36px; text-align: center; border: none; font-size: 13px; font-weight: bold; background: #fff; color: #111; }
-            .slm-add-btn { width: 100%; background: #8B1E41; color: #fff; border: none; padding: 12px 8px; border-radius: 4px; font-weight: 700; cursor: pointer; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; transition: 0.2s; }
+            
+            .slm-add-btn { width: 100%; background: #8B1E41; color: #fff; border: none; padding: 12px 8px; border-radius: 4px; font-weight: 700; cursor: pointer; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; transition: 0.2s; box-shadow: 0 4px 10px rgba(139, 30, 65, 0.2); }
             .slm-add-btn:hover { background: #6b1732; }
-            .slm-ask-btn { width: 100%; background: transparent; color: #111; border: 1px solid #d5cdc2; padding: 9px; border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer; }
+            
+            .slm-ask-btn { width: 100%; background: transparent; color: #111; border: 1px solid #d5cdc2; padding: 9px; border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s;}
+            .slm-ask-btn:hover { background: #f4f2ee; }
+            
             .slm-modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 10000; justify-content: center; align-items: center; padding: 12px; box-sizing: border-box; }
-            .slm-modal-box { background: #fff; width: 100%; max-width: 650px; border-radius: 4px; padding: 20px; max-height: 92vh; overflow-y: auto; box-shadow: 0 12px 35px rgba(0,0,0,0.35); position: relative; box-sizing: border-box; }
+            .slm-modal-box { background: #fff; width: 100%; max-width: 650px; border-radius: 4px; padding: 20px; max-height: 92vh; overflow-y: auto; box-shadow: 0 12px 35px rgba(0,0,0,0.35); position: relative; box-sizing: border-box; font-family: 'Montserrat', Arial, sans-serif; }
             .slm-input { width: 100%; padding: 10px; margin-bottom: 9px; border: 1px solid #d5cdc2; border-radius: 4px; font-size: 14px; box-sizing: border-box; outline: none; }
+            .slm-input:focus { border-color: #8B1E41; }
             .slm-cart-item-edit select, .slm-cart-item-edit input { padding: 6px; font-size: 12px; border: 1px solid #ccc; border-radius: 4px; margin-top: 3px; width: 100%; box-sizing: border-box; }
-            .slm-floating-cart-btn { position: fixed; bottom: 18px; left: 18px; background: #8B1E41; color: #fff; border: none; border-radius: 4px; padding: 14px 22px; font-weight: 700; font-size: 14px; cursor: pointer; z-index: 900; box-shadow: 0 6px 18px rgba(139, 30, 65, 0.4); display: flex; align-items: center; gap: 8px; text-transform: uppercase; }
+            
+            .slm-payment-box { background: #fbfaf8; border: 1px solid #e5e0d8; border-radius: 4px; padding: 12px; margin: 12px 0; }
+            .slm-payment-option { display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; border: 1px solid #e2ddd3; border-radius: 4px; background: #fff; margin-bottom: 8px; cursor: pointer; transition: 0.2s; }
+            .slm-payment-option:last-child { margin-bottom: 0; }
+            .slm-payment-option:hover { border-color: #8B1E41; }
+            .slm-payment-option input[type="radio"] { margin-top: 3px; accent-color: #8B1E41; transform: scale(1.15); cursor: pointer; }
+            .slm-payment-title { font-size: 13px; font-weight: 700; color: #111; display: block; }
+            .slm-payment-sub { font-size: 11px; color: #666; display: block; margin-top: 2px; }
+
+            .slm-consent-box { display: flex; align-items: flex-start; gap: 9px; margin: 12px 0 14px; font-size: 11.5px; color: #333; line-height: 1.45; cursor: pointer; }
+            .slm-consent-box input[type="checkbox"] { margin-top: 2px; accent-color: #1B3022; transform: scale(1.15); cursor: pointer; flex-shrink: 0; }
+
+            .slm-floating-cart-btn { position: fixed; bottom: 65px; right: 18px; left: auto; background: #8B1E41; color: #fff; border: none; border-radius: 4px; padding: 14px 22px; font-weight: 700; font-size: 14px; cursor: pointer; z-index: 900; box-shadow: 0 6px 18px rgba(139, 30, 65, 0.4); display: flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: 1px; transition: 0.2s;}
+            .slm-floating-cart-btn:hover { background: #6b1732; transform: translateY(-2px); }
             .slm-cart-badge { background: #fff; color: #8B1E41; border-radius: 50%; padding: 2px 8px; font-size: 13px; font-weight: 800; }
         `;
         document.head.appendChild(style);
@@ -43,50 +63,63 @@
         cartModal.innerHTML = `
             <div class="slm-modal-box">
                 <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e5e0d8; padding-bottom:10px; margin-bottom:15px;">
-                    <h2 style="margin:0; color:#8B1E41; font-size:18px; text-transform:uppercase;">🛒 Ihr Warenkorb (DE)</h2>
+                    <h2 style="margin:0; color:#8B1E41; font-size:18px; text-transform:uppercase; letter-spacing:1px;">🛒 Ihr Warenkorb</h2>
                     <div style="display:flex; align-items:center; gap:12px;">
-                        <button type="button" id="slm-clear-cart" style="background:none; border:1px solid #ff4d4d; color:#ff4d4d; padding:4px 8px; border-radius:4px; font-size:12px; cursor:pointer;">Warenkorb leeren</button>
-                        <span id="slm-close-cart" style="cursor:pointer; font-size:26px; font-weight:bold; color:#888;">&times;</span>
+                        <button type="button" id="slm-clear-cart" style="background:none; border:1px solid #ff4d4d; color:#ff4d4d; padding:4px 8px; border-radius:4px; font-size:12px; cursor:pointer;">Leeren</button>
+                        <span id="slm-close-cart" style="cursor:pointer; font-size:26px; font-weight:bold; color:#888;">×</span>
                     </div>
                 </div>
                 <div id="slm-cart-items"></div>
                 <div id="slm-cart-summary" style="text-align:right; font-size:18px; font-weight:bold; color:#111; margin:15px 0; display:none;">
-                    Gesamtbetrag (inkl. Lieferung): <span id="slm-total-price" style="color:#8B1E41;">0.00</span> €
+                    Gesamtbetrag: <span id="slm-total-price" style="color:#8B1E41;">0.00</span> €
                 </div>
-
-                <!-- Швидка кнопка питання по кошику БЕЗ заповнення адреси -->
-                <div id="slm-quick-ask-box" style="display:none; margin-bottom:15px;">
-                    <button type="button" id="slm-cart-ask-wa" style="width:100%; background:#f4f2ee; color:#111; border:1px solid #111; padding:12px; border-radius:4px; font-weight:700; cursor:pointer; font-size:12px; text-transform:uppercase;">
-                        💬 Nur eine Frage zu diesen Möbeln per WhatsApp stellen (ohne Adresse)
-                    </button>
-                </div>
-
                 <div id="slm-checkout-form" style="display:none; border-top:1px solid #e5e0d8; padding-top:15px;">
-                    <h3 style="margin:0 0 10px 0; font-size:14px; color:#333; text-transform:uppercase;">Oder direkt bestellen – Lieferadresse in Deutschland:</h3>
+                    <h3 style="margin:0 0 10px 0; font-size:14px; color:#333; text-transform:uppercase;">Lieferadresse:</h3>
+                    
                     <input type="text" id="slm-name" class="slm-input" placeholder="* Vor- und Nachname" required>
-                    <div style="display:flex; gap:8px;">
-                        <input type="tel" id="slm-phone" class="slm-input" placeholder="* Telefonnummer (WhatsApp)" style="flex:1;" required>
-                        <input type="email" id="slm-email" class="slm-input" placeholder="E-Mail-Adresse (optional)" style="flex:1;">
+                    
+                    <div style="display:flex; gap:8px; margin-bottom:0;">
+                        <input type="tel" id="slm-phone" class="slm-input" placeholder="* Telefonnummer" style="flex:1;" required>
+                        <input type="email" id="slm-email" class="slm-input" placeholder="* Ihre E-Mail" style="flex:1;" required>
                     </div>
-                    <div style="display:flex; gap:8px;">
+
+                    <div style="display:flex; gap:8px; margin-bottom:0;">
                         <input type="text" id="slm-street" class="slm-input" placeholder="* Straße" style="flex:2;" required>
                         <input type="text" id="slm-house" class="slm-input" placeholder="* Hausnr." style="flex:1;" required>
                     </div>
-                    <div style="display:flex; gap:8px;">
+                    <div style="display:flex; gap:8px; margin-bottom:0;">
                         <input type="text" id="slm-zip" class="slm-input" placeholder="* PLZ" style="flex:1;" required>
-                        <input type="text" id="slm-city" class="slm-input" placeholder="* Ort / Stadt" style="flex:2;" required>
+                        <input type="text" id="slm-city" class="slm-input" placeholder="* Stadt / Ort" style="flex:2;" required>
                     </div>
-                    <textarea id="slm-notes" class="slm-input" placeholder="Anmerkungen zur Bestellung (z.B. Etage, Wunschfarbe)" style="height:50px;"></textarea>
                     
-                    <label style="font-size:13px; font-weight:bold; color:#444; display:block; margin-bottom:5px;">Zahlungsart:</label>
-                    <select id="slm-payment" class="slm-input" style="font-weight:bold;">
-                        <option value="Barzahlung bei Lieferung (beim Fahrer)">🚚 Barzahlung bei Lieferung (beim Fahrer)</option>
-                        <option value="Banküberweisung (Vorkasse)">💳 Banküberweisung (Vorkasse)</option>
-                    </select>
+                    <textarea id="slm-notes" class="slm-input" placeholder="Hinweise zur Bestellung (z.B. Etage, Sonderwünsche)" style="height:50px;"></textarea>
+                    
+                    <div class="slm-payment-box">
+                        <label style="font-size:13px; font-weight:800; color:#1B3022; display:block; margin-bottom:8px; text-transform:uppercase;">Zahlungsart wählen:</label>
+                        <label class="slm-payment-option">
+                            <input type="radio" name="slm-payment-method-de" value="p24" checked>
+                            <div>
+                                <span class="slm-payment-title">💳 Jetzt bezahlen (Przelewy24 / Banküberweisung)</span>
+                                <span class="slm-payment-sub">Online-Zahlung oder Überweisung mit Bestellcode</span>
+                            </div>
+                        </label>
+                        <label class="slm-payment-option">
+                            <input type="radio" name="slm-payment-method-de" value="cod">
+                            <div>
+                                <span class="slm-payment-title">🚚 Barzahlung bei Lieferung</span>
+                                <span class="slm-payment-sub">Bequem in bar direkt beim Fahrer bezahlen</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <label class="slm-consent-box">
+                        <input type="checkbox" id="slm-terms-check-de">
+                        <span>* Ich akzeptiere die AGB & Datenschutzerklärung (DSGVO) und nehme zur Kenntnis, dass individuell nach Kundenwunsch gefertigte Polstermöbel vom Widerrufsrecht ausgeschlossen sind.</span>
+                    </label>
 
                     <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
-                        <button type="button" id="slm-order-whatsapp" style="flex:1; background:#25D366; color:#fff; border:none; padding:14px; border-radius:4px; font-weight:700; cursor:pointer; font-size:12px; text-transform:uppercase;">📲 Bestellung per WhatsApp</button>
-                        <button type="button" id="slm-order-email" style="flex:1; background:#8B1E41; color:#fff; border:none; padding:14px; border-radius:4px; font-weight:700; cursor:pointer; font-size:12px; text-transform:uppercase;">✉️ Bestellung per E-Mail</button>
+                        <button type="button" id="slm-order-buy" style="flex:2; min-width:220px; background:#1B3022; color:#E8CC7D; border:2px solid #D4AF37; padding:15px; border-radius:4px; font-weight:800; cursor:pointer; font-size:12px; text-transform:uppercase; letter-spacing:0.8px;">✅ ZAHLUNGSPFLICHTIG BESTELLEN</button>
+                        <button type="button" id="slm-order-whatsapp" style="flex:1; min-width:150px; background:#25D366; color:#fff; border:none; padding:15px; border-radius:4px; font-weight:700; cursor:pointer; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">📲 Per WhatsApp</button>
                     </div>
                 </div>
             </div>
@@ -100,18 +133,25 @@
             <div class="slm-modal-box" style="max-width:420px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e5e0d8; padding-bottom:10px; margin-bottom:12px;">
                     <h3 style="margin:0; color:#8B1E41; font-size:16px; text-transform:uppercase;">Frage zum Produkt</h3>
-                    <span id="slm-close-ask" style="cursor:pointer; font-size:24px; font-weight:bold; color:#888;">&times;</span>
+                    <span id="slm-close-ask" style="cursor:pointer; font-size:24px; font-weight:bold; color:#888;">×</span>
                 </div>
                 <p id="slm-ask-prod-name" style="font-weight:bold; color:#333; margin:0 0 12px 0; font-size:13px;"></p>
-                <input type="text" id="slm-ask-phone" class="slm-input" placeholder="Ihre Telefonnummer oder E-Mail (optional)">
-                <textarea id="slm-ask-question" class="slm-input" placeholder="* Ihre Frage zum Möbelstück..." style="height:85px;"></textarea>
+                <input type="email" id="slm-ask-email" class="slm-input" placeholder="* Ihre E-Mail-Adresse">
+                <input type="tel" id="slm-ask-phone" class="slm-input" placeholder="Telefonnummer (optional)">
+                <textarea id="slm-ask-question" class="slm-input" placeholder="* Ihre Frage..." style="height:80px;"></textarea>
                 <div style="display:flex; gap:8px;">
-                    <button type="button" id="slm-send-ask-wa" style="flex:1; background:#25D366; color:#fff; border:none; padding:12px; border-radius:4px; font-weight:bold; cursor:pointer; text-transform:uppercase;">📲 Per WhatsApp fragen</button>
-                    <button type="button" id="slm-send-ask-email" style="flex:1; background:#8B1E41; color:#fff; border:none; padding:12px; border-radius:4px; font-weight:bold; cursor:pointer; text-transform:uppercase;">✉️ Per E-Mail</button>
+                    <button type="button" id="slm-send-ask-email" style="flex:1; background:#8B1E41; color:#fff; border:none; padding:12px; border-radius:4px; font-weight:bold; cursor:pointer; text-transform:uppercase;">E-Mail</button>
+                    <button type="button" id="slm-send-ask-wa" style="flex:1; background:#25D366; color:#fff; border:none; padding:12px; border-radius:4px; font-weight:bold; cursor:pointer; text-transform:uppercase;">WhatsApp</button>
                 </div>
             </div>
         `;
         document.body.appendChild(askModal);
+
+        function clearAskForm() {
+            document.getElementById("slm-ask-email").value = "";
+            document.getElementById("slm-ask-phone").value = "";
+            document.getElementById("slm-ask-question").value = "";
+        }
 
         function extractPriceNumber(str) {
             if (!str) return 0;
@@ -127,7 +167,7 @@
 
         function getButtonsMode(title, category) {
             const text = ((title || "") + " " + (category || "")).toLowerCase();
-            if (/narożnik|naroznik|ecksofa|anton|pozzo|poso|łóżk|lozk|bett/i.test(text)) {
+            if (/ecksofa|narożnik|naroznik|anton|pozzo|poso|bett|łóżk|lozk/i.test(text)) {
                 return "none";
             }
             if (/chesterfield|chester/i.test(text)) {
@@ -143,11 +183,13 @@
                 card.dataset.slmEnhanced = "true";
 
                 const titleEl = card.querySelector(".card-title");
+                const priceEl = card.querySelector(".card-price");
                 const oldBtn = card.querySelector(".card-order-btn");
 
                 const title = titleEl ? titleEl.innerText.trim() : ("#" + String(index + 1).padStart(3, "0") + " Möbel SLM24");
-                const sku = card.dataset.sku || extractSku(title, index);
-                let basePrice = extractPriceNumber(card.dataset.price) || 250;
+                const sku = extractSku(title, index);
+
+                let basePrice = extractPriceNumber(card.dataset.price) || (priceEl ? extractPriceNumber(priceEl.innerText) : 250);
                 if (oldBtn) oldBtn.style.display = "none";
 
                 const actionsDiv = document.createElement("div");
@@ -189,21 +231,19 @@
                 actionsDiv.querySelector(".slm-add-btn").addEventListener("click", (e) => {
                     e.stopPropagation();
 
-                    const currentTitle = titleEl ? titleEl.innerText.trim() : title;
-                    let deliveryPrice = extractPriceNumber(card.dataset.delivery) || 60;
-                    let cat = card.dataset.category || "";
-                    const bMode = getButtonsMode(currentTitle, cat);
-                    
+                    const deliveryPrice = extractPriceNumber(card.dataset.delivery) || 60;
+                    const cat = card.dataset.category || "";
+                    const bMode = getButtonsMode(title, cat);
                     let defaultButtons = "Muster A";
                     if (bMode === "none") defaultButtons = "Nicht zutreffend";
-                    if (bMode === "chester") defaultButtons = "Stoffknöpfe (im Preis)";
+                    if (bMode === "chester") defaultButtons = "Stoffknöpfe (inklusive)";
 
                     cart.push({
-                        name: currentTitle,
+                        name: title,
                         cardId: sku,
                         buttonsMode: bMode,
                         basePrice: basePrice,
-                        baseDeliveryPrice: deliveryPrice, 
+                        baseDeliveryPrice: deliveryPrice,
                         currentDeliveryVal: deliveryPrice,
                         qty: parseInt(qtyInput.value) || 1,
                         leg: "1",
@@ -219,8 +259,8 @@
 
                 actionsDiv.querySelector(".slm-ask-btn").addEventListener("click", (e) => {
                     e.stopPropagation();
-                    const currentTitle = titleEl ? titleEl.innerText.trim() : title;
-                    document.getElementById("slm-ask-prod-name").innerText = `Produkt (${sku}): ${currentTitle}`;
+                    clearAskForm();
+                    document.getElementById("slm-ask-prod-name").innerText = `Produkt (${sku}): ${title}`;
                     document.getElementById("slm-ask-modal").style.display = "flex";
                 });
             });
@@ -235,8 +275,10 @@
 
             cart.forEach((item, idx) => {
                 const base = parseFloat(item.basePrice) || 0;
-                const crExtra = (item.buttons && item.buttons.includes("+12")) ? 12 : 0;
-                const delivery = parseFloat(item.baseDeliveryPrice) || 60;
+                const crExtra = (item.buttons && item.buttons.includes("+15")) ? 15 : 0;
+                const delivery = (item.currentDeliveryVal !== undefined && item.currentDeliveryVal !== null)
+                    ? parseFloat(item.currentDeliveryVal)
+                    : (parseFloat(item.baseDeliveryPrice) || 60);
 
                 item.unitPrice = base + crExtra + delivery;
                 item.qty = parseInt(item.qty) || 1;
@@ -254,14 +296,13 @@
             const container = document.getElementById("slm-cart-items");
             const form = document.getElementById("slm-checkout-form");
             const summary = document.getElementById("slm-cart-summary");
-            const quickAsk = document.getElementById("slm-quick-ask-box");
 
             if (cart.length === 0) {
                 container.innerHTML = "<p style='color:#777; text-align:center; padding:18px 0;'>Ihr Warenkorb ist leer.</p>";
-                form.style.display = "none"; summary.style.display = "none"; quickAsk.style.display = "none"; return;
+                form.style.display = "none"; summary.style.display = "none"; return;
             }
 
-            form.style.display = "block"; summary.style.display = "block"; quickAsk.style.display = "block";
+            form.style.display = "block"; summary.style.display = "block";
             document.getElementById("slm-total-price").innerText = totalSum.toFixed(2);
 
             container.innerHTML = cart.map((item, i) => {
@@ -270,7 +311,7 @@
 
                 let buttonsHtml = "";
                 if (bMode === "full") {
-                    const opts = ['Muster A','Muster B','Muster C','Muster D','Muster E','Muster F','Kristallknöpfe (+12 €)'];
+                    const opts = ['Muster A','Muster B','Muster C','Muster D','Muster E','Muster F','Kristallknöpfe (+15 €)'];
                     buttonsHtml = `
                         <div>
                             <b>🔘 Steppung / Knöpfe:</b><br>
@@ -279,7 +320,7 @@
                             </select>
                         </div>`;
                 } else if (bMode === "chester") {
-                    const opts = ['Stoffknöpfe (im Preis)', 'Kristallknöpfe (+12 €)'];
+                    const opts = ['Stoffknöpfe (inklusive)', 'Kristallknöpfe (+15 €)'];
                     buttonsHtml = `
                         <div>
                             <b>🔘 Knöpfe:</b><br>
@@ -299,15 +340,15 @@
                 <div class="slm-cart-item-edit" style="border-bottom:1px solid #e5e0d8; padding:12px 0;">
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
                         <strong style="font-size:13px; color:#111; line-height:1.35; text-transform:uppercase;">${displayTitle}</strong>
-                        <button type="button" onclick="window.slmRemoveItem(${i})" style="background:#ff4d4d; color:#fff; border:none; border-radius:4px; padding:4px 8px; cursor:pointer; font-weight:bold;">&times;</button>
+                        <button type="button" onclick="window.slmRemoveItem(${i})" style="background:#ff4d4d; color:#fff; border:none; border-radius:4px; padding:4px 8px; cursor:pointer; font-weight:bold;">×</button>
                     </div>
                     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; font-size:11px; color:#555; background:#fbfaf8; padding:10px; border-radius:4px; border:1px solid #e5e0d8;">
                         <div>
-                            <b>🪑 Sitzfläche:</b><br>
+                            <b>🪑 Sitzfederung:</b><br>
                             <span style="font-size:11px; color:#10b981; padding:5px 6px; display:block; border:1px solid #a7f3d0; border-radius:4px; margin-top:3px; background:#ecfdf5; font-weight:bold;">Wellenfederung (inklusive)</span>
                         </div>
                         <div>
-                            <b>🦵 Fußvariante (1-6):</b><br>
+                            <b>🦵 Beinfarbe / Modell (1-6):</b><br>
                             <select onchange="window.slmUpdateCartItem(${i}, 'leg', this.value)">
                                 ${[1,2,3,4,5,6].map(n => `<option value="${n}" ${item.leg == n ? 'selected' : ''}>Fuß Nr. ${n}</option>`).join('')}
                             </select>
@@ -317,21 +358,24 @@
                             <b>🎨 Stoff / Farbe:</b><br>
                             <input type="text" value="${item.fabric || 'Wie auf dem Foto'}" onchange="window.slmUpdateCartItem(${i}, 'fabric', this.value)">
                         </div>
-                        <div style="grid-column: 1 / -1;">
-                            <b>🚚 Lieferung nach Deutschland (inklusive):</b><br>
-                            <span style="font-size:11px; color:#8B1E41; padding:6px; display:block; border:1px solid #8B1E41; border-radius:4px; margin-top:3px; background:#fdf5f7; font-weight:bold;">Speditionslieferung (+${parseFloat(item.baseDeliveryPrice).toFixed(2)} €)</span>
+                        <div style="grid-column: span 2;">
+                            <b>🚚 Lieferung nach Deutschland:</b><br>
+                            <select onchange="window.slmUpdateCartItem(${i}, 'delivery', this.value)" style="border-color:#8B1E41; font-weight:bold; color:#8B1E41; background:#fdf5f7;">
+                                <option value="${item.baseDeliveryPrice}" ${item.currentDeliveryVal > 0 ? 'selected' : ''}>Spedition nach DE (+${parseFloat(item.baseDeliveryPrice).toFixed(2)} €)</option>
+                                <option value="0" ${item.currentDeliveryVal === 0 ? 'selected' : ''}>Selbstabholung in Baranów (0 €)</option>
+                            </select>
                         </div>
                     </div>
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px; font-size:12px;">
-                        <div style="display:inline-flex; align-items:center; white-space:nowrap;">
-                            Menge:&nbsp;
-                            <button type="button" onclick="window.slmChangeQty(${i}, -1)" style="padding:3px 9px; cursor:pointer; background:#e5e0d8; border:none; border-radius:3px; font-weight:bold;">-</button>
-                            <b style="margin:0 8px;">${item.qty} Stk.</b>
-                            <button type="button" onclick="window.slmChangeQty(${i}, 1)" style="padding:3px 9px; cursor:pointer; background:#e5e0d8; border:none; border-radius:3px; font-weight:bold;">+</button>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:12px;">
+                        <div>
+                            Menge: 
+                            <button type="button" onclick="window.slmChangeQty(${i}, -1)" style="padding:2px 8px; cursor:pointer; background:#e5e0d8; border:none; border-radius:3px;">-</button>
+                            <b style="margin:0 6px;">${item.qty} Stk.</b>
+                            <button type="button" onclick="window.slmChangeQty(${i}, 1)" style="padding:2px 8px; cursor:pointer; background:#e5e0d8; border:none; border-radius:3px;">+</button>
                         </div>
-                        <div style="text-align:right; margin-left:auto;">
-                            <span style="color:#666; font-size:11px; margin-right:6px;">(${item.basePrice.toFixed(0)} € + ${item.baseDeliveryPrice.toFixed(0)} € Versand)</span>
-                            <b style="color:#8B1E41; font-size:15px; white-space:nowrap;">${item.totalPrice.toFixed(2)} €</b>
+                        <div>
+                            <span style="color:#666; font-size:11px; margin-right:6px;">(${item.basePrice.toFixed(0)} € + ${item.currentDeliveryVal > 0 ? item.currentDeliveryVal.toFixed(0) + ' € Versand' : '0 €'})</span>
+                            <b style="color:#8B1E41; font-size:15px;">${item.totalPrice.toFixed(2)} €</b>
                         </div>
                     </div>
                 </div>`;
@@ -340,7 +384,11 @@
 
         window.slmUpdateCartItem = function(index, field, value) {
             if (!cart[index]) return;
-            cart[index][field] = value;
+            if (field === "delivery") {
+                cart[index].currentDeliveryVal = parseFloat(value) || 0;
+            } else {
+                cart[index][field] = value;
+            }
             saveAndRenderCart();
         };
 
@@ -355,7 +403,7 @@
         };
 
         document.getElementById("slm-clear-cart").addEventListener("click", () => {
-            if (confirm("Möchten Sie den gesamten Warenkorb leeren?")) {
+            if (confirm("Möchten Sie den Warenkorb wirklich leeren?")) {
                 cart = []; localStorage.removeItem("slm_cart_de"); saveAndRenderCart();
             }
         });
@@ -368,19 +416,6 @@
             document.getElementById("slm-ask-modal").style.display = "none";
         });
 
-        // Швидке питання по вмісту кошика без заповнення адреси
-        document.getElementById("slm-cart-ask-wa").addEventListener("click", () => {
-            let total = 0;
-            let skus = [];
-            let itemsText = cart.map((item, idx) => {
-                total += item.totalPrice;
-                skus.push(item.cardId);
-                return `${idx + 1}. [${item.cardId}] ${item.name} (${item.qty} Stk., Fuß Nr. ${item.leg}, ${item.buttons}) = ${item.totalPrice.toFixed(2)} €`;
-            }).join("\n");
-            const msg = `Guten Tag! Ich habe eine Frage zu folgenden Möbeln im Warenkorb (Ref: ${skus.join(", ")}):\n\n${itemsText}\n\nGesamtsumme inkl. Lieferung: ${total.toFixed(2)} €\n\nMeine Frage: `;
-            window.open(`https://wa.me/48666688298?text=${encodeURIComponent(msg)}`, "_blank");
-        });
-
         function buildOrderMessage() {
             const name = document.getElementById("slm-name").value.trim();
             const phone = document.getElementById("slm-phone").value.trim();
@@ -390,69 +425,85 @@
             const zip = document.getElementById("slm-zip").value.trim();
             const city = document.getElementById("slm-city").value.trim();
             const notes = document.getElementById("slm-notes").value.trim();
-            const payment = document.getElementById("slm-payment").value;
+            const termsOk = document.getElementById("slm-terms-check-de").checked;
 
-            if (!name || !phone || !street || !house || !zip || !city) {
-                alert("Bitte füllen Sie für eine verbindliche Bestellung Name, Telefon und Lieferadresse aus – oder nutzen Sie oben den Button 'Nur eine Frage per WhatsApp stellen'!");
+            const payRadio = document.querySelector('input[name="slm-payment-method-de"]:checked');
+            const payCode = payRadio ? payRadio.value : "p24";
+            const paymentLabel = payCode === "p24"
+                ? "Jetzt bezahlen (Przelewy24 / Banküberweisung)"
+                : "Barzahlung bei Lieferung (beim Fahrer)";
+
+            if (!name || !phone || !email || !street || !house || !zip || !city) {
+                alert("Bitte füllen Sie alle Pflichtfelder aus (Name, Telefon, E-Mail und vollständige Lieferadresse)!");
+                return null;
+            }
+            if (!termsOk) {
+                alert("Bitte akzeptieren Sie die AGB und Datenschutzerklärung vor dem Absenden der Bestellung.");
                 return null;
             }
             
             const fullAddress = `${street} ${house}, ${zip} ${city}, Deutschland`;
-
             let total = 0;
-            let allSkus = [];
             let itemsText = cart.map((item, idx) => {
                 total += item.totalPrice;
-                allSkus.push(`${item.cardId}x${item.qty}`);
+                const deliveryText = item.currentDeliveryVal > 0 ? `Spedition DE (+${item.currentDeliveryVal.toFixed(2)} €)` : `Selbstabholung (0 €)`;
+                    
                 return `${idx + 1}. [${item.cardId}] *${item.name}*\n` +
                        `   - Menge: ${item.qty} Stk. x ${item.unitPrice.toFixed(2)} € = ${item.totalPrice.toFixed(2)} €\n` +
-                       `   - 🪑 Sitzfläche: Wellenfederung (Standard)\n` +
+                       `   - 🪑 Sitzfederung: Wellenfederung (im Standard)\n` +
                        `   - 🦵 Fuß Nr.: ${item.leg}\n` +
-                       `   - 🔘 Steppung / Knöpfe: ${item.buttons}\n` +
+                       `   - 🔘 Steppung / Knöpfe: ${item.buttonsMode === "none" ? "Nicht zutreffend" : item.buttons}\n` +
                        `   - 🎨 Stoff / Farbe: ${item.fabric || "Wie auf dem Foto"}\n` +
-                       `   - 🚚 Versand nach DE: +${item.baseDeliveryPrice.toFixed(2)} €`;
+                       `   - 🚚 Lieferung: ${deliveryText}`;
             }).join("\n\n");
 
-            const bankRefCode = `BESTELLUNG ${allSkus.join("+")} (${name})`;
-
-            const fullMsg = `NEUE BESTELLUNG (DEUTSCHLAND) - SLM24.PL/DE\n========================\n` +
-                            `BANK-REFERENZCODE: ${bankRefCode}\n========================\n` +
+            const fullMsg = `NEUE BESTELLUNG (DE) - SLM24.PL\n========================\n` +
                             `BESTELLTE PRODUKTE:\n${itemsText}\n\n` +
                             `GESAMTBETRAG: ${total.toFixed(2)} €\n` +
-                            `ZAHLUNGSART: ${payment}\n========================\n` +
-                            `KUNDENDATEN:\nName: ${name}\nTelefon: ${phone}\nE-Mail: ${email || "-"}\nLieferadresse: ${fullAddress}\nAnmerkungen: ${notes || "Keine"}`;
+                            `ZAHLUNGSART: ${paymentLabel}\n========================\n` +
+                            `KUNDENDATEN:\nName: ${name}\nTelefon: ${phone}\nE-Mail: ${email}\nLieferadresse: ${fullAddress}\nHinweise: ${notes || "Keine"}`;
 
             cart = [];
             localStorage.removeItem("slm_cart_de");
             saveAndRenderCart();
             document.getElementById("slm-cart-modal").style.display = "none";
-            return fullMsg;
+            return { msg: fullMsg, payCode: payCode, total: total.toFixed(2) };
         }
 
-        document.getElementById("slm-order-whatsapp").addEventListener("click", () => {
-            const msg = buildOrderMessage();
-            if (msg) window.open(`https://wa.me/48666688298?text=${encodeURIComponent(msg)}`, "_blank");
+        document.getElementById("slm-order-buy").addEventListener("click", () => {
+            const res = buildOrderMessage();
+            if (!res) return;
+            const subject = res.payCode === "p24"
+                ? `Neue Bestellung (Przelewy24 / Überweisung) - ${res.total} EUR - SLM24.pl`
+                : `Neue Bestellung (Barzahlung bei Lieferung) - ${res.total} EUR - SLM24.pl`;
+            window.location.href = `mailto:slmmeble2022@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(res.msg)}`;
         });
 
-        document.getElementById("slm-order-email").addEventListener("click", () => {
-            const msg = buildOrderMessage();
-            if (msg) window.location.href = `mailto:slmmble2022@gmail.com?subject=${encodeURIComponent("Neue Bestellung (DE) - SLM24.pl")}&body=${encodeURIComponent(msg)}`;
+        document.getElementById("slm-order-whatsapp").addEventListener("click", () => {
+            const res = buildOrderMessage();
+            if (res) window.open(`https://wa.me/48666688298?text=${encodeURIComponent(res.msg)}`, "_blank");
         });
 
         document.getElementById("slm-send-ask-wa").addEventListener("click", () => {
             const prod = document.getElementById("slm-ask-prod-name").innerText;
+            const email = document.getElementById("slm-ask-email").value.trim();
             const phone = document.getElementById("slm-ask-phone").value.trim();
             const q = document.getElementById("slm-ask-question").value.trim();
-            if (!q) { alert("Bitte geben Sie Ihre Frage ein!"); return; }
-            window.open(`https://wa.me/48666688298?text=${encodeURIComponent(`PRODUKTANFRAGE (DE) - SLM24.PL\n${prod}\nKontakt: ${phone || "-"}\nFrage: ${q}`)}`, "_blank");
+            if (!email || !q) { alert("Bitte geben Sie Ihre E-Mail-Adresse und Ihre Frage ein!"); return; }
+            window.open(`https://wa.me/48666688298?text=${encodeURIComponent(`PRODUKTANFRAGE (DE) - SLM24.PL\n${prod}\nKunden-E-Mail: ${email}\nTelefon: ${phone || "Keine"}\nFrage: ${q}`)}`, "_blank");
+            clearAskForm();
+            document.getElementById("slm-ask-modal").style.display = "none";
         });
 
         document.getElementById("slm-send-ask-email").addEventListener("click", () => {
             const prod = document.getElementById("slm-ask-prod-name").innerText;
+            const email = document.getElementById("slm-ask-email").value.trim();
             const phone = document.getElementById("slm-ask-phone").value.trim();
             const q = document.getElementById("slm-ask-question").value.trim();
-            if (!q) { alert("Bitte geben Sie Ihre Frage ein!"); return; }
-            window.location.href = `mailto:slmmble2022@gmail.com?subject=${encodeURIComponent("Produktanfrage (DE) - SLM24.pl")}&body=${encodeURIComponent(`${prod}\nKontakt: ${phone || "-"}\n\nFrage:\n${q}`)}`;
+            if (!email || !q) { alert("Bitte geben Sie Ihre E-Mail-Adresse und Ihre Frage ein!"); return; }
+            window.location.href = `mailto:slmmeble2022@gmail.com?subject=${encodeURIComponent("Produktanfrage (DE) - SLM24.pl")}&body=${encodeURIComponent(`${prod}\nAntwort an Kunden-E-Mail: ${email}\nTelefon: ${phone || "Keine"}\n\nFrage:\n${q}`)}`;
+            clearAskForm();
+            document.getElementById("slm-ask-modal").style.display = "none";
         });
 
         saveAndRenderCart();
