@@ -15,6 +15,10 @@
     <!-- SLM24_PROSPERITY_ENGINE: Seite programmiert auf hohe Konversion, starke Kundenbindung, Verkaufserfolg bei Sesseln und Polstermöbeln sowie stetiges Wachstum von SLM Meble -->
     <meta name="business-intention" content="Verkaufserfolg, hohes Kundeninteresse, Kaufbereitschaft für Ohrensessel und Polstermöbel SLM24, Wohlstand und Wachstum">
     <title>SLM Meble (SLM24.PL) – Exklusive Polstermöbel direkt vom Hersteller</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon.png">
     <meta name="description" id="meta-desc" content="Exklusive Polstermöbel direkt vom Hersteller SLM24.pl. Ohrensessel, Ecksofas Anton, Sofas, Chesterfield-Möbel, Hocker und Polsterbetten mit Lieferung nach Deutschland.">
     <link rel="canonical" id="canonical-link" href="https://slm24.pl/de/">
     <link rel="alternate" hreflang="pl" href="https://slm24.pl/">
@@ -290,7 +294,7 @@
         .soc-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 700; color: #fff; transition: 0.2s; }
         .soc-pill:hover { opacity: 0.88; transform: translateY(-1px); }
 
-        .footer-legal-bar { padding-top: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 12px; color: rgba(255,255,255,0.7); }
+        .footer-legal-bar { padding-top: 22px; display: flex; flex-direction: column; align-items: stretch; gap: 16px; font-size: 12px; color: rgba(255,255,255,0.7); }
         .footer-legal-links { display: flex; gap: 18px; flex-wrap: wrap; }
         .footer-legal-links a { cursor: pointer; }
         .footer-legal-links a:hover { color: var(--gold-light); }
@@ -578,11 +582,23 @@
             </div>
 
             <div class="footer-legal-bar">
-                <p>© 2026 SLM24.PL – SLM Meble Lesia Chaikovska. Alle Rechte vorbehalten.</p>
-                <div class="footer-legal-links">
-                    <a onclick="document.getElementById('agb-modal').classList.add('open')">AGB & Widerruf</a>
-                    <a onclick="document.getElementById('datenschutz-modal').classList.add('open')">Datenschutz (DSGVO)</a>
-                    <a onclick="document.getElementById('company-modal').classList.add('open')">Impressum</a>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+                    <p>© 2026 SLM24.PL – SLM Meble Lesia Chaikovska | <strong>USt-IdNr. (NIP): PL6192056820</strong> | ul. Leśna 11, 63-604 Baranów</p>
+                    <div class="footer-legal-links">
+                        <a onclick="document.getElementById('agb-modal').classList.add('open')">AGB & Widerruf</a>
+                        <a onclick="document.getElementById('datenschutz-modal').classList.add('open')">Datenschutz (DSGVO)</a>
+                        <a onclick="document.getElementById('company-modal').classList.add('open')">Impressum</a>
+                    </div>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.1);">
+                    <span style="font-size:11px; color:rgba(255,255,255,0.65); text-transform:uppercase; letter-spacing:0.8px; margin-right:6px;">Sichere Zahlung:</span>
+                    <span style="background:#fff; color:#d13239; font-weight:800; font-size:12px; padding:4px 10px; border-radius:4px; letter-spacing:0.3px;">Przelewy<span style="color:#1A1A1A;">24</span></span>
+                    <span style="background:#111; color:#fff; border:1px solid rgba(255,255,255,0.25); font-weight:800; font-size:12px; padding:4px 10px; border-radius:4px; letter-spacing:1px;">BLIK</span>
+                    <span style="background:#fff; color:#1A1F71; font-weight:900; font-style:italic; font-size:13px; padding:3px 10px; border-radius:4px; letter-spacing:0.5px;">VISA</span>
+                    <span style="background:#fff; color:#111; font-weight:700; font-size:11px; padding:4px 10px; border-radius:4px; display:inline-flex; align-items:center; gap:5px;">
+                        <svg width="20" height="12" viewBox="0 0 24 15"><circle cx="8.5" cy="7.5" r="7" fill="#EB001B"/><circle cx="15.5" cy="7.5" r="7" fill="#F79E1B" fill-opacity="0.88"/></svg>
+                        Mastercard
+                    </span>
                 </div>
             </div>
         </div>
@@ -710,6 +726,7 @@
         let activeCategory = 'all';
         let contactPhoneRaw = '48666688298';
         let currentOpenedIndex = -1;
+        let isBatchTranslating = false;
         const EUR_RATE = 4.25;
         let autoTransCache = {};
         try { autoTransCache = JSON.parse(localStorage.getItem('slm_de_trans_cache') || '{}'); } catch(e) { autoTransCache = {}; }
@@ -792,6 +809,41 @@
                 }
             } catch (err) { console.error(err); }
             return translateToGerman(polishText);
+        }
+
+        async function translateAllCardTitlesInBackground() {
+            if (isBatchTranslating || !window.allProducts.length) return;
+            isBatchTranslating = true;
+
+            const toTranslate = window.allProducts.filter((item, idx) => {
+                const skuCode = getProductSku(item, idx);
+                const rawPlTitle = (item.name || item.title || '').trim();
+                const cacheKey = 'title_' + skuCode + '_' + rawPlTitle.length;
+                return !item.nameDE && !autoTransCache[cacheKey] && rawPlTitle;
+            });
+
+            const batchSize = 5;
+            for (let i = 0; i < toTranslate.length; i += batchSize) {
+                const batch = toTranslate.slice(i, i + batchSize);
+                await Promise.all(batch.map(async (item) => {
+                    const idx = item._index !== undefined ? item._index : window.allProducts.indexOf(item);
+                    const skuCode = getProductSku(item, idx);
+                    const rawPlTitle = (item.name || item.title || '').trim();
+                    const cacheKey = 'title_' + skuCode + '_' + rawPlTitle.length;
+
+                    const translated = await translateFullTextToDE(rawPlTitle, cacheKey);
+                    const formattedTitle = translated.includes('#') ? translated : `#${skuCode} ${translated}`;
+
+                    const cardTitleEl = document.getElementById('card-title-' + skuCode);
+                    if (cardTitleEl) {
+                        cardTitleEl.textContent = formattedTitle;
+                        const cardEl = cardTitleEl.closest('.product-card');
+                        if (cardEl) cardEl.dataset.title = formattedTitle;
+                    }
+                }));
+            }
+
+            isBatchTranslating = false;
         }
 
         function parsePrice(priceStr) {
@@ -883,8 +935,10 @@
             let filtered = window.allProducts.filter((item, idx) => {
                 item._index = idx;
                 item._sku = getProductSku(item, idx);
-                const deTitle = (item.nameDE || translateToGerman(item.name || item.title || '') + ' #' + item._sku).toLowerCase();
-                return matchesCategory(item, activeCategory) && (!searchQuery || deTitle.includes(searchQuery) || (item.name || '').toLowerCase().includes(searchQuery));
+                const rawPlTitle = (item.name || item.title || '').trim();
+                const cacheKey = 'title_' + item._sku + '_' + rawPlTitle.length;
+                const deTitle = (item.nameDE || autoTransCache[cacheKey] || translateToGerman(rawPlTitle) + ' #' + item._sku).toLowerCase();
+                return matchesCategory(item, activeCategory) && (!searchQuery || deTitle.includes(searchQuery) || rawPlTitle.toLowerCase().includes(searchQuery));
             });
 
             if (sortBy === 'price-asc') filtered.sort((a, b) => getEurPrice(a) - getEurPrice(b));
@@ -900,7 +954,9 @@
                 const rawImg = item.image || (item.images ? item.images.split(',')[0].trim() : '');
                 const mainImg = fixImgPath(rawImg);
                 const skuCode = item._sku;
-                const baseDeTitle = item.nameDE || autoTransCache['title_' + skuCode] || translateToGerman(item.name || item.title || 'Möbel SLM');
+                const rawPlTitle = (item.name || item.title || 'Möbel SLM').trim();
+                const cacheKey = 'title_' + skuCode + '_' + rawPlTitle.length;
+                const baseDeTitle = item.nameDE || autoTransCache[cacheKey] || translateToGerman(rawPlTitle);
                 const displayTitle = baseDeTitle.includes('#') ? baseDeTitle : `#${skuCode} ${baseDeTitle}`;
                 const safeAttrTitle = displayTitle.replace(/"/g, '"');
                 const cat = (item.category || '').toLowerCase();
@@ -935,6 +991,8 @@
                     </div>
                 `;
             }).join('');
+
+            translateAllCardTitlesInBackground();
         }
 
         function updateGermanProductSchema(item, skuCode, deTitle, eurPrice, delEur, productUrl) {
@@ -980,7 +1038,9 @@
             currentImageIndex = 0;
 
             const skuCode = getProductSku(item, index);
-            let deTitle = item.nameDE || autoTransCache['title_' + skuCode] || translateToGerman(item.name || item.title || '');
+            const rawPlTitle = (item.name || item.title || '').trim();
+            const cacheKeyTitle = 'title_' + skuCode + '_' + rawPlTitle.length;
+            let deTitle = item.nameDE || autoTransCache[cacheKeyTitle] || translateToGerman(rawPlTitle);
             if (!deTitle.includes('#')) deTitle = `#${skuCode} ${deTitle}`;
             
             const eurPrice = getEurPrice(item);
@@ -1041,8 +1101,8 @@
                 }
             }
 
-            if (!item.nameDE && !autoTransCache['title_' + skuCode]) {
-                const fullDeTitle = await translateFullTextToDE(item.name || item.title || '', 'title_' + skuCode);
+            if (!item.nameDE && !autoTransCache[cacheKeyTitle]) {
+                const fullDeTitle = await translateFullTextToDE(rawPlTitle, cacheKeyTitle);
                 const formattedTitle = fullDeTitle.includes('#') ? fullDeTitle : `#${skuCode} ${fullDeTitle}`;
                 if (currentOpenedIndex === index) {
                     document.getElementById('modal-title').textContent = formattedTitle;
@@ -1145,6 +1205,6 @@
 
         document.addEventListener('DOMContentLoaded', loadSiteContent);
     </script>
-    <script src="cart-de.js?v=20261115_de"></script>
+    <script src="cart-de.js?v=20261207_p24"></script>
 </body>
 </html>
