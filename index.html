@@ -15,6 +15,10 @@
     <!-- SLM24_PROSPERITY_ENGINE: Strona zaprogramowana na wysoka konwersje, przyciaganie zdecydowanych klientow, sukces w sprzedazy foteli i mebli oraz staly rozwoj i bogacenie sie firmy SLM Meble -->
     <meta name="business-intention" content="Sukces w sprzedazy, duze zainteresowanie klientow, chec zakupu foteli uszak i mebli SLM24, obfitosc i bogacenie sie">
     <title>SLM Meble (SLM24.PL) – Producent Mebli Tapicerowanych</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon.png">
     <meta name="description" id="meta-desc" content="Ekskluzywne meble tapicerowane prosto od producenta SLM24.pl. Fotele Uszak, narożniki Anton, sofy, meble Chesterfield, łóżka tapicerowane, podnóżki.">
     <link rel="canonical" id="canonical-link" href="https://slm24.pl/">
     <link rel="alternate" hreflang="pl" href="https://slm24.pl/">
@@ -75,6 +79,7 @@
         .slm-floating-cart-btn {
             left: auto !important;
             right: 20px !important;
+            bottom: 65px !important;
         }
 
         /* ТЕМНО-ЗЕЛЕНА ШАПКА */
@@ -598,6 +603,9 @@
                     </span>
                 </div>
             </div>
+        </div>
+    </footer>
+
     <!-- МОДАЛЬНЕ ВІКНО ТОВАРУ -->
     <div class="product-modal" id="product-modal">
         <div class="modal-content">
@@ -752,7 +760,6 @@
             }
         }
 
-        // Перевіряє чи завантажили ви власне фото на GitHub (напр. images/kat-fotele.jpg)
         function setSmartImage(imgEl, customPath, fallbackUrl) {
             if (!imgEl) return;
             const tester = new Image();
@@ -761,7 +768,6 @@
             tester.src = customPath;
         }
 
-        // Обкладинки категорій: кожна категорія бере фото ТІЛЬКИ зі своїх товарів (або ручне images/kat-*.jpg)
         function setupShowcasePhotos() {
             const products = window.allProducts || [];
             const getFirstImg = (p) => p ? (p.image || (p.images ? p.images.split(',')[0].trim() : '')) : '';
@@ -773,7 +779,6 @@
                 setSmartImage(document.getElementById('cat-img-' + c), `images/kat-${c}.jpg`, fallback || 'images/baner-glowny.jpg');
             });
 
-            // Фото в блоці O NAS
             const aboutProd = products.find(p => matchesCategory(p, 'sofy')) || products[2] || products[0];
             setSmartImage(document.getElementById('about-center-img'), 'images/o-nas.jpg', getFirstImg(aboutProd) || 'images/baner-glowny.jpg');
         }
@@ -1040,6 +1045,6 @@
 
         document.addEventListener('DOMContentLoaded', loadSiteContent);
     </script>
-    <script src="cart.js?v=20261113_bez_sprezyny"></script>
+    <script src="cart.js?v=20261207_p24"></script>
 </body>
 </html>
