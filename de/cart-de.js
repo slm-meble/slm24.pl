@@ -18,19 +18,19 @@
             .slm-qty-btn { background: #f4f2ee; border: none; width: 28px; height: 28px; font-size: 15px; font-weight: bold; cursor: pointer; color: #111; }
             .slm-qty-btn:hover { background: #e5e0d8; }
             .slm-qty-input { width: 36px; text-align: center; border: none; font-size: 13px; font-weight: bold; background: #fff; color: #111; }
-            
+
             .slm-add-btn { width: 100%; background: #8B1E41; color: #fff; border: none; padding: 12px 8px; border-radius: 4px; font-weight: 700; cursor: pointer; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; transition: 0.2s; box-shadow: 0 4px 10px rgba(139, 30, 65, 0.2); }
             .slm-add-btn:hover { background: #6b1732; }
-            
-            .slm-ask-btn { width: 100%; background: transparent; color: #111; border: 1px solid #d5cdc2; padding: 9px; border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s;}
+
+            .slm-ask-btn { width: 100%; background: transparent; color: #111; border: 1px solid #d5cdc2; padding: 9px; border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; }
             .slm-ask-btn:hover { background: #f4f2ee; }
-            
+
             .slm-modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 10000; justify-content: center; align-items: center; padding: 12px; box-sizing: border-box; }
             .slm-modal-box { background: #fff; width: 100%; max-width: 650px; border-radius: 4px; padding: 20px; max-height: 92vh; overflow-y: auto; box-shadow: 0 12px 35px rgba(0,0,0,0.35); position: relative; box-sizing: border-box; font-family: 'Montserrat', Arial, sans-serif; }
             .slm-input { width: 100%; padding: 10px; margin-bottom: 9px; border: 1px solid #d5cdc2; border-radius: 4px; font-size: 14px; box-sizing: border-box; outline: none; }
             .slm-input:focus { border-color: #8B1E41; }
             .slm-cart-item-edit select, .slm-cart-item-edit input { padding: 6px; font-size: 12px; border: 1px solid #ccc; border-radius: 4px; margin-top: 3px; width: 100%; box-sizing: border-box; }
-            
+
             .slm-payment-box { background: #fbfaf8; border: 1px solid #e5e0d8; border-radius: 4px; padding: 12px; margin: 12px 0; }
             .slm-payment-option { display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; border: 1px solid #e2ddd3; border-radius: 4px; background: #fff; margin-bottom: 8px; cursor: pointer; transition: 0.2s; }
             .slm-payment-option:last-child { margin-bottom: 0; }
@@ -41,8 +41,9 @@
 
             .slm-consent-box { display: flex; align-items: flex-start; gap: 9px; margin: 12px 0 14px; font-size: 11.5px; color: #333; line-height: 1.45; cursor: pointer; }
             .slm-consent-box input[type="checkbox"] { margin-top: 2px; accent-color: #1B3022; transform: scale(1.15); cursor: pointer; flex-shrink: 0; }
+            .slm-consent-box a { color: #1B3022; font-weight: 700; text-decoration: underline; }
 
-            .slm-floating-cart-btn { position: fixed; bottom: 65px; right: 18px; left: auto; background: #8B1E41; color: #fff; border: none; border-radius: 4px; padding: 14px 22px; font-weight: 700; font-size: 14px; cursor: pointer; z-index: 900; box-shadow: 0 6px 18px rgba(139, 30, 65, 0.4); display: flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: 1px; transition: 0.2s;}
+            .slm-floating-cart-btn { position: fixed; bottom: 65px; right: 18px; left: auto; background: #8B1E41; color: #fff; border: none; border-radius: 4px; padding: 14px 22px; font-weight: 700; font-size: 14px; cursor: pointer; z-index: 900; box-shadow: 0 6px 18px rgba(139, 30, 65, 0.4); display: flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: 1px; transition: 0.2s; }
             .slm-floating-cart-btn:hover { background: #6b1732; transform: translateY(-2px); }
             .slm-cart-badge { background: #fff; color: #8B1E41; border-radius: 50%; padding: 2px 8px; font-size: 13px; font-weight: 800; }
         `;
@@ -75,9 +76,9 @@
                 </div>
                 <div id="slm-checkout-form" style="display:none; border-top:1px solid #e5e0d8; padding-top:15px;">
                     <h3 style="margin:0 0 10px 0; font-size:14px; color:#333; text-transform:uppercase;">Lieferadresse:</h3>
-                    
+
                     <input type="text" id="slm-name" class="slm-input" placeholder="* Vor- und Nachname" required>
-                    
+
                     <div style="display:flex; gap:8px; margin-bottom:0;">
                         <input type="tel" id="slm-phone" class="slm-input" placeholder="* Telefonnummer" style="flex:1;" required>
                         <input type="email" id="slm-email" class="slm-input" placeholder="* Ihre E-Mail" style="flex:1;" required>
@@ -91,9 +92,9 @@
                         <input type="text" id="slm-zip" class="slm-input" placeholder="* PLZ" style="flex:1;" required>
                         <input type="text" id="slm-city" class="slm-input" placeholder="* Stadt / Ort" style="flex:2;" required>
                     </div>
-                    
+
                     <textarea id="slm-notes" class="slm-input" placeholder="Hinweise zur Bestellung (z.B. Etage, Sonderwünsche)" style="height:50px;"></textarea>
-                    
+
                     <div class="slm-payment-box">
                         <label style="font-size:13px; font-weight:800; color:#1B3022; display:block; margin-bottom:8px; text-transform:uppercase;">Zahlungsart wählen:</label>
                         <label class="slm-payment-option">
@@ -114,7 +115,7 @@
 
                     <label class="slm-consent-box">
                         <input type="checkbox" id="slm-terms-check-de">
-                        <span>* Ich akzeptiere die AGB & Datenschutzerklärung (DSGVO) und nehme zur Kenntnis, dass individuell nach Kundenwunsch gefertigte Polstermöbel vom Widerrufsrecht ausgeschlossen sind.</span>
+                        <span>* Ich akzeptiere die <a href="regulamin.html" target="_blank">AGB</a> & Datenschutzerklärung (DSGVO) und nehme zur Kenntnis, dass individuell nach Kundenwunsch gefertigte Polstermöbel vom Widerrufsrecht ausgeschlossen sind.</span>
                     </label>
 
                     <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
@@ -231,15 +232,16 @@
                 actionsDiv.querySelector(".slm-add-btn").addEventListener("click", (e) => {
                     e.stopPropagation();
 
+                    const currentTitle = (card.querySelector(".card-title")?.innerText || title).trim();
                     const deliveryPrice = extractPriceNumber(card.dataset.delivery) || 60;
                     const cat = card.dataset.category || "";
-                    const bMode = getButtonsMode(title, cat);
+                    const bMode = getButtonsMode(currentTitle, cat);
                     let defaultButtons = "Muster A";
                     if (bMode === "none") defaultButtons = "Nicht zutreffend";
                     if (bMode === "chester") defaultButtons = "Stoffknöpfe (inklusive)";
 
                     cart.push({
-                        name: title,
+                        name: currentTitle,
                         cardId: sku,
                         buttonsMode: bMode,
                         basePrice: basePrice,
@@ -260,7 +262,8 @@
                 actionsDiv.querySelector(".slm-ask-btn").addEventListener("click", (e) => {
                     e.stopPropagation();
                     clearAskForm();
-                    document.getElementById("slm-ask-prod-name").innerText = `Produkt (${sku}): ${title}`;
+                    const currentTitle = (card.querySelector(".card-title")?.innerText || title).trim();
+                    document.getElementById("slm-ask-prod-name").innerText = `Produkt (${sku}): ${currentTitle}`;
                     document.getElementById("slm-ask-modal").style.display = "flex";
                 });
             });
@@ -284,7 +287,7 @@
                 item.qty = parseInt(item.qty) || 1;
                 item.totalPrice = item.unitPrice * item.qty;
                 if (!item.cardId) item.cardId = extractSku(item.name, idx);
-                
+
                 totalSum += item.totalPrice;
                 totalQty += item.qty;
             });
@@ -368,7 +371,7 @@
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:12px;">
                         <div>
-                            Menge: 
+                            Menge:
                             <button type="button" onclick="window.slmChangeQty(${i}, -1)" style="padding:2px 8px; cursor:pointer; background:#e5e0d8; border:none; border-radius:3px;">-</button>
                             <b style="margin:0 6px;">${item.qty} Stk.</b>
                             <button type="button" onclick="window.slmChangeQty(${i}, 1)" style="padding:2px 8px; cursor:pointer; background:#e5e0d8; border:none; border-radius:3px;">+</button>
@@ -441,13 +444,13 @@
                 alert("Bitte akzeptieren Sie die AGB und Datenschutzerklärung vor dem Absenden der Bestellung.");
                 return null;
             }
-            
+
             const fullAddress = `${street} ${house}, ${zip} ${city}, Deutschland`;
             let total = 0;
             let itemsText = cart.map((item, idx) => {
                 total += item.totalPrice;
                 const deliveryText = item.currentDeliveryVal > 0 ? `Spedition DE (+${item.currentDeliveryVal.toFixed(2)} €)` : `Selbstabholung (0 €)`;
-                    
+
                 return `${idx + 1}. [${item.cardId}] *${item.name}*\n` +
                        `   - Menge: ${item.qty} Stk. x ${item.unitPrice.toFixed(2)} € = ${item.totalPrice.toFixed(2)} €\n` +
                        `   - 🪑 Sitzfederung: Wellenfederung (im Standard)\n` +
@@ -510,6 +513,6 @@
         enhanceProductCards();
     }
 
-    if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", initSLMCartDE); } 
+    if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", initSLMCartDE); }
     else { initSLMCartDE(); }
 })();
