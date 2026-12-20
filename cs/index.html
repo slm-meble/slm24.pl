@@ -232,7 +232,7 @@
         .gallery-container { border: 1px solid var(--border-color); background: #fff; border-radius: 4px; overflow: hidden; }
         .gallery-main-img-wrap { width: 100%; aspect-ratio: 1/1; position: relative; cursor: zoom-in; display: flex; align-items: center; justify-content: center; background: #fff; }
         .gallery-main-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
-        .gallery-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: #fff; border: 1px solid var(--border-color); width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 50%; }
+        .gallery-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: #fff; border: 1px solid var(--border-color); width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 50%; z-index: 5; }
         .gallery-prev { left: 10px; } .gallery-next { right: 10px; }
         .gallery-thumbs { display: flex; gap: 8px; padding: 10px; overflow-x: auto; background: var(--bg-soft); border-top: 1px solid var(--border-color); }
         .gallery-thumb { width: 58px; height: 58px; border: 2px solid transparent; cursor: pointer; flex-shrink: 0; background: #fff; border-radius: 3px; overflow: hidden; }
@@ -253,8 +253,8 @@
         .lightbox-modal.open { display: flex; }
         .lightbox-content { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
         .lightbox-content img { max-width: 95vw; max-height: 90vh; object-fit: contain; }
-        .lightbox-close { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; }
-        .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; }
+        .lightbox-close { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; z-index: 2005; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+        .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; z-index: 2005; display: flex; align-items: center; justify-content: center; }
         .lb-prev { left: 16px; } .lb-next { right: 16px; }
     </style>
 </head>
@@ -716,7 +716,7 @@
                 const cacheKey = 'title_' + skuCode + '_' + rawPlTitle.length;
                 const baseCsTitle = autoTransCache[cacheKey] || rawPlTitle;
                 const displayTitle = baseCsTitle.includes('#') ? baseCsTitle : `#${skuCode} ${baseCsTitle}`;
-                const safeAttrTitle = displayTitle.replace(/"/g, '"');
+                const safeAttrTitle = displayTitle.replace(/"/g, '&quot;');
                 const cat = (item.category || '').toLowerCase();
                 const isOutlet = cat === 'outlet';
                 const badgeHtml = isOutlet ? `<div class="outlet-badge">Skladem</div>` : '';
@@ -810,7 +810,9 @@
             document.getElementById('lightbox-img').src = currentModalImages[currentImageIndex];
         }
         function closeLightbox(e) {
-            if (e.target.id === 'lightbox-modal' || e.target.closest('.lightbox-close')) document.getElementById('lightbox-modal').classList.remove('open');
+            if (!e || e.target.id === 'lightbox-modal' || e.target.classList.contains('lightbox-content') || e.target.closest('.lightbox-close')) {
+                document.getElementById('lightbox-modal').classList.remove('open');
+            }
         }
         async function loadSiteContent() {
             try {
