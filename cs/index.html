@@ -556,7 +556,7 @@
         let activeCategory = 'all';
         let contactPhoneRaw = '48666688298';
         let currentOpenedIndex = -1;
-        const EUR_RATE = 4.25;
+        const CZK_RATE = 5.9;
         let autoTransCache = {};
         try { autoTransCache = JSON.parse(localStorage.getItem('slm_cs_trans_cache') || '{}'); } catch(e) { autoTransCache = {}; }
 
@@ -596,15 +596,14 @@
             const num = parseFloat(String(priceStr).replace(/[^0-9.,]/g, '').replace(',', '.'));
             return isNaN(num) ? 0 : num;
         }
-        function getEurPrice(item) {
-            if (item.priceEur && parsePrice(item.priceEur) > 0) return Math.round(parsePrice(item.priceEur));
+        function getCzkPrice(item) {
             const pln = parsePrice(item.price);
-            return pln > 0 ? Math.round(pln / EUR_RATE) : 250;
+            return pln > 0 ? Math.round(pln * CZK_RATE) : 1000;
         }
-        function getCzechDeliveryEur(item) {
+        function getCzechDeliveryCzk(item) {
             const text = ((item.name || '') + ' ' + (item.title || '') + ' ' + (item.category || '')).toLowerCase();
-            if (/naroż|naroz|sofa|sofy|anton|pozzo|poso|łóżk|lozk/i.test(text)) return 120;
-            return 60;
+            if (/naroż|naroz|sofa|sofy|anton|pozzo|poso|łóżk|lozk/i.test(text)) return 2950;
+            return 1770;
         }
         function fixImgPath(path) {
             if (!path) return '';
@@ -707,8 +706,8 @@
                 const csTitle = (autoTransCache[cacheKey] || rawPlTitle).toLowerCase();
                 return matchesCategory(item, activeCategory) && (!searchQuery || csTitle.includes(searchQuery) || rawPlTitle.toLowerCase().includes(searchQuery));
             });
-            if (sortBy === 'price-asc') filtered.sort((a, b) => getEurPrice(a) - getEurPrice(b));
-            if (sortBy === 'price-desc') filtered.sort((a, b) => getEurPrice(b) - getEurPrice(a));
+            if (sortBy === 'price-asc') filtered.sort((a, b) => getCzkPrice(a) - getCzkPrice(b));
+            if (sortBy === 'price-desc') filtered.sort((a, b) => getCzkPrice(b) - getCzkPrice(a));
             document.getElementById('product-count').textContent = filtered.length;
             container.innerHTML = filtered.map(item => {
                 const mainImg = fixImgPath(item.image || (item.images ? item.images.split(',')[0].trim() : ''));
@@ -721,11 +720,11 @@
                 const cat = (item.category || '').toLowerCase();
                 const isOutlet = cat === 'outlet';
                 const badgeHtml = isOutlet ? `<div class="outlet-badge">Skladem</div>` : '';
-                const eurPrice = getEurPrice(item);
-                const delEur = getCzechDeliveryEur(item);
-                const totalCents = Math.round((eurPrice + delEur) * 100);
+                const czkPrice = getCzkPrice(item);
+                const delCzk = getCzechDeliveryCzk(item);
+                const totalCzk = czkPrice + delCzk;
                 return `
-                    <div class="product-card" data-index="${item._index}" data-sku="#${skuCode}" data-title="${safeAttrTitle}" data-price="${eurPrice}" data-price-cents="${totalCents}" data-delivery="${delEur}" data-category="${cat}" onclick="openProductModal(${item._index})">
+                    <div class="product-card" data-index="${item._index}" data-sku="#${skuCode}" data-title="${safeAttrTitle}" data-price="${czkPrice}" data-price-total="${totalCzk}" data-delivery="${delCzk}" data-category="${cat}" onclick="openProductModal(${item._index})">
                         <div class="card-img-wrap">
                             <img src="${mainImg}" alt="${safeAttrTitle}" loading="lazy">
                             <div class="sku-badge">#${skuCode}</div>
@@ -733,8 +732,8 @@
                         </div>
                         <div class="card-body">
                             <div class="card-title" id="card-title-${skuCode}">${displayTitle}</div>
-                            <div class="card-price">${eurPrice.toFixed(2)} €</div>
-                            <div class="card-del-info">🚚 Doprava CZ: ${delEur.toFixed(2)} €</div>
+                            <div class="card-price">${czkPrice.toLocaleString('cs-CZ')} Kč</div>
+                            <div class="card-del-info">🚚 Doprava CZ: ${delCzk.toLocaleString('cs-CZ')} Kč</div>
                             <button type="button" class="card-order-btn">ZOBRAZIT</button>
                         </div>
                     </div>
@@ -755,13 +754,13 @@
             const cacheKeyTitle = 'title_' + skuCode + '_' + rawPlTitle.length;
             let csTitle = autoTransCache[cacheKeyTitle] || rawPlTitle;
             if (!csTitle.includes('#')) csTitle = `#${skuCode} ${csTitle}`;
-            const eurPrice = getEurPrice(item);
-            const delEur = getCzechDeliveryEur(item);
-            const totalEur = eurPrice + delEur;
+            const czkPrice = getCzkPrice(item);
+            const delCzk = getCzechDeliveryCzk(item);
+            const totalCzk = czkPrice + delCzk;
             document.getElementById('modal-top-sku').textContent = `Detail produktu • KÓD #${skuCode}`;
             document.getElementById('modal-sku-tag').textContent = `KÓD PRODUKTU: #${skuCode}`;
             document.getElementById('modal-title').textContent = csTitle;
-            document.getElementById('modal-price').textContent = `${eurPrice.toFixed(2)} € (+ doprava CZ ${delEur.toFixed(2)} € = celkem ${totalEur.toFixed(2)} €)`;
+            document.getElementById('modal-price').textContent = `${czkPrice.toLocaleString('cs-CZ')} Kč (+ doprava CZ ${delCzk.toLocaleString('cs-CZ')} Kč = celkem ${totalCzk.toLocaleString('cs-CZ')} Kč)`;
             document.getElementById('modal-bank-ref').textContent = `OBJEDNAVKA #${skuCode} - SLM24.PL`;
             updateGalleryView();
             if (!skipPushState) window.history.pushState({ sku: skuCode, idx: index }, '', `?sku=${skuCode}`);
@@ -827,7 +826,7 @@
         }
         document.addEventListener('DOMContentLoaded', loadSiteContent);
     </script>
-    <script src="../cart.js?v=20261207_p24"></script>
+    <script src="cart-cs.js?v=20261220_czk"></script>
     <script>
     (function() {
         function setPos(btn, left, top) {
