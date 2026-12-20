@@ -134,7 +134,7 @@
 
                     <label class="slm-consent-box">
                         <input type="checkbox" id="slm-terms-check">
-                        <span>* Souhlasím s <a href="../regulamin.html" target="_blank">Obchodními podmínkami</a> a <a href="../polityka-prywatnosci.html" target="_blank">Zásadami ochrany osobních údajů</a> a beru na vědomí, že nábytek vyráběný na individuální zakázku nelze vrátit do 14 dnů bez udání důvodu.</span>
+                        <span>* Souhlasím s <a href="regulamin.html" target="_blank">Obchodními podmínkami</a> a <a href="../polityka-prywatnosci.html" target="_blank">Zásadami ochrany osobních údajů</a> a beru na vědomí, že nábytek vyráběný na individuální zakázku nelze vrátit do 14 dnů bez udání důvodu.</span>
                     </label>
 
                     <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
