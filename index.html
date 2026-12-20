@@ -1047,102 +1047,108 @@
         document.addEventListener('DOMContentLoaded', loadSiteContent);
     </script>
     <script src="cart.js?v=20261207_p24"></script>
-  <script>
-(function() {
-    function makeCartDraggable() {
-        const btn = document.querySelector('.slm-floating-cart-btn');
-        if (!btn || btn.dataset.draggableInit) return;
-        btn.dataset.draggableInit = '1';
+    <script>
+    (function() {
+        function setPos(btn, left, top) {
+            btn.style.setProperty('left', left + 'px', 'important');
+            btn.style.setProperty('top', top + 'px', 'important');
+            btn.style.setProperty('right', 'auto', 'important');
+            btn.style.setProperty('bottom', 'auto', 'important');
+            btn.style.setProperty('height', 'auto', 'important');
+            btn.style.setProperty('width', 'auto', 'important');
+        }
 
-        btn.style.touchAction = 'none';
-        btn.style.cursor = 'grab';
-        btn.style.userSelect = 'none';
+        function makeCartDraggable() {
+            const btn = document.querySelector('.slm-floating-cart-btn');
+            if (!btn || btn.dataset.draggableInit) return;
+            btn.dataset.draggableInit = '1';
 
-        // Відновлюємо збережену позицію, якщо клієнт уже рухав кошик
-        try {
-            const saved = JSON.parse(localStorage.getItem('slm_cart_pos') || 'null');
-            if (saved && typeof saved.left === 'number' && typeof saved.top === 'number') {
+            btn.style.setProperty('position', 'fixed', 'important');
+            btn.style.touchAction = 'none';
+            btn.style.cursor = 'grab';
+            btn.style.userSelect = 'none';
+
+            try {
+                const saved = JSON.parse(localStorage.getItem('slm_cart_pos') || 'null');
+                if (saved && typeof saved.left === 'number' && typeof saved.top === 'number') {
+                    const maxL = window.innerWidth - btn.offsetWidth - 6;
+                    const maxT = window.innerHeight - btn.offsetHeight - 6;
+                    setPos(
+                        btn,
+                        Math.max(6, Math.min(saved.left, maxL)),
+                        Math.max(6, Math.min(saved.top, maxT))
+                    );
+                }
+            } catch(e) {}
+
+            let isDragging = false, moved = false;
+            let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+            function onStart(e) {
+                const pt = e.touches ? e.touches[0] : e;
+                const rect = btn.getBoundingClientRect();
+                isDragging = true;
+                moved = false;
+                startX = pt.clientX;
+                startY = pt.clientY;
+                origLeft = rect.left;
+                origTop = rect.top;
+                btn.style.cursor = 'grabbing';
+            }
+
+            function onMove(e) {
+                if (!isDragging) return;
+                const pt = e.touches ? e.touches[0] : e;
+                const dx = pt.clientX - startX;
+                const dy = pt.clientY - startY;
+
+                if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+                if (!moved) return;
+
+                if (e.cancelable) e.preventDefault();
+
                 const maxL = window.innerWidth - btn.offsetWidth - 6;
                 const maxT = window.innerHeight - btn.offsetHeight - 6;
-                btn.style.left = Math.max(6, Math.min(saved.left, maxL)) + 'px';
-                btn.style.top = Math.max(6, Math.min(saved.top, maxT)) + 'px';
-                btn.style.right = 'auto';
-                btn.style.bottom = 'auto';
+                setPos(
+                    btn,
+                    Math.max(6, Math.min(origLeft + dx, maxL)),
+                    Math.max(6, Math.min(origTop + dy, maxT))
+                );
             }
-        } catch(e) {}
 
-        let isDragging = false, moved = false;
-        let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+            function onEnd() {
+                if (!isDragging) return;
+                isDragging = false;
+                btn.style.cursor = 'grab';
+                if (moved) {
+                    const rect = btn.getBoundingClientRect();
+                    try {
+                        localStorage.setItem('slm_cart_pos', JSON.stringify({ left: rect.left, top: rect.top }));
+                    } catch(e) {}
+                }
+            }
 
-        function onStart(e) {
-            const pt = e.touches ? e.touches[0] : e;
-            const rect = btn.getBoundingClientRect();
-            isDragging = true;
-            moved = false;
-            startX = pt.clientX;
-            startY = pt.clientY;
-            origLeft = rect.left;
-            origTop = rect.top;
-            btn.style.cursor = 'grabbing';
+            btn.addEventListener('click', function(e) {
+                if (moved) {
+                    e.stopImmediatePropagation();
+                    e.preventDefault();
+                    moved = false;
+                }
+            }, true);
+
+            btn.addEventListener('mousedown', onStart);
+            window.addEventListener('mousemove', onMove);
+            window.addEventListener('mouseup', onEnd);
+
+            btn.addEventListener('touchstart', onStart, { passive: true });
+            window.addEventListener('touchmove', onMove, { passive: false });
+            window.addEventListener('touchend', onEnd);
         }
 
-        function onMove(e) {
-            if (!isDragging) return;
-            const pt = e.touches ? e.touches[0] : e;
-            const dx = pt.clientX - startX;
-            const dy = pt.clientY - startY;
-
-            if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
-            if (!moved) return;
-
-            if (e.cancelable) e.preventDefault();
-
-            const maxL = window.innerWidth - btn.offsetWidth - 6;
-            const maxT = window.innerHeight - btn.offsetHeight - 6;
-            const newLeft = Math.max(6, Math.min(origLeft + dx, maxL));
-            const newTop = Math.max(6, Math.min(origTop + dy, maxT));
-
-            btn.style.left = newLeft + 'px';
-            btn.style.top = newTop + 'px';
-            btn.style.right = 'auto';
-            btn.style.bottom = 'auto';
-        }
-
-        function onEnd() {
-            if (!isDragging) return;
-            isDragging = false;
-            btn.style.cursor = 'grab';
-            if (moved) {
-                const rect = btn.getBoundingClientRect();
-                try {
-                    localStorage.setItem('slm_cart_pos', JSON.stringify({ left: rect.left, top: rect.top }));
-                } catch(e) {}
-            }
-        }
-
-        // Якщо перетягували — не відкриваємо кошик випадково
-        btn.addEventListener('click', function(e) {
-            if (moved) {
-                e.stopImmediatePropagation();
-                e.preventDefault();
-                moved = false;
-            }
-        }, true);
-
-        btn.addEventListener('mousedown', onStart);
-        window.addEventListener('mousemove', onMove);
-        window.addEventListener('mouseup', onEnd);
-
-        btn.addEventListener('touchstart', onStart, { passive: true });
-        window.addEventListener('touchmove', onMove, { passive: false });
-        window.addEventListener('touchend', onEnd);
-    }
-
-    // Чекаємо, поки cart.js створить кнопку кошика
-    const observer = new MutationObserver(makeCartDraggable);
-    observer.observe(document.body, { childList: true, subtree: true });
-    document.addEventListener('DOMContentLoaded', makeCartDraggable);
-})();
-</script>
+        const observer = new MutationObserver(makeCartDraggable);
+        observer.observe(document.body, { childList: true, subtree: true });
+        document.addEventListener('DOMContentLoaded', makeCartDraggable);
+    })();
+    </script>
 </body>
 </html>
