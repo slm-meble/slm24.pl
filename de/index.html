@@ -22,6 +22,7 @@
     <link rel="canonical" id="canonical-link" href="https://slm24.pl/de/">
     <link rel="alternate" hreflang="pl" href="https://slm24.pl/">
     <link rel="alternate" hreflang="de" href="https://slm24.pl/de/">
+    <link rel="alternate" hreflang="cs" href="https://slm24.pl/cs/">
 
     <!-- Каліграфічний та преміальний шрифти для логотипу Czajkowski S.L.M. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -351,14 +352,14 @@
         .lightbox-modal.open { display: flex; }
         .lightbox-content { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
         .lightbox-content img { max-width: 95vw; max-height: 90vh; object-fit: contain; }
-        .lightbox-close { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; z-index: 2005; display: flex; align-items: center; justify-content: center; }
+        .lightbox-close { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; z-index: 2005; display: flex; align-items: center; justify-content: center; font-size: 24px; }
         .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2005; }
         .lb-prev { left: 16px; } .lb-next { right: 16px; }
     </style>
 </head>
 <body>
 
-    <!-- ШАПКА CZAJKOWSKI S.L.M. + МЕНЮ + PL/DE -->
+    <!-- ШАПКА CZAJKOWSKI S.L.M. + МЕНЮ + PL/DE/CZ -->
     <header>
         <div class="header-inner">
             <div style="display:flex; align-items:center; gap:10px;">
@@ -382,6 +383,7 @@
                 <div class="lang-switch">
                     <a href="/">🇵🇱 PL</a>
                     <a href="/de/" class="active">🇩🇪 DE</a>
+                    <a href="/cs/">🇨🇿 CZ</a>
                 </div>
                 <button class="icon-btn" onclick="toggleSearch()" title="Suchen">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -436,7 +438,7 @@
         <div class="trust-strip-grid">
             <div class="trust-box">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-                <h4>Lieferung nach DE & PL</h4>
+                <h4>Lieferung nach DE, CZ & PL</h4>
                 <p>Sicherer Möbeltransport direkt bis zu Ihnen nach Deutschland</p>
             </div>
             <div class="trust-box">
@@ -525,7 +527,7 @@
                     <li><span class="why-check">✓</span> Direkt vom Hersteller – ohne Zwischenhändler</li>
                     <li><span class="why-check">✓</span> Wellenfederung & hochwertiger Schaum im Standard</li>
                     <li><span class="why-check">✓</span> Individuelle Wahl von Stoff, Farbe und Füßen</li>
-                    <li><span class="why-check">✓</span> Zuverlässige Lieferung nach Deutschland & Polen</li>
+                    <li><span class="why-check">✓</span> Zuverlässige Lieferung nach Deutschland, Tschechien & Polen</li>
                 </ul>
             </div>
         </div>
@@ -586,7 +588,7 @@
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
                     <p>© 2026 SLM24.PL – SLM Meble Lesia Chaikovska | <strong>USt-IdNr. (NIP): PL6192056820</strong> | ul. Leśna 11, 63-604 Baranów</p>
                     <div class="footer-legal-links">
-                        <a onclick="document.getElementById('agb-modal').classList.add('open')">AGB & Widerruf</a>
+                        <a href="regulamin.html">AGB & Widerruf</a>
                         <a onclick="document.getElementById('datenschutz-modal').classList.add('open')">Datenschutz (DSGVO)</a>
                         <a onclick="document.getElementById('company-modal').classList.add('open')">Impressum</a>
                     </div>
@@ -665,28 +667,6 @@
                     <strong>Kontakt:</strong><br>
                     Telefon / WhatsApp: +48 666 688 298<br>
                     E-Mail: slmmeble2022@gmail.com
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- AGB & WIDERRUF MODAL -->
-    <div class="product-modal" id="agb-modal" style="z-index: 2500;">
-        <div class="modal-content" style="max-width: 650px; min-height: auto;">
-            <div class="modal-top-bar">
-                <span>AGB & Widerrufsbelehrung</span>
-                <button class="close-modal-btn" onclick="document.getElementById('agb-modal').classList.remove('open')">×</button>
-            </div>
-            <div class="modal-body" style="grid-template-columns: 1fr; font-size:13px; line-height:1.7;">
-                <div>
-                    <strong>1. Geltungsbereich & Vertragspartner</strong><br>
-                    Verkäufer ist SLM Meble Lesia Chaikovska, ul. Leśna 11, 63-604 Baranów, Polen (USt-IdNr.: PL6192056820).<br><br>
-                    <strong>2. Preise & Versand nach Deutschland</strong><br>
-                    Alle angegebenen Preise sind Endpreise in Euro (€). Die Versandkosten nach Deutschland betragen 60,00 € für Sessel und 120,00 € für Sofas, Ecksofas und Betten.<br><br>
-                    <strong>3. Zahlung</strong><br>
-                    Zahlung wahlweise per Barzahlung bei Lieferung (beim Fahrer) oder per Banküberweisung (Vorkasse).<br><br>
-                    <strong>4. Widerrufsrecht (14 Tage) & Garantie</strong><br>
-                    Verbraucher haben ein 14-tägiges Widerrufsrecht ab Erhalt der Ware. Zudem gewähren wir 24 Monate Herstellergarantie auf alle Polstermöbel.
                 </div>
             </div>
         </div>
@@ -1170,7 +1150,7 @@
         }
 
         function closeLightbox(e) {
-            if(e.target.id === 'lightbox-modal' || e.target.closest('.lightbox-close')) {
+            if (!e || e.target.id === 'lightbox-modal' || e.target.classList.contains('lightbox-content') || e.target.closest('.lightbox-close')) {
                 document.getElementById('lightbox-modal').classList.remove('open');
             }
         }
