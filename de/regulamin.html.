@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allgemeine Geschäftsbedingungen (AGB) – SLM24.pl</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --emerald-dark: #1B3022;
+            --gold: #D4AF37;
+            --gold-light: #E8CC7D;
+            --bg-cream: #F8F7F4;
+            --text-dark: #1A1A1A;
+            --text-muted: #5F5D58;
+            --border-color: #E2DDD3;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+            padding: 24px 14px 40px;
+        }
+        .doc-container {
+            max-width: 920px;
+            margin: 0 auto;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 8px 28px rgba(27, 48, 34, 0.06);
+        }
+        .doc-body { padding: 36px 40px; }
+        @media (max-width: 640px) { .doc-body { padding: 22px 18px; } }
+        .back-btn {
+            display: inline-block;
+            background: var(--emerald-dark);
+            color: var(--gold-light);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 9px 16px;
+            border-radius: 4px;
+            margin-bottom: 22px;
+        }
+        .back-btn:hover { opacity: 0.9; }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--emerald-dark);
+            margin-bottom: 10px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--gold);
+        }
+        .doc-subtitle {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-bottom: 26px;
+        }
+        h2 {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--emerald-dark);
+            text-transform: uppercase;
+            margin: 28px 0 12px;
+            letter-spacing: 0.4px;
+        }
+        p, li { font-size: 13.5px; color: #2b2b2b; margin-bottom: 8px; }
+        ol, ul { padding-left: 22px; margin-bottom: 12px; }
+        ul { list-style-type: disc; }
+        .info-box {
+            background: #F8F7F4;
+            border-left: 3px solid var(--gold);
+            padding: 14px 18px;
+            margin: 14px 0 18px;
+            font-size: 13px;
+            border-radius: 0 4px 4px 0;
+        }
+        .warn-box {
+            background: #FBF9F2;
+            border: 1px solid var(--gold);
+            border-left: 4px solid var(--gold);
+            padding: 14px 18px;
+            margin: 14px 0 18px;
+            font-size: 13px;
+            border-radius: 4px;
+        }
+        .form-box {
+            background: #FAFAFA;
+            border: 1px dashed #BDB8AD;
+            padding: 18px 20px;
+            margin-top: 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+        a { color: var(--emerald-dark); font-weight: 600; }
+        .doc-footer {
+            background: var(--emerald-dark);
+            color: rgba(255,255,255,0.85);
+            padding: 22px 30px;
+            font-size: 12px;
+            border-top: 2px solid var(--gold);
+        }
+        .doc-footer a { color: var(--gold-light); text-decoration: none; margin-right: 16px; }
+        .doc-footer a:hover { text-decoration: underline; }
+        .pay-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255,255,255,0.12);
+        }
+        .pay-pill {
+            background: #fff;
+            color: #111;
+            font-weight: 800;
+            font-size: 11px;
+            padding: 3px 9px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="doc-container">
+        <div class="doc-body">
+            <a href="index.html" class="back-btn">← ZURÜCK ZUR STARTSEITE</a>
+            <h1>Allgemeine Geschäftsbedingungen (AGB) – SLM24.pl</h1>
+            <p class="doc-subtitle">Gültig für alle Bestellungen im Online-Shop https://slm24.pl/de/</p>
+
+            <h2>§1. ANGABEN ZUM VERKÄUFER UND ALLGEMEINE BESTIMMUNGEN</h2>
+            <ol>
+                <li>Der Online-Shop <strong>SLM24.pl</strong>, erreichbar unter <strong>https://slm24.pl/de/</strong>, wird betrieben von:
+                    <div class="info-box">
+                        <strong>SLM Meble Lesia Chaikovska</strong><br>
+                        Adresse: ul. Leśna 11, 63-604 Baranów, Woiwodschaft Großpolen, Polen<br>
+                        USt-IdNr. / NIP: PL6192056820 | REGON: 523263170<br>
+                        E-Mail: <strong>slmmeble2022@gmail.com</strong><br>
+                        Telefon: <strong>+48 666 688 298</strong>
+                    </div>
+                </li>
+                <li>Diese AGB regeln die Nutzung des Online-Shops, die Bestellung von Polstermöbeln, Zahlungs- und Lieferbedingungen, Reklamationen sowie das Widerrufsrecht.</li>
+                <li>Im Sinne dieser AGB bedeuten:
+                    <ul>
+                        <li><strong>Kunde</strong> — eine natürliche Person, juristische Person oder rechtsfähige Organisationseinheit, die eine Bestellung im Online-Shop aufgibt;</li>
+                        <li><strong>Verbraucher</strong> — eine natürliche Person, die ein Rechtsgeschäft zu Zwecken abschließt, die überwiegend weder ihrer gewerblichen noch ihrer selbständigen beruflichen Tätigkeit zugerechnet werden können;</li>
+                        <li><strong>Unternehmer mit Verbraucherrechten</strong> — eine natürliche Person, die einen Vertrag abschließt, der unmittelbar mit ihrer gewerblichen Tätigkeit zusammenhängt, wenn aus dem Vertragsinhalt hervorgeht, dass er für diese Person keinen beruflichen Charakter hat;</li>
+                        <li><strong>Ware</strong> — die im Online-Shop angebotenen Polstermöbel, insbesondere Ohrensessel, Ecksofas, Sofas, Betten, Hocker und Chesterfield-Möbel;</li>
+                        <li><strong>Werktage</strong> — Tage von Montag bis Freitag mit Ausnahme der gesetzlichen Feiertage in Polen.</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h2>§2. PRODUKTE UND MERKMALE DES ANGEBOTS</h2>
+            <ol>
+                <li>Der Shop verkauft fabrikneue Polstermöbel, die direkt in der Polsterwerkstatt des Verkäufers gefertigt werden.</li>
+                <li>Der überwiegende Teil der Möbel im Shop sind <strong>nicht vorgefertigte Waren, die nach individueller Bestellung des Kunden gefertigt werden</strong> – gemäß der im Warenkorb gewählten Spezifikation oder individueller Vereinbarung (insbesondere Wahl von Stoffart und -farbe, Steppung und Knöpfen, Farbe und Modell der Füße, Schaumstoffhärte/-dicke oder individuellen Maßen).</li>
+                <li>Wesentliche Eigenschaften, Maße und Varianten der Ware sind in der jeweiligen Produktbeschreibung angegeben. Dekorationselemente auf den Beispielbildern sind nicht Bestandteil der Bestellung, sofern nicht ausdrücklich anders angegeben.</li>
+                <li>Der auf dem Bildschirm dargestellte Farbton des Stoffes kann je nach Monitoreinstellungen und Lichtverhältnissen leicht von der tatsächlichen Farbe abweichen.</li>
+            </ol>
+
+            <h2>§3. PREISE UND VERSANDKOSTEN</h2>
+            <ol>
+                <li>Alle in der deutschen Version des Shops angegebenen Preise verstehen sich in Euro (EUR / €) und sind Bruttopreise (inklusive der gesetzlichen Steuern).</li>
+                <li>Der Produktpreis beinhaltet keine Lieferkosten und keinen Trageservice in die Wohnung, sofern im Angebot nicht ausdrücklich „Kostenloser Versand“ angegeben ist.</li>
+                <li>Die Gesamtkosten der Bestellung einschließlich Lieferung nach Deutschland und gewählter Zusatzoptionen werden dem Kunden im Warenkorb vor Bestätigung der Bestellung angezeigt.</li>
+            </ol>
+
+            <h2>§4. BESTELLUNG UND VERTRAGSABSCHLUSS</h2>
+            <ol>
+                <li>Bestellungen können über den Warenkorb auf der Website aufgegeben werden, indem die Kontaktdaten, die Lieferadresse sowie die gewünschte Möbelkonfiguration (Stoff, Füße, Steppung/Knöpfe, Liefer- und Trageoption) angegeben werden.</li>
+                <li>Das Absenden der Bestellung durch den Kunden stellt ein Angebot zum Abschluss eines Kaufvertrags dar. Der Vertrag kommt mit der Bestätigung der Auftragsannahme durch den Verkäufer (per E-Mail, Telefon oder WhatsApp) zustande.</li>
+                <li>Die Produktion individuell gefertigter Möbel beginnt nach Bestätigung der Bestelldetails sowie – bei Vorkasse – nach Zahlungseingang.</li>
+            </ol>
+
+            <h2>§5. ZAHLUNGEN</h2>
+            <ol>
+                <li>Der Kunde kann eine der folgenden Zahlungsmethoden wählen:
+                    <ul>
+                        <li><strong>Elektronische Zahlung (Przelewy24 / BLIK / Schnellüberweisung / Kreditkarten)</strong> — Zahlungsdienstleister für Online-Zahlungen ist <strong>PayPro S.A. (Przelewy24)</strong>, ul. Pastelowa 8, 60-198 Poznań, Polen;</li>
+                        <li><strong>Klassische Banküberweisung</strong> auf das Bankkonto des Verkäufers (unter Angabe des Bestellcodes im Verwendungszweck);</li>
+                        <li><strong>Zahlung bei Lieferung (Nachnahme)</strong> — Barzahlung direkt beim Fahrer bei Übergabe der Ware.</li>
+                    </ul>
+                </li>
+                <li>Zu jedem Kauf wird ein Kaufbeleg (Quittung oder Rechnung) ausgestellt.</li>
+                <li>Im Falle einer erforderlichen Rückerstattung für eine per Zahlungskarte oder Online-Überweisung durchgeführte Transaktion erstattet der Verkäufer den Betrag unverzüglich, spätestens jedoch innerhalb von 14 Tagen, auf das mit der jeweiligen Zahlung verbundene Bankkonto (unter Verwendung desselben Zahlungsmittels, das der Kunde eingesetzt hat).</li>
+                <li>Betreiber der Kartenzahlungen ist <strong>PayPro SA Agent Rozliczeniowy</strong>, ul. Pastelowa 8, 60-198 Poznań, eingetragen im Unternehmerregister KRS unter der Nummer 0000347935, NIP 7792369887, REGON 301345068.</li>
+            </ol>
+
+            <h2>§6. AUFTRAGSABWICKLUNG, LIEFERUNG UND WARENANNAHME</h2>
+            <ol>
+                <li>Die Lieferung erfolgt innerhalb Deutschlands, Polens und Tschechiens durch den eigenen Transportdienst des Verkäufers oder eine spezialisierte Spedition.</li>
+                <li>Die reguläre Produktions- und Lieferzeit beträgt <strong>5 bis 21 Werktage</strong>, sofern in der Produktbeschreibung oder individuell kein anderer Termin vereinbart wurde. Der genaue Liefertag und das Zeitfenster werden vorab mit dem Kunden abgestimmt.</li>
+                <li>Die Standardlieferung erfolgt bis zur angegebenen Adresse (erste verschließbare Tür / Bordsteinkante) ohne Trageservice, sofern der Kunde im Warenkorb keinen Trageservice hinzugebucht hat.</li>
+                <li><strong>Abnahme und Prüfung der Ware:</strong> Bei Übergabe der Sendung ist der Kunde verpflichtet, die gelieferten Möbel in Anwesenheit des Fahrers sorgfältig und ohne Eile zu prüfen, bevor der Lieferschein unterschrieben wird. Bei Feststellung von Transportschäden oder Abweichungen hat der Kunde das Recht, die Annahme zu verweigern, gemeinsam mit dem Fahrer ein <strong>Schadensprotokoll</strong> anzufertigen und den Verkäufer unverzüglich zu informieren (E-Mail: <strong>slmmeble2022@gmail.com</strong>, Tel. +48 666 688 298).</li>
+                <li><strong>Wichtiger Hinweis zum Auspacken:</strong> Bitte packen Sie die Möbel vorsichtig und ohne scharfe Gegenstände (z. B. Messer, Scheren) aus, da diese den Bezug beschädigen können. Mechanische Schäden, die durch den Kunden beim Auspacken oder Gebrauch verursacht wurden, unterliegen weder der Reklamation noch der Garantie.</li>
+            </ol>
+
+            <h2>§7. REKLAMATIONEN — VERTRAGSWIDRIGKEIT DER WARE</h2>
+            <ol>
+                <li>Der Verkäufer haftet gegenüber Verbrauchern und Unternehmern mit Verbraucherrechten für die Vertragsmäßigkeit der Ware gemäß den geltenden gesetzlichen Verbraucherschutzvorschriften.</li>
+                <li>Reklamationen können eingereicht werden:
+                    <ul>
+                        <li>elektronisch per E-Mail an: <strong>slmmeble2022@gmail.com</strong> (wir empfehlen, Fotos des Mangels sowie die Bestellnummer beizufügen);</li>
+                        <li>schriftlich an die Adresse: <strong>SLM Meble Lesia Chaikovska, ul. Leśna 11, 63-604 Baranów, Polen</strong>.</li>
+                    </ul>
+                </li>
+                <li>Der Verkäufer prüft die Reklamation und antwortet innerhalb von <strong>14 Kalendertagen</strong> ab dem Tag ihres Eingangs.</li>
+                <li>Bei einer anerkannten Reklamation sorgt der Verkäufer auf eigene Kosten für die Reparatur oder den Austausch der Ware.</li>
+            </ol>
+
+            <h2>§8. GARANTIE</h2>
+            <ol>
+                <li>Auf die von SLM Meble hergestellten Polstermöbel wird eine <strong>24-monatige Herstellergarantie</strong> gewährt, die Konstruktionsfehler und verdeckte Materialmängel abdeckt.</li>
+                <li>Die Garantie schließt die gesetzlichen Gewährleistungsrechte des Verbrauchers nicht aus, schränkt sie nicht ein und setzt sie nicht aus.</li>
+            </ol>
+
+            <h2>§9. WIDERRUFSRECHT (AUSSCHLUSS BEI ANFERTIGUNG NACH KUNDENSPEZIFIKATION)</h2>
+            <div class="warn-box">
+                <strong>WICHTIGER HINWEIS (Ausschluss des Widerrufsrechts bei Maß-/Sonderanfertigung):</strong><br>
+                Gemäß den geltenden EU-Verbraucherschutzvorschriften (Richtlinie 2011/83/EU, § 312g Abs. 2 Nr. 1 BGB sowie Art. 38 Abs. 1 Nr. 3 des polnischen Verbraucherrechtegesetzes) <strong>besteht kein 14-tägiges Widerrufsrecht bei Fernabsatzverträgen zur Lieferung von Waren, die nicht vorgefertigt sind und für deren Herstellung eine individuelle Auswahl oder Bestimmung durch den Verbraucher maßgeblich ist oder die eindeutig auf die persönlichen Bedürfnisse des Verbrauchers zugeschnitten sind.</strong>
+            </div>
+            <ul>
+                <li><strong>Rücksendeadresse:</strong><br>
+                    SLM Meble Lesia Chaikovska<br>
+                    ul. Leśna 11, 63-604 Baranów, Polen<br>
+                    (Kontakttelefon für den Transportdienst: +48 666 688 298)
+                </li>
+            </ul>
+            <ol>
+                <li>Der Ausschluss des 14-tägigen Widerrufsrechts ohne Angabe von Gründen gilt insbesondere für alle Möbel, die vom Verkäufer auf individuelle Bestellung des Kunden gefertigt werden, bei denen der Kunde die Konfiguration wählt (Stoff, Farbe, Steppung/Knöpfe, Fußmodell, Schaumstoffdicke oder Maße).</li>
+                <li>Beim Kauf ausschließlich fertiger Standardware ab Lager (nicht nach individueller Kundenspezifikation gefertigt) hat der Verbraucher das Recht, binnen 14 Tagen ab dem Tag der Warenübernahme ohne Angabe von Gründen vom Vertrag zurückzutreten, indem er eine Erklärung per E-Mail an <strong>slmmeble2022@gmail.com</strong> oder per Post an ul. Leśna 11, 63-604 Baranów, Polen sendet.</li>
+                <li>Im Falle eines wirksamen Widerrufs bei Standardware (gemäß Abs. 2) trägt der Kunde die unmittelbaren Kosten der Rücksendung der Speditionsware. Die Rückzahlung erfolgt innerhalb von 14 Tagen nach Eingang der Widerrufserklärung (der Verkäufer kann die Rückzahlung verweigern, bis er die Ware zurückerhalten hat).</li>
+            </ol>
+
+            <h2>§10. ELEKTRONISCH ERBRACHTE DIENSTLEISTUNGEN</h2>
+            <ol>
+                <li>Der Verkäufer erbringt unentgeltliche elektronische Dienstleistungen in Form der Bereitstellung des Produktkatalogs, des Anfrageformulars und des Warenkorbs.</li>
+                <li>Zur Nutzung des Shops sind ein internetfähiges Gerät und ein aktueller Webbrowser erforderlich.</li>
+            </ol>
+
+            <h2>§11. PERSONENBEZOGENE DATEN UND COOKIES</h2>
+            <ol>
+                <li>Verantwortlicher für die Verarbeitung personenbezogener Daten der Kunden ist <strong>SLM Meble Lesia Chaikovska</strong>, E-Mail: slmmeble2022@gmail.com.</li>
+                <li>Einzelheiten zur Verarbeitung personenbezogener Daten gemäß DSGVO (RODO) und zur Verwendung von Cookies sind in der <a href="../polityka-prywatnosci.html">Datenschutzerklärung</a> geregelt.</li>
+            </ol>
+
+            <h2>§12. AUSSERGERICHTLICHE STREITBEILEGUNG UND SCHLUSSBESTIMMUNGEN</h2>
+            <ol>
+                <li>Verbraucher haben die Möglichkeit, außergerichtliche Verfahren zur Beilegung von Streitigkeiten (z. B. über Verbraucherschlichtungsstellen oder die europäische OS-Plattform) zu nutzen.</li>
+                <li>In Angelegenheiten, die in diesen AGB nicht geregelt sind, gilt polnisches Recht unter Berücksichtigung der zwingenden Verbraucherschutzvorschriften des Wohnsitzstaates des Verbrauchers.</li>
+            </ol>
+
+            <h2>ANLAGE NR. 1. MUSTER-WIDERRUFSFORMULAR</h2>
+            <p style="font-size:12px; color:#666;">(Bitte füllen Sie dieses Formular nur aus und senden Sie es zurück, wenn Sie einen Vertrag über Standardware widerrufen möchten, die nicht unter den Ausschluss für individuelle Anfertigungen fällt.)</p>
+            <div class="form-box">
+                <strong>An:</strong><br>
+                SLM Meble Lesia Chaikovska (SLM24.pl)<br>
+                ul. Leśna 11, 63-604 Baranów, Polen<br>
+                E-Mail: slmmeble2022@gmail.com<br><br>
+                – Hiermit widerrufe(n) ich/wir(*) den von mir/uns(*) abgeschlossenen Vertrag über den Kauf der folgenden Waren(*): ......................................................................<br>
+                – Bestellt am(*)/erhalten am(*): ..................................................<br>
+                – Name des/der Verbraucher(s): ..................................................<br>
+                – Anschrift des/der Verbraucher(s): ......................................................................<br>
+                – Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier): ..................................................<br>
+                – Datum: ..................................................<br>
+                <em>(*) Unzutreffendes streichen.</em>
+            </div>
+        </div>
+
+        <div class="doc-footer">
+            <div>© 2026 SLM24.PL – SLM Meble Lesia Chaikovska | <strong>USt-IdNr. / NIP: PL6192056820</strong> | ul. Leśna 11, 63-604 Baranów</div>
+            <div style="margin-top:8px;">
+                <a href="index.html">Startseite</a>
+                <a href="../polityka-prywatnosci.html">Datenschutzerklärung</a>
+            </div>
+            <div class="pay-bar">
+                <span style="font-size:10px; opacity:0.7; text-transform:uppercase; margin-right:6px;">Sichere Zahlungen:</span>
+                <span class="pay-pill" style="color:#d13239;">Przelewy<span style="color:#111;">24</span></span>
+                <span class="pay-pill" style="background:#111; color:#fff; border:1px solid rgba(255,255,255,0.25);">BLIK</span>
+                <span class="pay-pill" style="color:#1A1F71; font-style:italic;">VISA</span>
+                <span class="pay-pill">Mastercard</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
