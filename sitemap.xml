@@ -40,24 +40,55 @@
   <!-- Регуляміни та Політика приватності -->
   <url>
     <loc>https://slm24.pl/regulamin.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://slm24.pl/regulamin.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://slm24.pl/de/regulamin.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://slm24.pl/cs/regulamin.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://slm24.pl/de/regulamin.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://slm24.pl/regulamin.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://slm24.pl/de/regulamin.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://slm24.pl/cs/regulamin.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://slm24.pl/cs/regulamin.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://slm24.pl/regulamin.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://slm24.pl/de/regulamin.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://slm24.pl/cs/regulamin.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://slm24.pl/polityka-prywatnosci.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://slm24.pl/polityka-prywatnosci.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://slm24.pl/de/polityka-prywatnosci.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://slm24.pl/cs/polityka-prywatnosci.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://slm24.pl/polityka-prywatnosci.html</loc>
+    <loc>https://slm24.pl/de/polityka-prywatnosci.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://slm24.pl/polityka-prywatnosci.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://slm24.pl/de/polityka-prywatnosci.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://slm24.pl/cs/polityka-prywatnosci.html"/>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://slm24.pl/cs/polityka-prywatnosci.html</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://slm24.pl/polityka-prywatnosci.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://slm24.pl/de/polityka-prywatnosci.html"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://slm24.pl/cs/polityka-prywatnosci.html"/>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
