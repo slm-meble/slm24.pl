@@ -1,7 +1,8 @@
-// Повнофункціональний кошик для SLM24.pl (PL) — інтегрований з Przelewy24 (Netlify Functions)
+// Повнофункціональний кошик для SLM24.pl (PL) — Przelewy24 + автонадсилання деталей на e-mail
 
 (function() {
     const P24_ENDPOINT = "https://clinquant-kulfi-c1fe39.netlify.app/.netlify/functions/p24-create";
+    const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/slmmeble2022@gmail.com";
 
     function initSLMCart() {
         let cart = [];
@@ -587,6 +588,25 @@
                     const data = await response.json();
 
                     if (response.ok && data.url) {
+                        // Фонове надсилання повних деталей замовлення на пошту магазину
+                        try {
+                            await fetch(FORMSUBMIT_ENDPOINT, {
+                                method: "POST",
+                                headers: {
+                                    "Content-Type": "application/json",
+                                    "Accept": "application/json"
+                                },
+                                body: JSON.stringify({
+                                    _subject: `Nowe zamówienie (${res.sessionId}) - ${res.total} zł - Przelewy24`,
+                                    _replyto: res.email,
+                                    _captcha: "false",
+                                    Zamowienie: res.msg
+                                })
+                            });
+                        } catch (mailErr) {
+                            console.warn("Błąd wysyłki e-maila:", mailErr);
+                        }
+
                         clearCartAfterOrder();
                         window.location.href = data.url;
                     } else {
