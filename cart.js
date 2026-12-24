@@ -1,8 +1,9 @@
-// Повнофункціональний кошик для SLM24.pl (PL) — Przelewy24 + автонадсилання деталей на e-mail
+// Повнофункціональний кошик для SLM24.pl (PL) — Przelewy24 + Web3Forms
 
 (function() {
     const P24_ENDPOINT = "https://clinquant-kulfi-c1fe39.netlify.app/.netlify/functions/p24-create";
-    const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/slmmeble2022@gmail.com";
+    const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+    const WEB3FORMS_KEY = "0098b503-5538-4638-89ab-2a56dc296669";
 
     function initSLMCart() {
         let cart = [];
@@ -518,6 +519,10 @@
                 alert("Proszę wypełnić wszystkie wymagane pola (Imię, Telefon, E-mail oraz pełny Adres)!");
                 return null;
             }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert("Proszę podać poprawny adres e-mail (np. jan@gmail.com)!");
+                return null;
+            }
             if (!termsOk) {
                 alert("Proszę zaakceptować Regulamin sklepu oraz Politykę prywatności przed złożeniem zamówienia.");
                 return null;
@@ -548,7 +553,7 @@
                             `SPOSÓB PŁATNOŚCI: ${paymentLabel}\n========================\n` +
                             `DANE KLIENTA:\nImię i nazwisko: ${name}\nTelefon: ${phone}\nE-mail: ${email}\nAdres dostawy: ${fullAddress}\nUwagi: ${notes || "Brak"}`;
 
-            const shortDesc = `Zamówienie ${sessionId} (${name}, tel. ${phone})`;
+            const shortDesc = `Zamowienie ${sessionId} (${name}, tel. ${phone})`;
 
             return {
                 msg: fullMsg,
@@ -588,21 +593,24 @@
                     const data = await response.json();
 
                     if (response.ok && data.url) {
-                        // Фонове надсилання повних деталей замовлення на пошту магазину
+                        // Швидке надсилання деталей замовлення на пошту (Web3Forms)
                         try {
-                            await fetch(FORMSUBMIT_ENDPOINT, {
+                            const mailReq = fetch(WEB3FORMS_ENDPOINT, {
                                 method: "POST",
+                                keepalive: true,
                                 headers: {
                                     "Content-Type": "application/json",
                                     "Accept": "application/json"
                                 },
                                 body: JSON.stringify({
-                                    _subject: `Nowe zamówienie (${res.sessionId}) - ${res.total} zł - Przelewy24`,
-                                    _replyto: res.email,
-                                    _captcha: "false",
-                                    Zamowienie: res.msg
+                                    access_key: WEB3FORMS_KEY,
+                                    subject: `Nowe zamowienie (${res.sessionId}) - ${res.total} zl - Przelewy24`,
+                                    from_name: "SLM24.pl",
+                                    replyto: res.email,
+                                    message: res.msg
                                 })
                             });
+                            await Promise.race([mailReq, new Promise(r => setTimeout(r, 1500))]);
                         } catch (mailErr) {
                             console.warn("Błąd wysyłki e-maila:", mailErr);
                         }
