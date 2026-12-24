@@ -1,8 +1,9 @@
-// Vollständiger Warenkorb für SLM24.pl (DE / EUR) — Przelewy24 + automatischer E-Mail-Versand
+// Vollständiger Warenkorb für SLM24.pl (DE / EUR) — Przelewy24 + Web3Forms
 
 (function() {
     const P24_ENDPOINT = "https://clinquant-kulfi-c1fe39.netlify.app/.netlify/functions/p24-create";
-    const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/slmmeble2022@gmail.com";
+    const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+    const WEB3FORMS_KEY = "0098b503-5538-4638-89ab-2a56dc296669";
 
     function initSLMCartDE() {
         let cart = [];
@@ -459,6 +460,10 @@
                 alert("Bitte füllen Sie alle Pflichtfelder aus (Name, Telefon, E-Mail und vollständige Lieferadresse)!");
                 return null;
             }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert("Bitte geben Sie eine gültige E-Mail-Adresse ein (z. B. name@gmail.com)!");
+                return null;
+            }
             if (!termsOk) {
                 alert("Bitte akzeptieren Sie die AGB und Datenschutzerklärung vor dem Absenden der Bestellung.");
                 return null;
@@ -526,21 +531,24 @@
                     const data = await response.json();
 
                     if (response.ok && data.url) {
-                        // Фонове надсилання повних деталей замовлення на пошту магазину
+                        // Schneller E-Mail-Versand der Bestelldetails über Web3Forms
                         try {
-                            await fetch(FORMSUBMIT_ENDPOINT, {
+                            const mailReq = fetch(WEB3FORMS_ENDPOINT, {
                                 method: "POST",
+                                keepalive: true,
                                 headers: {
                                     "Content-Type": "application/json",
                                     "Accept": "application/json"
                                 },
                                 body: JSON.stringify({
-                                    _subject: `Neue Bestellung DE (${res.sessionId}) - ${res.total} EUR - Przelewy24`,
-                                    _replyto: res.email,
-                                    _captcha: "false",
-                                    Bestellung: res.msg
+                                    access_key: WEB3FORMS_KEY,
+                                    subject: `Neue Bestellung DE (${res.sessionId}) - ${res.total} EUR - Przelewy24`,
+                                    from_name: "SLM24.pl (DE)",
+                                    replyto: res.email,
+                                    message: res.msg
                                 })
                             });
+                            await Promise.race([mailReq, new Promise(r => setTimeout(r, 1500))]);
                         } catch (mailErr) {
                             console.warn("E-Mail-Versandfehler:", mailErr);
                         }
