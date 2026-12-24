@@ -1,6 +1,9 @@
-// Повнофункціональний кошик для SLM24.pl (CZ) — аналог польського cart.js у кронах (Kč)
+// Повнофункціональний кошик для SLM24.pl (CZ) — Przelewy24 + автонадсилання деталей на e-mail
 
 (function() {
+    const P24_ENDPOINT = "https://clinquant-kulfi-c1fe39.netlify.app/.netlify/functions/p24-create";
+    const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/slmmeble2022@gmail.com";
+
     const CZK_RATE = 5.9;
     const DELIVERY_SMALL_CZK = 1770; // 300 zł
     const DELIVERY_LARGE_CZK = 2950; // 500 zł
@@ -25,6 +28,15 @@
             cart = JSON.parse(localStorage.getItem(CART_KEY)) || [];
         } catch (e) {
             cart = [];
+        }
+
+        // Повідомлення після успішного повернення з Przelewy24
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get("payment") === "success") {
+            alert("✅ Děkujeme za objednávku na SLM24.pl! Platba byla předána ke zpracování. Brzy se Vám ozveme.");
+            urlParams.delete("payment");
+            const cleanUrl = window.location.pathname + (urlParams.toString() ? "?" + urlParams.toString() : "");
+            window.history.replaceState({}, document.title, cleanUrl);
         }
 
         const style = document.createElement("style");
@@ -119,8 +131,8 @@
                         <label class="slm-payment-option">
                             <input type="radio" name="slm-payment-method" value="p24" checked>
                             <div>
-                                <span class="slm-payment-title">💳 Platba předem (Bankovní převod / Online platba)</span>
-                                <span class="slm-payment-sub">Rychlá platba nebo převod s kódem objednávky</span>
+                                <span class="slm-payment-title">💳 Zaplatit nyní (Przelewy24 / Karta / Online platba)</span>
+                                <span class="slm-payment-sub">Bezpečná a okamžitá online platba</span>
                             </div>
                         </label>
                         <label class="slm-payment-option">
@@ -171,6 +183,13 @@
             document.getElementById("slm-ask-email").value = "";
             document.getElementById("slm-ask-phone").value = "";
             document.getElementById("slm-ask-question").value = "";
+        }
+
+        function clearCartAfterOrder() {
+            cart = [];
+            localStorage.removeItem(CART_KEY);
+            saveAndRenderCart();
+            document.getElementById("slm-cart-modal").style.display = "none";
         }
 
         function extractPriceNumber(str) {
@@ -512,7 +531,7 @@
             const payRadio = document.querySelector('input[name="slm-payment-method"]:checked');
             const payCode = payRadio ? payRadio.value : "p24";
             const paymentLabel = payCode === "p24"
-                ? "Platba předem (Bankovní převod / Online platba)"
+                ? "Zaplatit nyní (Przelewy24 / Karta / Online platba)"
                 : "Platba při převzetí (Dobírka u řidiče)";
 
             if (!name || !phone || !email || !street || !house || !zip || !city) {
@@ -525,6 +544,7 @@
             }
 
             const fullAddress = `${street} ${house}, ${zip} ${city}, ČR`;
+            const sessionId = `SLM-CZ-${Date.now()}`;
             let total = 0;
             let itemsText = cart.map((item, idx) => {
                 total += item.totalPrice;
@@ -542,31 +562,98 @@
                        `   - 💪 Výnos: ${item.carryDesc}`;
             }).join("\n\n");
 
-            const fullMsg = `NOVÁ OBJEDNÁVKA (CZ) - SLM24.PL\n========================\n` +
+            const fullMsg = `NOVÁ OBJEDNÁVKA (${sessionId}) [CZ] - SLM24.PL\n========================\n` +
                             `OBJEDNANÉ PRODUKTY:\n${itemsText}\n\n` +
                             `CELKEM K ÚHRADĚ: ${fmtCzk(total)} Kč\n` +
                             `ZPŮSOB PLATBY: ${paymentLabel}\n========================\n` +
                             `ÚDAJE ZÁKAZNÍKA:\nJméno a příjmení: ${name}\nTelefon: ${phone}\nE-mail: ${email}\nAdresa doručení: ${fullAddress}\nPoznámky: ${notes || "Žádné"}`;
 
-            cart = [];
-            localStorage.removeItem(CART_KEY);
-            saveAndRenderCart();
-            document.getElementById("slm-cart-modal").style.display = "none";
-            return { msg: fullMsg, payCode: payCode, total: fmtCzk(total) };
+            const shortDesc = `Objednávka ${sessionId} (${name}, tel. ${phone})`;
+
+            return {
+                msg: fullMsg,
+                payCode: payCode,
+                total: fmtCzk(total),
+                totalNum: Math.round(total),
+                email: email,
+                sessionId: sessionId,
+                shortDesc: shortDesc
+            };
         }
 
-        document.getElementById("slm-order-buy").addEventListener("click", () => {
+        document.getElementById("slm-order-buy").addEventListener("click", async () => {
             const res = buildOrderMessage();
             if (!res) return;
-            const subject = res.payCode === "p24"
-                ? `Nová objednávka CZ (Platba předem) - ${res.total} Kč - SLM24.pl`
-                : `Nová objednávka CZ (Dobírka) - ${res.total} Kč - SLM24.pl`;
-            window.location.href = `mailto:slmmeble2022@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(res.msg)}`;
+
+            if (res.payCode === "p24") {
+                const buyBtn = document.getElementById("slm-order-buy");
+                const originalText = buyBtn.innerText;
+                buyBtn.disabled = true;
+                buyBtn.innerText = "⏳ Přesměrování na Przelewy24...";
+
+                try {
+                    const response = await fetch(P24_ENDPOINT, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            amount: res.totalNum,
+                            email: res.email,
+                            description: res.shortDesc,
+                            language: "cs",
+                            currency: "CZK",
+                            sessionId: res.sessionId
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok && data.url) {
+                        // Фонове надсилання повних деталей замовлення на пошту магазину
+                        try {
+                            await fetch(FORMSUBMIT_ENDPOINT, {
+                                method: "POST",
+                                headers: {
+                                    "Content-Type": "application/json",
+                                    "Accept": "application/json"
+                                },
+                                body: JSON.stringify({
+                                    _subject: `Nová objednávka CZ (${res.sessionId}) - ${res.total} Kč - Przelewy24`,
+                                    _replyto: res.email,
+                                    _captcha: "false",
+                                    Objednavka: res.msg
+                                })
+                            });
+                        } catch (mailErr) {
+                            console.warn("Chyba odeslání e-mailu:", mailErr);
+                        }
+
+                        clearCartAfterOrder();
+                        window.location.href = data.url;
+                    } else {
+                        alert("Nepodařilo se spustit online platbu Przelewy24. Zkuste to prosím znovu nebo zvolte WhatsApp / dobírku.");
+                        console.error("P24 error:", data);
+                        buyBtn.disabled = false;
+                        buyBtn.innerText = originalText;
+                    }
+                } catch (err) {
+                    alert("Chyba připojení k platební bráně. Zkuste to prosím za chvíli.");
+                    console.error("P24 fetch error:", err);
+                    buyBtn.disabled = false;
+                    buyBtn.innerText = originalText;
+                }
+            } else {
+                clearCartAfterOrder();
+                const subject = `Nová objednávka CZ (Dobírka) - ${res.total} Kč - SLM24.pl`;
+                window.location.href = `mailto:slmmeble2022@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(res.msg)}`;
+            }
         });
 
         document.getElementById("slm-order-whatsapp").addEventListener("click", () => {
             const res = buildOrderMessage();
-            if (res) window.open(`https://wa.me/48666688298?text=${encodeURIComponent(res.msg)}`, "_blank");
+            if (res) {
+                clearCartAfterOrder();
+                window.open(`https://wa.me/48666688298?text=${encodeURIComponent(res.msg)}`, "_blank");
+            }
         });
 
         document.getElementById("slm-send-ask-wa").addEventListener("click", () => {
