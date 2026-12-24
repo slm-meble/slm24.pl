@@ -1,8 +1,9 @@
-// Повнофункціональний кошик для SLM24.pl (CZ) — Przelewy24 + автонадсилання деталей на e-mail
+// Повнофункціональний кошик для SLM24.pl (CZ) — Przelewy24 + Web3Forms
 
 (function() {
     const P24_ENDPOINT = "https://clinquant-kulfi-c1fe39.netlify.app/.netlify/functions/p24-create";
-    const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/slmmeble2022@gmail.com";
+    const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+    const WEB3FORMS_KEY = "0098b503-5538-4638-89ab-2a56dc296669";
 
     const CZK_RATE = 5.9;
     const DELIVERY_SMALL_CZK = 1770; // 300 zł
@@ -538,6 +539,10 @@
                 alert("Vyplňte prosím všechna povinná pole (Jméno, Telefon, E-mail a úplnou Adresu)!");
                 return null;
             }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert("Zadejte prosím platný e-mail (např. jan@gmail.com)!");
+                return null;
+            }
             if (!termsOk) {
                 alert("Před odesláním objednávky prosím potvrďte souhlas s Obchodními podmínkami.");
                 return null;
@@ -568,7 +573,7 @@
                             `ZPŮSOB PLATBY: ${paymentLabel}\n========================\n` +
                             `ÚDAJE ZÁKAZNÍKA:\nJméno a příjmení: ${name}\nTelefon: ${phone}\nE-mail: ${email}\nAdresa doručení: ${fullAddress}\nPoznámky: ${notes || "Žádné"}`;
 
-            const shortDesc = `Objednávka ${sessionId} (${name}, tel. ${phone})`;
+            const shortDesc = `Objednavka ${sessionId} (${name}, tel. ${phone})`;
 
             return {
                 msg: fullMsg,
@@ -608,21 +613,24 @@
                     const data = await response.json();
 
                     if (response.ok && data.url) {
-                        // Фонове надсилання повних деталей замовлення на пошту магазину
+                        // Швидке надсилання деталей замовлення на пошту (Web3Forms)
                         try {
-                            await fetch(FORMSUBMIT_ENDPOINT, {
+                            const mailReq = fetch(WEB3FORMS_ENDPOINT, {
                                 method: "POST",
+                                keepalive: true,
                                 headers: {
                                     "Content-Type": "application/json",
                                     "Accept": "application/json"
                                 },
                                 body: JSON.stringify({
-                                    _subject: `Nová objednávka CZ (${res.sessionId}) - ${res.total} Kč - Przelewy24`,
-                                    _replyto: res.email,
-                                    _captcha: "false",
-                                    Objednavka: res.msg
+                                    access_key: WEB3FORMS_KEY,
+                                    subject: `Nova objednavka CZ (${res.sessionId}) - ${res.total} Kc - Przelewy24`,
+                                    from_name: "SLM24.pl (CZ)",
+                                    replyto: res.email,
+                                    message: res.msg
                                 })
                             });
+                            await Promise.race([mailReq, new Promise(r => setTimeout(r, 1500))]);
                         } catch (mailErr) {
                             console.warn("Chyba odeslání e-mailu:", mailErr);
                         }
