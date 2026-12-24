@@ -1,12 +1,24 @@
-// Vollständiger Warenkorb für SLM24.pl (DE / EUR)
+// Vollständiger Warenkorb für SLM24.pl (DE / EUR) — Przelewy24 + automatischer E-Mail-Versand
 
 (function() {
+    const P24_ENDPOINT = "https://clinquant-kulfi-c1fe39.netlify.app/.netlify/functions/p24-create";
+    const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/slmmeble2022@gmail.com";
+
     function initSLMCartDE() {
         let cart = [];
         try {
             cart = JSON.parse(localStorage.getItem("slm_cart_de")) || [];
         } catch (e) {
             cart = [];
+        }
+
+        // Hinweis nach erfolgreicher Rückkehr von Przelewy24
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get("payment") === "success") {
+            alert("✅ Vielen Dank für Ihre Bestellung bei SLM24.pl! Die Zahlung wurde zur Bearbeitung übermittelt. Wir melden uns in Kürze bei Ihnen.");
+            urlParams.delete("payment");
+            const cleanUrl = window.location.pathname + (urlParams.toString() ? "?" + urlParams.toString() : "");
+            window.history.replaceState({}, document.title, cleanUrl);
         }
 
         const style = document.createElement("style");
@@ -100,8 +112,8 @@
                         <label class="slm-payment-option">
                             <input type="radio" name="slm-payment-method-de" value="p24" checked>
                             <div>
-                                <span class="slm-payment-title">💳 Jetzt bezahlen (Przelewy24 / Banküberweisung)</span>
-                                <span class="slm-payment-sub">Online-Zahlung oder Überweisung mit Bestellcode</span>
+                                <span class="slm-payment-title">💳 Jetzt bezahlen (Przelewy24 / Karte / Online-Zahlung)</span>
+                                <span class="slm-payment-sub">Sichere und sofortige Online-Zahlung</span>
                             </div>
                         </label>
                         <label class="slm-payment-option">
@@ -115,7 +127,7 @@
 
                     <label class="slm-consent-box">
                         <input type="checkbox" id="slm-terms-check-de">
-                        <span>* Ich akzeptiere die <a href="regulamin.html" target="_blank">AGB</a> & Datenschutzerklärung (DSGVO) und nehme zur Kenntnis, dass individuell nach Kundenwunsch gefertigte Polstermöbel vom Widerrufsrecht ausgeschlossen sind.</span>
+                        <span>* Ich akzeptiere die <a href="regulamin.html" target="_blank">AGB</a> & <a href="polityka-prywatnosci.html" target="_blank">Datenschutzerklärung (DSGVO)</a> und nehme zur Kenntnis, dass individuell nach Kundenwunsch gefertigte Polstermöbel vom Widerrufsrecht ausgeschlossen sind.</span>
                     </label>
 
                     <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
@@ -152,6 +164,13 @@
             document.getElementById("slm-ask-email").value = "";
             document.getElementById("slm-ask-phone").value = "";
             document.getElementById("slm-ask-question").value = "";
+        }
+
+        function clearCartAfterOrder() {
+            cart = [];
+            localStorage.removeItem("slm_cart_de");
+            saveAndRenderCart();
+            document.getElementById("slm-cart-modal").style.display = "none";
         }
 
         function extractPriceNumber(str) {
@@ -433,7 +452,7 @@
             const payRadio = document.querySelector('input[name="slm-payment-method-de"]:checked');
             const payCode = payRadio ? payRadio.value : "p24";
             const paymentLabel = payCode === "p24"
-                ? "Jetzt bezahlen (Przelewy24 / Banküberweisung)"
+                ? "Jetzt bezahlen (Przelewy24 / Karte / Online-Zahlung)"
                 : "Barzahlung bei Lieferung (beim Fahrer)";
 
             if (!name || !phone || !email || !street || !house || !zip || !city) {
@@ -446,6 +465,7 @@
             }
 
             const fullAddress = `${street} ${house}, ${zip} ${city}, Deutschland`;
+            const sessionId = `SLM-DE-${Date.now()}`;
             let total = 0;
             let itemsText = cart.map((item, idx) => {
                 total += item.totalPrice;
@@ -460,31 +480,98 @@
                        `   - 🚚 Lieferung: ${deliveryText}`;
             }).join("\n\n");
 
-            const fullMsg = `NEUE BESTELLUNG (DE) - SLM24.PL\n========================\n` +
+            const fullMsg = `NEUE BESTELLUNG (${sessionId}) [DE] - SLM24.PL\n========================\n` +
                             `BESTELLTE PRODUKTE:\n${itemsText}\n\n` +
                             `GESAMTBETRAG: ${total.toFixed(2)} €\n` +
                             `ZAHLUNGSART: ${paymentLabel}\n========================\n` +
                             `KUNDENDATEN:\nName: ${name}\nTelefon: ${phone}\nE-Mail: ${email}\nLieferadresse: ${fullAddress}\nHinweise: ${notes || "Keine"}`;
 
-            cart = [];
-            localStorage.removeItem("slm_cart_de");
-            saveAndRenderCart();
-            document.getElementById("slm-cart-modal").style.display = "none";
-            return { msg: fullMsg, payCode: payCode, total: total.toFixed(2) };
+            const shortDesc = `Bestellung ${sessionId} (${name}, Tel. ${phone})`;
+
+            return {
+                msg: fullMsg,
+                payCode: payCode,
+                total: total.toFixed(2),
+                totalNum: total,
+                email: email,
+                sessionId: sessionId,
+                shortDesc: shortDesc
+            };
         }
 
-        document.getElementById("slm-order-buy").addEventListener("click", () => {
+        document.getElementById("slm-order-buy").addEventListener("click", async () => {
             const res = buildOrderMessage();
             if (!res) return;
-            const subject = res.payCode === "p24"
-                ? `Neue Bestellung (Przelewy24 / Überweisung) - ${res.total} EUR - SLM24.pl`
-                : `Neue Bestellung (Barzahlung bei Lieferung) - ${res.total} EUR - SLM24.pl`;
-            window.location.href = `mailto:slmmeble2022@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(res.msg)}`;
+
+            if (res.payCode === "p24") {
+                const buyBtn = document.getElementById("slm-order-buy");
+                const originalText = buyBtn.innerText;
+                buyBtn.disabled = true;
+                buyBtn.innerText = "⏳ Weiterleitung zu Przelewy24...";
+
+                try {
+                    const response = await fetch(P24_ENDPOINT, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            amount: res.totalNum,
+                            email: res.email,
+                            description: res.shortDesc,
+                            language: "de",
+                            currency: "EUR",
+                            sessionId: res.sessionId
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok && data.url) {
+                        // Фонове надсилання повних деталей замовлення на пошту магазину
+                        try {
+                            await fetch(FORMSUBMIT_ENDPOINT, {
+                                method: "POST",
+                                headers: {
+                                    "Content-Type": "application/json",
+                                    "Accept": "application/json"
+                                },
+                                body: JSON.stringify({
+                                    _subject: `Neue Bestellung DE (${res.sessionId}) - ${res.total} EUR - Przelewy24`,
+                                    _replyto: res.email,
+                                    _captcha: "false",
+                                    Bestellung: res.msg
+                                })
+                            });
+                        } catch (mailErr) {
+                            console.warn("E-Mail-Versandfehler:", mailErr);
+                        }
+
+                        clearCartAfterOrder();
+                        window.location.href = data.url;
+                    } else {
+                        alert("Die Online-Zahlung über Przelewy24 konnte nicht gestartet werden. Bitte versuchen Sie es erneut oder wählen Sie WhatsApp / Barzahlung.");
+                        console.error("P24 error:", data);
+                        buyBtn.disabled = false;
+                        buyBtn.innerText = originalText;
+                    }
+                } catch (err) {
+                    alert("Verbindungsfehler zum Zahlungssystem. Bitte versuchen Sie es gleich noch einmal.");
+                    console.error("P24 fetch error:", err);
+                    buyBtn.disabled = false;
+                    buyBtn.innerText = originalText;
+                }
+            } else {
+                clearCartAfterOrder();
+                const subject = `Neue Bestellung (Barzahlung bei Lieferung) - ${res.total} EUR - SLM24.pl`;
+                window.location.href = `mailto:slmmeble2022@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(res.msg)}`;
+            }
         });
 
         document.getElementById("slm-order-whatsapp").addEventListener("click", () => {
             const res = buildOrderMessage();
-            if (res) window.open(`https://wa.me/48666688298?text=${encodeURIComponent(res.msg)}`, "_blank");
+            if (res) {
+                clearCartAfterOrder();
+                window.open(`https://wa.me/48666688298?text=${encodeURIComponent(res.msg)}`, "_blank");
+            }
         });
 
         document.getElementById("slm-send-ask-wa").addEventListener("click", () => {
