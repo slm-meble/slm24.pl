@@ -570,9 +570,10 @@
             const res = buildOrderMessage();
             if (!res) return;
 
+            const buyBtn = document.getElementById("slm-order-buy");
+            const originalText = buyBtn.innerText;
+
             if (res.payCode === "p24") {
-                const buyBtn = document.getElementById("slm-order-buy");
-                const originalText = buyBtn.innerText;
                 buyBtn.disabled = true;
                 buyBtn.innerText = "⏳ Przekierowanie do Przelewy24...";
 
@@ -630,9 +631,42 @@
                     buyBtn.innerText = originalText;
                 }
             } else {
-                clearCartAfterOrder();
-                const subject = `Nowe zamówienie (Za pobraniem) - ${res.total} zł - SLM24.pl`;
-                window.location.href = `mailto:slmmeble2022@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(res.msg)}`;
+                // Замовлення за побранням (Za pobraniem) — пряма відправка через Web3Forms на пошту
+                buyBtn.disabled = true;
+                buyBtn.innerText = "⏳ Wysyłanie zamówienia...";
+
+                try {
+                    const mailRes = await fetch(WEB3FORMS_ENDPOINT, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Accept": "application/json"
+                        },
+                        body: JSON.stringify({
+                            access_key: WEB3FORMS_KEY,
+                            subject: `Nowe zamowienie (${res.sessionId}) - ${res.total} zl - ZA POBRANIEM`,
+                            from_name: "SLM24.pl",
+                            replyto: res.email,
+                            message: res.msg
+                        })
+                    });
+
+                    const mailData = await mailRes.json();
+
+                    if (mailRes.ok && mailData.success) {
+                        clearCartAfterOrder();
+                        alert("✅ Dziękujemy! Twoje zamówienie za pobraniem zostało przyjęte i przekazane do realizacji. Skontaktujemy się z Tobą wkrótce.");
+                    } else {
+                        alert("Nie udało się wysłać zamówienia. Spróbuj ponownie lub wyślij zamówienie przez WhatsApp.");
+                        console.error("Web3Forms COD error:", mailData);
+                    }
+                } catch (err) {
+                    alert("Błąd połączenia podczas wysyłania zamówienia. Spróbuj ponownie lub wybierz WhatsApp.");
+                    console.error("Web3Forms COD fetch error:", err);
+                } finally {
+                    buyBtn.disabled = false;
+                    buyBtn.innerText = originalText;
+                }
             }
         });
 
