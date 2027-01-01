@@ -689,15 +689,52 @@
             document.getElementById("slm-ask-modal").style.display = "none";
         });
 
-        document.getElementById("slm-send-ask-email").addEventListener("click", () => {
+        document.getElementById("slm-send-ask-email").addEventListener("click", async () => {
             const prod = document.getElementById("slm-ask-prod-name").innerText;
             const email = document.getElementById("slm-ask-email").value.trim();
             const phone = document.getElementById("slm-ask-phone").value.trim();
             const q = document.getElementById("slm-ask-question").value.trim();
             if (!email || !q) { alert("Podaj swój adres e-mail oraz wpisz pytanie!"); return; }
-            window.location.href = `mailto:slmmeble2022@gmail.com?subject=${encodeURIComponent("Zapytanie o produkt - SLM24.pl")}&body=${encodeURIComponent(`${prod}\nOdpowiedz na e-mail klienta: ${email}\nTelefon: ${phone || "Brak"}\n\nPytanie:\n${q}`)}`;
-            clearAskForm();
-            document.getElementById("slm-ask-modal").style.display = "none";
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert("Proszę podać poprawny adres e-mail!"); return; }
+
+            const sendBtn = document.getElementById("slm-send-ask-email");
+            const originalText = sendBtn.innerText;
+            sendBtn.disabled = true;
+            sendBtn.innerText = "⏳ Wysyłanie...";
+
+            try {
+                const mailRes = await fetch(WEB3FORMS_ENDPOINT, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify({
+                        access_key: WEB3FORMS_KEY,
+                        subject: `Zapytanie o produkt - SLM24.pl`,
+                        from_name: "SLM24.pl",
+                        replyto: email,
+                        message: `ZAPYTANIE O PRODUKT - SLM24.PL\n${prod}\nE-mail klienta: ${email}\nTelefon: ${phone || "Brak"}\n\nPytanie:\n${q}`
+                    })
+                });
+
+                const mailData = await mailRes.json();
+
+                if (mailRes.ok && mailData.success) {
+                    clearAskForm();
+                    document.getElementById("slm-ask-modal").style.display = "none";
+                    alert("✅ Dziękujemy! Twoje pytanie zostało wysłane. Odpowiemy najszybciej jak to możliwe.");
+                } else {
+                    alert("Nie udało się wysłać pytania. Spróbuj ponownie lub napisz na WhatsApp.");
+                    console.error("Web3Forms Ask error:", mailData);
+                }
+            } catch (err) {
+                alert("Błąd połączenia podczas wysyłania pytania. Spróbuj ponownie lub wybierz WhatsApp.");
+                console.error("Web3Forms Ask fetch error:", err);
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.innerText = originalText;
+            }
         });
 
         saveAndRenderCart();
