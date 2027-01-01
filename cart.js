@@ -66,6 +66,7 @@
         floatBtn.className = "slm-floating-cart-btn";
         floatBtn.innerHTML = `🛒 Koszyk <span class="slm-cart-badge" id="slm-cart-badge">0</span>`;
         floatBtn.addEventListener("click", () => {
+            resetBuyButton();
             syncCartWithDatabase();
             saveAndRenderCart();
             document.getElementById("slm-cart-modal").style.display = "flex";
@@ -162,6 +163,22 @@
         `;
         document.body.appendChild(askModal);
 
+        function resetBuyButton() {
+            const buyBtn = document.getElementById("slm-order-buy");
+            if (buyBtn) {
+                buyBtn.disabled = false;
+                buyBtn.innerText = "✅ KUPUJĘ I PŁACĘ";
+            }
+        }
+
+        // Скидаємо кнопку, якщо клієнт повернувся кнопкою "Назад" із Przelewy24
+        window.addEventListener("pageshow", resetBuyButton);
+
+        // Скидаємо кнопку при зміні способу оплати
+        cartModal.querySelectorAll('input[name="slm-payment-method"]').forEach(radio => {
+            radio.addEventListener("change", resetBuyButton);
+        });
+
         function clearAskForm() {
             document.getElementById("slm-ask-email").value = "";
             document.getElementById("slm-ask-phone").value = "";
@@ -172,6 +189,7 @@
             cart = [];
             localStorage.removeItem("slm_cart");
             saveAndRenderCart();
+            resetBuyButton();
             document.getElementById("slm-cart-modal").style.display = "none";
         }
 
@@ -315,6 +333,7 @@
 
                     qtyInput.value = 1;
                     updateCardPrice();
+                    resetBuyButton();
                     saveAndRenderCart();
                     document.getElementById("slm-cart-modal").style.display = "flex";
                 });
@@ -571,7 +590,6 @@
             if (!res) return;
 
             const buyBtn = document.getElementById("slm-order-buy");
-            const originalText = buyBtn.innerText;
 
             if (res.payCode === "p24") {
                 buyBtn.disabled = true;
@@ -621,14 +639,12 @@
                     } else {
                         alert("Nie udało się uruchomić płatności Przelewy24. Spróbuj ponownie lub wybierz WhatsApp / płatność przy odbiorze.");
                         console.error("P24 error:", data);
-                        buyBtn.disabled = false;
-                        buyBtn.innerText = originalText;
+                        resetBuyButton();
                     }
                 } catch (err) {
                     alert("Błąd połączenia z systemem płatności. Spróbuj ponownie za chwilę.");
                     console.error("P24 fetch error:", err);
-                    buyBtn.disabled = false;
-                    buyBtn.innerText = originalText;
+                    resetBuyButton();
                 }
             } else {
                 // Замовлення за побранням (Za pobraniem) — пряма відправка через Web3Forms на пошту
@@ -664,8 +680,7 @@
                     alert("Błąd połączenia podczas wysyłania zamówienia. Spróbuj ponownie lub wybierz WhatsApp.");
                     console.error("Web3Forms COD fetch error:", err);
                 } finally {
-                    buyBtn.disabled = false;
-                    buyBtn.innerText = originalText;
+                    resetBuyButton();
                 }
             }
         });
